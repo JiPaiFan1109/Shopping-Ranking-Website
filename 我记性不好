@@ -1,0 +1,13 @@
+能够被允许使用的第三方库：
+Bootstrap
+Flask-SQLAlchemy
+Flask-WTF
+Jinja2
+SQLAlchemy
+WTForms
+python-dotenv
+JQuery
+
+requirements.txt:
+自动生成: pip freeze >requirements.txt
+使用：    pip install -r requirements.txt
