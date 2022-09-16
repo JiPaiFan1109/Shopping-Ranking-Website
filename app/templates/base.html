@@ -1,0 +1,44 @@
+<!-- 导航 -->
+{% block navbar %}
+<template>
+    <b-navbar spaced shadow>
+        <template #brand>
+            <b-navbar-item>
+                <img src="{{ url_for('blog.static', filename='img/logo.png') }}" alt="FlaskBlog">
+            </b-navbar-item>
+        </template>
+        <template #start>
+            <b-navbar-item href="#">
+                Home
+            </b-navbar-item>
+
+        ... 省略部分代码
+        </template>
+
+
+        <template #end>
+            <b-navbar-item tag="div">
+                <!-- 判断用户是否已登录 -->
+                {% if g.user %}
+                <div class=" buttons">
+                    <!-- 获取用户信心 -->
+                    <a class="button is-primary">欢迎您 {{ g.user['username'] }}</a>
+                    <a class="button is-success">个人中心</a>
+                    <!-- 显示推出按钮 -->
+                    <a class="button is-danger" href="{{ url_for('auth.logout') }}">退出</a>
+                </div>
+                {% else %}
+                <!-- 用户未登录，显示登录注册按钮 -->
+                <div class="buttons">
+                    <a class="button is-primary" href="{{ url_for('auth.register') }}">
+                        <strong>Sign up</strong>
+                    </a>
+                    <a class="button is-light" href="{{ url_for('auth.login') }}">Log in</a>
+                </div>
+                {% endif %}
+            </b-navbar-item>
+        </template>
+    </b-navbar>
+</template>
+{% endblock navbar %}
+<!-- 导航 end -->
