@@ -1,0 +1,68 @@
+from flask_wtf import FlaskForm
+from wtforms import StringField, PasswordField, BooleanField, SubmitField, TextAreaField
+from wtforms.validators import DataRequired, Length, Regexp, EqualTo
+from wtforms import ValidationError
+
+from ..models import User, Customer, Merchant
+
+class LoginForm(FlaskForm):
+    username = StringField('UserName', validators=[DataRequired(message='Enter Name please'), Length(1, 64)])
+    password = PasswordField('Password', validators=[DataRequired(message='Password please')])
+    submit = SubmitField('Submit')
+
+class RegistrationForm(FlaskForm):
+    username = StringField('Username', validators=[
+        DataRequired(), Length(1, 64), Regexp('^[A-Za-z][A-Za-z0-9_.]*$', 0,
+                                              'Usernames must have only letters,'
+                                              ' dots or underscores')])
+    password = PasswordField('Password', validators=[
+        DataRequired(), EqualTo('password2', message='Password must match.')])
+    password2 = PasswordField('Confirm Password', validators=[DataRequired()])
+    submit = SubmitField('Register')
+
+    def validate_username(self, field):
+        if User.query.filter_by(username=field.data).first():
+            raise ValidationError('Username already in use')
+
+
+
+class CustomerLoginForm(FlaskForm):
+    customerName = StringField('CustomerName', validators=[DataRequired(message='Enter Name please'), Length(1, 64)])
+    password = PasswordField('Password', validators=[DataRequired(message='Password please')])
+    submit = SubmitField('Customer Log in')
+
+class MerchantLoginForm(FlaskForm):
+    merchantName = StringField('MerchantName', validators=[DataRequired(message='Enter Name please'), Length(1, 64)])
+    password = PasswordField('Password', validators=[DataRequired(message='Password please')])
+    submit = SubmitField('Merchant Log in')
+
+class CustomerRegisterForm(FlaskForm):
+    customerName = StringField('CustomerName', validators=[
+        DataRequired(), Length(1,64),
+        Regexp('^[A-Za-z][A-Za-z0-9_.]*$', 0,
+               'The CustomerName must have only letters, numbers, dots or underscores.')
+    ])
+    password = PasswordField('Password', validators=[DataRequired(), EqualTo('password2', message='Passwords must match.')])
+    password2 = PasswordField('Confirm Password', validators=[DataRequired()])
+    submit = SubmitField('Customer Register')
+
+    def validate_customerName(self, field):
+        if Customer.query.filter_by(customerName=field.data).first():
+            raise ValidationError('CustomerName already in use.')
+
+class MerchantRegisterForm(FlaskForm):
+    merchantName = StringField('MerchantName', validators=[
+        DataRequired(), Length(1, 64),
+        Regexp('^[A-Za-z][A-Za-z0-9_.]*$', 0,
+               'The MerchantName must have only letters, numbers, dots or underscores.')
+    ])
+    password = PasswordField('Password', validators=[DataRequired(), EqualTo('password2', message='Passwords must match.')])
+    password2 = PasswordField('Confirm Password', validators=[DataRequired()])
+    submit = SubmitField('Merchant Register')
+
+    def validate_merchantName(self, field):
+        if Merchant.query.filter_by(merchantName=field.data).first():
+            raise ValidationError('MerchantName already in use')
+
+
+
