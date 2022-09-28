@@ -2,16 +2,7 @@ import functools
 from flask import abort, url_for, g, redirect
 
 from .models import Permission
-from .main.views import current_user
-
-def login_required(view):
-    # 限制必须登录才能访问的页面装饰器
-    @functools.wraps(view)
-    def wrapped_view(**kwargs):
-        if g.user is None:
-            return redirect(url_for('main.login'))
-        return view(**kwargs)
-    return wrapped_view
+from app.main.views import current_user
 
 
 def permission_required(permission):
