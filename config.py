@@ -2,6 +2,8 @@ import os
 basedir = os.path.abspath(os.path.dirname(__file__))
 
 class Config:
+    FLASKY_ADMIN_A = 'Li Luyi'
+    FLASKY_ADMIN_B = 'Li Biyao'
 
 
     @staticmethod
