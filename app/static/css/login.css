@@ -86,7 +86,7 @@ input::placeholder{
 
 
 input:focus{
-    color: #4f4fcb;
+    color: #ffffff;
     outline: none;
     border-bottom: 1px solid #03e9f4;
     transition: 0.5s;

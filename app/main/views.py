@@ -45,6 +45,12 @@ def login():
         flash(error)
     return render_template('login.html')
 
+@main.route('/', methods=['GET', 'POST'])
+def index():
+    # 主页
+    session.clear()
+    return redirect(url_for('index'))
+
 @main.route('/register', methods=['GET', 'POST'])
 def register():
     # 注册视图
@@ -75,3 +81,4 @@ def logout():
     # 注销
     session.clear()
     return redirect(url_for('index'))
+
