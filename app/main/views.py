@@ -10,7 +10,7 @@ from .forms import LoginForm, RegistrationForm
 
 @main.route('/', methods=['GET', 'POST'])
 def index():
-    render_template()
+    return render_template("index.html")
 
 def login_required(view):
     # 限制必须登录才能访问的页面装饰器
