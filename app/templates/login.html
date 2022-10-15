@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tempLogin</title>
+    <link rel='stylesheet' id='main-css-css' href='../static/css/login.css' type='text/css' media='all' />
+</head>
+<body>
+    <div class="container">
+        <div class="from-box">
+
+
+            <div class="login-box">
+                <h1>login</h1>
+                <form action="" method="post" novalidate>
+                {{ form.csrf_token }}
+                <p>
+                    <span style="color: red;">*</span>
+                    {{loginForm.username.label('Username: ')}}
+                    <br>
+                    {{loginForm.username(style="
+                    background-image: url('./img/username.png');
+                    background-size: 27px;
+                    background-repeat: no-repeat;
+                    background-color: transparent;
+                    width: 70%;
+                    color: #fff;
+                    border: none;
+                    /* 下边框样式 */
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+                    padding: 10px 0;
+                    text-indent: 10px;
+                    margin: 8px 0;
+                    font-size: 14px;
+                    /* 字间距 */
+                    letter-spacing: 2px;
+                    " )}}
+                    <br>
+                    {% for error in loginForm.email.errors %}
+                        <span style="color: red;">{{ error }}</span>
+                        {% endfor %}
+                </p>
+                <p>
+                    <span style="color: red;">*</span>
+                    {{loginForm.password.label('Password: ')}}
+                    <br>
+                    {{loginForm.password(style="
+                    background-image: url('./img/password.png');
+                    background-size: 27px;
+                    background-repeat: no-repeat;
+                    background-color: transparent;
+                    width: 70%;
+                    color: #fff;
+                    border: none;
+                    /* 下边框样式 */
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+                    padding: 10px 0;
+                    text-indent: 10px;
+                    margin: 8px 0;
+                    font-size: 14px;
+                    /* 字间距 */
+                    letter-spacing: 2px;
+                    " )}}
+                    <br>
+                    {% for error in loginForm.password.errors %}
+                        <span style="color: red;">
+                    {{error}}</span>
+                        {% endfor %}
+                </p>
+                <p >{{loginForm.submit(class="Submit")}}</p>
+            </form>
+            </div>
+        </div>
+
+        <div class="con-box right">
+            <h2>Welcome to<span><br>GoodBuy</span></h2>
+            <p>Best for<span> Feelings</span></p><br>
+            <p>Best for<span> Choices</span></p>
+            <img src="../static/img/q.png" alt="">
+            <p>No account?</p>
+            <button id="register">Register</button>
+        </div>
+    </div>
+
+</body>
+</html>
