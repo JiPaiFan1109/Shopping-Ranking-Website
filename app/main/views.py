@@ -7,18 +7,25 @@ from . import main
 from .. import db
 from ..models import User
 from .forms import LoginForm, RegistrationForm
-from ..decorators import login_required
 
-
-@main.route('/', method=['GET', 'POST'])
+@main.route('/', methods=['GET', 'POST'])
 def index():
     render_template()
+
+def login_required(view):
+    # 限制必须登录才能访问的页面装饰器
+    @functools.wraps(view)
+    def wrapped_view(**kwargs):
+        if g.user is None:
+            return redirect(url_for('main.login'))
+        return view(**kwargs)
+    return wrapped_view
 
 @main.route('/login', methods=['GET', 'POST'])
 def login():
     loginForm = LoginForm()
     if loginForm.validate_on_submit():
-        user = User.query.filter_by(username=loginForm.username.data)
+        user = User.query.filter_by(username=loginForm.username.data).first()
         if user is not None and user.verify_password(loginForm.password.data):
             session.clear()
             session['user_id'] = user.id
@@ -58,10 +65,11 @@ def load_logged_in_user():
 
 
 
-def current_user():
+def current_user() -> User:
     user_id = session.get('user_id')
     if user_id is None:
         g.user = None
     else:
         g.user = main.User.query.get(int(user_id))
     return g.user
+
