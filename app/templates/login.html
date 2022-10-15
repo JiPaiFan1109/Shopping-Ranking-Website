@@ -17,9 +17,6 @@
                 <form action="" method="post" novalidate>
                 {{ loginForm.csrf_token }}
                 <p>
-                    <span style="color: red;">*</span>
-                    {{loginForm.username.label('Username: ')}}
-                    <br>
                     {{loginForm.username(style="
                     background-image: url('../static/img/username.png');
                     background-size: 27px;
@@ -38,12 +35,10 @@
                     letter-spacing: 2px;
                     " )}}
                     <br>
-                    {% for error in loginForm.email.errors %}
-                        <span style="color: red;">{{ error }}</span>
-                        {% endfor %}
+
                 </p>
                 <p>
-                    <span style="color: red;">*</span>
+
                     {{loginForm.password.label('Password: ')}}
                     <br>
                     {{loginForm.password(style="
@@ -64,12 +59,8 @@
                     letter-spacing: 2px;
                     " )}}
                     <br>
-                    {% for error in loginForm.password.errors %}
-                        <span style="color: red;">
-                    {{error}}</span>
-                        {% endfor %}
                 </p>
-                <p >{{loginForm.submit(class="Submit")}}</p>
+                <p >{{loginForm.submit(class="Submit a")}}</p>
             </form>
             </div>
         </div>
@@ -80,7 +71,9 @@
             <p>Best for<span> Choices</span></p>
             <img src="../static/img/q.png" alt="">
             <p>No account?</p>
-            <button id="register">Register</button>
+            <a href="{{url_for('main.register')}}">
+                <button id="register">Register</button>
+            </a>
         </div>
     </div>
 

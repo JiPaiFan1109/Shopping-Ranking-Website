@@ -96,6 +96,38 @@ input:focus::placeholder{
     opacity: 0;
 }
 
+p.username{
+    background-color: transparent;
+    width: 70%;
+    color: #fff;
+    border: none;
+    /* 下边框样式 */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 10px 0;
+    text-indent: 10px;
+    margin: 8px 0;
+    font-size: 14px;
+    /* 字间距 */
+    letter-spacing: 2px;
+}
+input::placeholder{
+    color: #fff;
+}
+
+
+
+p.username:focus{
+    color: #ffffff;
+    outline: none;
+    border-bottom: 1px solid #03e9f4;
+    transition: 0.5s;
+}
+p.username:focus::placeholder{
+    opacity: 0;
+}
+
+.username
+
 .from-box button{
     width: 70%;
     margin-top: 35px;
@@ -175,6 +207,22 @@ input:focus::placeholder{
     cursor: pointer;
 }
 .con-box button:hover{
+    background-color: #5269ad;
+    color: #f6f6f6;
+}
+input.Submit{
+    margin-top: 3%;
+    background-color: #fff;
+    color: #213e96;
+    border: 1px solid #5269ad;
+    border-radius: 7px;
+    padding: 6px 10px;
+    letter-spacing: 1px;
+    outline: none;
+    /* 鼠标放上变小手 */
+    cursor: pointer;
+}
+input.a:hover{
     background-color: #5269ad;
     color: #f6f6f6;
 }

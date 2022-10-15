@@ -177,3 +177,19 @@ input:focus::placeholder{
     background-color: #5269ad;
     color: #f6f6f6;
 }
+input.Submit{
+    margin-top: 3%;
+    background-color: #fff;
+    color: #213e96;
+    border: 1px solid #5269ad;
+    border-radius: 7px;
+    padding: 6px 10px;
+    letter-spacing: 1px;
+    outline: none;
+    /* 鼠标放上变小手 */
+    cursor: pointer;
+}
+input.a:hover{
+    background-color: #5269ad;
+    color: #f6f6f6;
+}

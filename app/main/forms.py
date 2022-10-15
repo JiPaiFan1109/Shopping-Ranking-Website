@@ -6,19 +6,20 @@ from wtforms import ValidationError
 from ..models import User, Customer, Merchant
 
 class LoginForm(FlaskForm):
-    username = StringField('UserName', validators=[DataRequired(message='Enter Name please'), Length(1, 64)])
-    password = PasswordField('Password', validators=[DataRequired(message='Password please')])
+    username = StringField('UserName', render_kw={'placeholder': 'Username'}, validators=[DataRequired(message='Enter Name please'), Length(1, 64)])
+    password = PasswordField('Password', render_kw={'placeholder': 'Password'}, validators=[DataRequired(message='Password please')])
     submit = SubmitField('Submit')
 
 class RegistrationForm(FlaskForm):
-    username = StringField('Username', validators=[
+    username = StringField('Username', render_kw={'placeholder': 'Username'}, validators=[
         DataRequired(), Length(1, 64), Regexp('^[A-Za-z][A-Za-z0-9_.]*$', 0,
                                               'Usernames must have only letters,'
                                               ' dots or underscores')])
-    password = PasswordField('Password', validators=[
+    password = PasswordField('Password', render_kw={'placeholder': 'Password'}, validators=[
         DataRequired(), EqualTo('password2', message='Password must match.')])
-    password2 = PasswordField('Confirm Password', validators=[DataRequired()])
+    password2 = PasswordField('Confirm Password', render_kw={'placeholder': 'Confirm password'}, validators=[DataRequired()])
     submit = SubmitField('Register')
+
 
     def validate_username(self, field):
         if User.query.filter_by(username=field.data).first():
