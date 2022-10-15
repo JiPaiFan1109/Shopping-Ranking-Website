@@ -25,7 +25,7 @@ def login_required(view):
 def login():
     loginForm = LoginForm()
     if loginForm.validate_on_submit():
-        user = User.query.filter_by(username=loginForm.username.data)
+        user = User.query.filter_by(username=loginForm.username.data).first()
         if user is not None and user.verify_password(loginForm.password.data):
             session.clear()
             session['user_id'] = user.id
