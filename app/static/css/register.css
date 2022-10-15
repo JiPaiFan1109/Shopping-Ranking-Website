@@ -116,17 +116,6 @@ input::placeholder{
 
 
 
-p.username:focus{
-    color: #ffffff;
-    outline: none;
-    border-bottom: 1px solid #03e9f4;
-    transition: 0.5s;
-}
-p.username:focus::placeholder{
-    opacity: 0;
-}
-
-.username
 
 .from-box button{
     width: 70%;
