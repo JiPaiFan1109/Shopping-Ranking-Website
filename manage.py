@@ -11,4 +11,4 @@ def make_shell_context():
     return dict(app=app, db=db, User=User, Role=Role, Permission=Permission, Customer=Customer, Merchant=Merchant)
 
 if __name__ == '__main__':
-    app.run()
+    app.run(debug=True, )
