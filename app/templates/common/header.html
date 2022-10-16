@@ -65,9 +65,23 @@
                                     <li><a href="contact.html">Contact</a></li>
                                 </ul>
                             </li>
-                            <li><a href="contact.html"style="font-size: large;color: white;">Contact</a></li>
+{#                            <li><a href="javascript:void(0)" onclick="displayWindow()">Contact</a></li>#}
 
                         </ul>
+                    <div>
+                        <a href="javascript:void(0)" onclick="displayWindow()">
+                            <span style="color: white; font-size: large">Contact</span>
+                        </a>
+		            </div>
+                    <div id="window" class="window_css">
+			            <a href="javascript:void(0)" onclick="hideWindow()">
+				            <button id="btn-jump">Close</button>
+			            </a>
+                        <br>
+                        <p style="font-size: x-large; position: center; color: #007fff">Feel free to find us by email!</p>
+		            </div>
+		<!--出现悬浮窗口后,背景变暗-->
+		            <div id="shadow" class="shadow_css"></div>
                     </div>
                     <!-- Nav End -->
                 </div>
