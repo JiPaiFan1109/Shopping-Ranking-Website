@@ -88,6 +88,7 @@ class Role(db.Model):
         db.session.commit()
 
 class UploadProduct(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
     productPhoto = db.Column(db.String(128))
     productName = db.Column(db.String)
     description = db.Column(db.Text)

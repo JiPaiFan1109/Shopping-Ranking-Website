@@ -99,7 +99,7 @@ def upload():
                 db.session.add(uploadProduct)
                 db.session.commit()
             # return redirect(url_for('tuchuang.download_file', name=filename))
-    return render_template("upload.html")
+    return render_template("upload.html", productForm=productForm)
 
 def allowed_file(filename):                                          # 检查上传图片是否在可上传图片允许列表
     return '.' in filename and \
