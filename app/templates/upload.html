@@ -10,12 +10,9 @@
 <body><!-- ##### Header Area Start ##### -->
 
     <div class="container">
-        <h1 style = "position:absolute;left:calc(50%)">Upload new File</h1>
-            <form method=post enctype=multipart/form-data style="position: relative; left:calc(50%); top:80px; ">
-                <input type="file" name=file style="font-size: large">
-                <input type="submit" value=Upload style="font-size: large">
-            </form>
-        <div id="drop-area" style=" position: relative;left: calc(25%);">
+
+        <h1 style = "position:absolute;left:calc(14%); top:20%">Upload new File</h1>
+        <div id="drop-area" style=" position: relative;left: calc(-29%);">
             <form class="my-form">
                 <p id="drop-area text" style="font-size: large; color:#304352;"><b>Upload multiple files with the file dialog or by dragging and dropping images onto the dashed region.</b></p>
                 <br><input type="file" id="fileElem" multiple accept="image/*" onchange="handleFiles(this.files)">
@@ -24,7 +21,10 @@
                 <progress id="progress-bar" max=100 value=0 style="width: 100%;"></progress>
         </form>
         </div>
-
+         <form method=post enctype=multipart/form-data style="position: relative; left:calc(-6%) ">
+                <input type="file" name=file style="font-size: large; position: relative; left: calc(5%); top:-80px;">
+                <input type="submit" value=Upload style="font-size: large;position: relative; left: calc(19%); top:-80px">
+         </form>
     </div>
 
 
