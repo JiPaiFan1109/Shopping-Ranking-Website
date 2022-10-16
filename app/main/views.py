@@ -62,7 +62,7 @@ def logout():
 def shop():
     return render_template("shop.html")
 
-@main.route('/', methods=['GET', 'POST'])
+@main.route('/upload', methods=['GET', 'POST'])
 @login_required
 def upload():
     productForm = ProductForm()
@@ -109,13 +109,13 @@ def allowed_file(filename):                                          # 检查上
 def download_file(name):
     return send_from_directory(current_app.config["PRODUCT_UPLOAD_FOLDER"], name)
 
-# @main.before_app_request
-# def load_logged_in_user():
-#     user_id = session.get('user_id')
-#     if user_id is None:
-#         g.user = None
-#     else:
-#         g.user = main.User.query.get(int(user_id))
+@main.before_app_request
+def load_logged_in_user():
+    user_id = session.get('user_id')
+    if user_id is None:
+        g.user = None
+    else:
+        g.user = User.query.get(int(user_id))
 
 
 def current_user() -> User:
@@ -123,6 +123,6 @@ def current_user() -> User:
     if user_id is None:
         g.user = None
     else:
-        g.user = main.User.query.get(int(user_id))
+        g.user = User.query.get(int(user_id))
     return g.user
 

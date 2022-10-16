@@ -1807,7 +1807,7 @@ text-decoration: none;
 			top: 0%;
 			left: 0%;
 			width: 100%;
-			height: 100%;
+			height: 120%;
 			background-color: black;
 			z-index: 10;
 			/* 为mozilla firefox 设置透明度  */
@@ -1825,7 +1825,7 @@ text-decoration: none;
 			top: 20%;
 			left: 25%;
 			width: 50%;
-			height: 100%;
+			height: 120%;
             border-radius: 20px;
 			border: 3px solid honeydew;
             background-image: linear-gradient(to right, #F0F2F0 0%, #000C40  51%, #F0F2F0  100%);
