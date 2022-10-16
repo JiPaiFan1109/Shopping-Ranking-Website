@@ -1,15 +1,65 @@
+
+
+
 #drop-area {
-    border: 2px dashed #ccc;
+    border: 2px dashed #002752;
     border-radius: 20px;
-    width: 480px;
+    width: 580px;
+
     font-family: sans-serif;
     margin: 100px auto;
     padding: 20px;
+            background-image: linear-gradient(to bottom, #D7DDE8  0%, #757F9A 51%,#D7DDE8  100%);
+
+
+}
+
+input[name=file] {
+    background-image: linear-gradient(to right, #eacda3 0%, #d6ae7b  51%, #eacda3  100%);
+    margin: 10px;
+    padding: 10px 30px;
+    text-align: center;
+    text-transform: uppercase;
+    transition: 0.5s;
+    background-size: 200% auto;
+    color: white;
+    box-shadow: 0 0 20px #eee;
+    border-radius: 10px;
+    display: block;
+    font-weight:bold;
+}
+
+input[name=file]:hover {
+    background-position: right center; /* change the direction of the change here */
+    color: #fff;
+    text-decoration: none;
+}
+
+
+input[type=submit] {
+  background-image: linear-gradient(to right, #eacda3 0%, #d6ae7b  51%, #eacda3  100%);
+            margin: 10px;
+            padding: 10px 30px;
+            text-align: center;
+            text-transform: uppercase;
+            transition: 0.5s;
+            background-size: 200% auto;
+            color: white;
+            box-shadow: 0 0 20px #eee;
+            border-radius: 10px;
+            display: block;
+            font-weight:bold;
+}
+
+input[type=submit]:hover {
+    background-position: right center; /* change the direction of the change here */
+    color: #fff;
+    text-decoration: none;
 }
 #drop-area.highlight {
     border-color: purple;
 }
-p {
+p. {
     margin-top: 0;
 }
 .my-form {
@@ -24,16 +74,30 @@ p {
     margin-right: 10px;
     vertical-align: middle;
 }
+
+
+
+
 .button {
-    display: inline-block;
-    padding: 10px;
-    background: #ccc;
-    cursor: pointer;
-    border-radius: 5px;
-    border: 1px solid #ccc;
+    background-image: linear-gradient(to right, #d53369 0%, #cbad6d  51%, #d53369  100%);
+    margin: 10px;
+    padding: 15px 45px;
+    text-align: center;
+    text-transform: uppercase;
+    transition: 0.5s;
+    background-size: 200% auto;
+    color: white;
+
+    box-shadow: 0 0 20px #eee;
+    border-radius: 10px;
+    display: block;
+
 }
+
 .button:hover {
-    background: #ddd;
+    background-position: right center; /* change the direction of the change here */
+    color: #fff;
+    text-decoration: none;
 }
 #fileElem {
     display: none;

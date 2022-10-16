@@ -1,31 +1,32 @@
 *{
-    /* 初始化 */
+    /* initialize */
     padding: 0;
     margin: 0;
 }
 
 body{
-    /* 100%的窗口高度 */
+    /* 100% window height */
     height: 100vh;
-    /* 弹性布局 水平+垂直居中 */
+    /* Flexible layout Horizontal + vertical centering */
     display: flex;
     align-items: center;
     justify-content: center;
-    /* 渐变背景 */
-    background: linear-gradient(200deg,#d3878c,#194558);
+    /*background: linear-gradient(200deg,#d3878c,#194558);*/
+    background-image: url("../img/background.jpg");
+    background-size: 100%, 100%;
 }
 
 .container{
     background-color: #fff;
     width: 650px;
     height: 415px;
-    /* 阴影 */
+    /* shadow */
     box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.1);
-    /* 相对定位 */
+    /* Relative positioning */
     position: relative;
 }
 .from-box{
-    /* 绝对定位 */
+    /* Absolute positioning */
     position: absolute;
     top: -10%;
     left: 5%;
@@ -34,17 +35,17 @@ body{
     height: 500px;
     border-radius: 5px;
     box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
-     /* 弹性布局 水平+垂直居中 */
+     /* Flexible layout Horizontal + vertical centering */
      display: flex;
      align-items: center;
      justify-content: center;
      z-index: 2;
-     /* 动画过渡 加速之后 减速 */
+     /* Flexible layout Horizontal + vertical centering */
      transition: 0.5s ease-in-out;
 }
 
 .register-box,.login-box{
-    /* 弹性布局 垂直排列 */
+    /* Flexible layout Arranged vertically */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -58,25 +59,25 @@ body{
 h1{
     text-align: center;
     margin-bottom: 25px;
-    /* 大写字母 */
+    /* Uppercase */
     text-transform: uppercase;
     color: #fff;
-    /* 字间距 */
+    /* Word spacing */
     letter-spacing: 5px;
 }
 
 input{
     background-color: transparent;
-    width: 70%;
+    width: 100%;
     color: #fff;
     border: none;
-    /* 下边框样式 */
+    /* Bottom border style */
     border-bottom: 1px solid rgba(255, 255, 255, 0.4);
     padding: 10px 0;
     text-indent: 10px;
     margin: 8px 0;
     font-size: 14px;
-    /* 字间距 */
+    /* Word spacing */
     letter-spacing: 2px;
 }
 input::placeholder{
@@ -116,12 +117,12 @@ input:focus::placeholder{
 
 .con-box{
     width: 50%;
-    /* 弹性布局 垂直排列 居中 */
+    /* Flexible layout Horizontal + vertical centering */
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    /* 绝对定位 */
+    /* Absolute positioning */
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -170,7 +171,7 @@ input:focus::placeholder{
     padding: 6px 10px;
     letter-spacing: 1px;
     outline: none;
-    /* 鼠标放上变小手 */
+    /* The mouse becomes "small hand" */
     cursor: pointer;
 }
 .con-box button:hover{
@@ -186,10 +187,74 @@ input.Submit{
     padding: 6px 10px;
     letter-spacing: 1px;
     outline: none;
-    /* 鼠标放上变小手 */
+    /* The mouse becomes "small hand" */
     cursor: pointer;
 }
 input.a:hover{
+    background-color: #5269ad;
+    color: #f6f6f6;
+}
+div.contain.flash{
+	position: absolute;
+	z-index: 999;
+	width: 50%;
+	text-align: center;
+	left: 25%;
+}
+.alert-info{
+	font-size: 18px;
+	    font-family: 'Arial Rounded MT Bold';
+
+}
+button.closeU{
+  float: right;
+  font-size: 21px;
+  font-weight: bold;
+  line-height: 1;
+  color: #000;
+  text-shadow: 0 1px 0 #fff;
+  filter: alpha(opacity=20);
+  opacity: .6;
+}
+.closeU:hover,
+/*When the mouse is placed on the button*/
+.closeU:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+  filter: alpha(opacity=50);
+  opacity: .8;
+}
+/*button has no border*/
+button.closeU {
+  -webkit-appearance: none;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+
+#back{
+     margin-top: 3%;
+    background-color: #fff;
+    color: #213e96;
+    border: 1px solid #5269ad;
+    border-bottom-right-radius: 7px;
+    border-top-right-radius: 7px;
+    padding: 12px 20px;
+    letter-spacing: 1px;
+    outline: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    /* The mouse becomes "small hand" */
+    cursor: pointer;
+}
+#back .img{
+    width: 110%;
+}
+#back:hover{
     background-color: #5269ad;
     color: #f6f6f6;
 }

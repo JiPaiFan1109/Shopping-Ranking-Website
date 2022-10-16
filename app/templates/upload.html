@@ -1,18 +1,44 @@
-<!doctype html>
-<link rel="stylesheet" href="../static/css/upload.css" rel="external nofollow" >
+{% extends "common/base.html" %}
+{% block content %}
+<head>
+    <title>Upload new File</title>
+    <link rel="stylesheet" href="../static/css/upload.css" rel="external nofollow" >
+    <link rel="icon" href="../static/img/core-img/favicon.ico">
+    <link rel="stylesheet" href="../static/css/core-style.css">
 <script type="text/javascript"  src="../static/js/upload.js"></script>
-<title>Upload new File</title>
-<h1>Upload new File</h1>
-<form method=post enctype=multipart/form-data>
-    <input type=file name=file>
-    <input type=submit value=Upload>
-</form>
-<div id="drop-area">
-    <form class="my-form">
-        <p>Upload multiple files with the file dialog or by dragging and dropping images onto the dashed region</p>
-        <input type="file" id="fileElem" multiple accept="image/*" onchange="handleFiles(this.files)">
-        <label class="button" for="fileElem">Select some files</label>
-        <div id="gallery"></div>
-        <progress id="progress-bar" max=100 value=0></progress>
-    </form>
-</div>
+</head>
+<body><!-- ##### Header Area Start ##### -->
+
+    <div class="container">
+        <h1 style = "position:absolute;left:calc(50%)">Upload new File</h1>
+            <form method=post enctype=multipart/form-data style="position: relative; left:calc(50%); top:80px; ">
+                <input type="file" name=file style="font-size: large">
+                <input type="submit" value=Upload style="font-size: large">
+            </form>
+        <div id="drop-area" style=" position: relative;left: calc(25%);">
+            <form class="my-form">
+                <p id="drop-area text" style="font-size: large; color:#304352;"><b>Upload multiple files with the file dialog or by dragging and dropping images onto the dashed region.</b></p>
+                <br><input type="file" id="fileElem" multiple accept="image/*" onchange="handleFiles(this.files)">
+                <label class="button" for="fileElem" style="font-size: large"><b>Select some files</b></label>
+                <div id="gallery"></div>
+                <progress id="progress-bar" max=100 value=0 style="width: 100%;"></progress>
+        </form>
+        </div>
+
+    </div>
+
+
+    <!-- jQuery (Necessary for All JavaScript Plugins) -->
+    <script src="../static/js/jquery/jquery-2.2.4.min.js"></script>
+    <!-- Popper js -->
+    <script src="../static/js/popper.min.js"></script>
+    <!-- Bootstrap js -->
+    <script src="../static/js/bootstrap.min.js"></script>
+    <!-- Plugins js -->
+    <script src="../static/js/plugins.js"></script>
+    <!-- Classy Nav js -->
+    <script src="../static/js/classy-nav.min.js"></script>
+    <!-- Active js -->
+    <script src="../static/js/active.js"></script>
+</body>
+{% endblock %}

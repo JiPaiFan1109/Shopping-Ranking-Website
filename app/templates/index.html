@@ -1,8 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-
+{% extends "common/base.html" %}
+{% block content %}
 <head>
-    <meta charset="UTF-8">
+   <meta charset="UTF-8">
     <meta name="description" content="">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -29,191 +28,17 @@
 </head>
 
 <body>
-    <!-- ##### Header Area Start ##### -->
-    <header class="header_area">
-        <div class="classy-nav-container breakpoint-off d-flex align-items-center justify-content-between">
-            <!-- Classy Menu -->
-            <nav class="classy-navbar" id="essenceNav">
-                <!-- Logo -->
 
-                <a class="text" href="{{url_for('main.index')}}" style="font-size: large;color: white;">GoodBuy</a>
-
-                <!-- Menu -->
-                <div class="classy-menu">
-                    <!-- close btn -->
-                    <div class="classycloseIcon">
-                        <div class="cross-wrap"><span class="top"></span><span class="bottom"></span></div>
-                    </div>
-                    <!-- Nav Start -->
-                    <div class="classynav">
-                        <ul>
-                            <li><a href="#" style="font-size: large;color: white;">Shop</a>
-                                <div class="megamenu" style="font-size: large;background-image: linear-gradient(to top, #d5d4d0 0%, #d5d4d0 1%, #eeeeec 31%, #efeeec 75%, #e9e9e7 100%);;">
-                                    <ul class="single-mega cn-col-4">
-                                        <li class="title" style="font-size: large;"><b>Women's Collection</b></li>
-                                        <li><a href="shop.html">Dresses</a></li>
-                                        <li><a href="shop.html">Blouses &amp; Shirts</a></li>
-                                        <li><a href="shop.html">T-shirts</a></li>
-                                        <li><a href="shop.html">Rompers</a></li>
-                                        <li><a href="shop.html">Bras &amp; Panties</a></li>
-                                    </ul>
-                                    <ul class="single-mega cn-col-4">
-                                        <li class="title" style="font-size: large;"><b>Men's Collection</b></li>
-                                        <li><a href="shop.html">T-Shirts</a></li>
-                                        <li><a href="shop.html">Polo</a></li>
-                                        <li><a href="shop.html">Shirts</a></li>
-                                        <li><a href="shop.html">Jackets</a></li>
-                                        <li><a href="shop.html">Trench</a></li>
-                                    </ul>
-                                    <ul class="single-mega cn-col-4">
-                                        <li class="title" style="font-size: large;"><b>Kid's Collection</b></li>
-                                        <li><a href="shop.html">Dresses</a></li>
-                                        <li><a href="shop.html">Shirts</a></li>
-                                        <li><a href="shop.html">T-shirts</a></li>
-                                        <li><a href="shop.html">Jackets</a></li>
-                                        <li><a href="shop.html">Trench</a></li>
-                                    </ul>
-                                    <div class="single-mega cn-col-4">
-                                        <img src="../static/img/bg-img/bg-6.jpg" alt="">
-                                    </div>
-                                </div>
-                            </li>
-                            <li><a href="#" style="font-size: large;color: white;">Pages</a>
-                                <ul class="dropdown" style="font-size: large;background-image: linear-gradient(to top, #d5d4d0 0%, #d5d4d0 1%, #eeeeec 31%, #efeeec 75%, #e9e9e7 100%);;">
-                                    <li><a href="index.html">Home</a></li>
-                                    <li><a href="shop.html">Shop</a></li>
-                                    <li><a href="single-product-details.html">Product Details</a></li>
-                                    <li><a href="checkout.html">Checkout</a></li>
-                                    <li><a href="contact.html">Contact</a></li>
-                                </ul>
-                            </li>
-
-                            <li><a href="contact.html"style="font-size: large;color: white;">Contact</a></li>
-                        </ul>
-                    </div>
-                    <!-- Nav End -->
-                </div>
-            </nav>
-
-            <!-- Header Meta Data -->
-            <div class="header-meta d-flex clearfix justify-content-end">
-                <!-- Search Area -->
-                <div class="search-area">
-                    <form action="#" method="post">
-                        <input type="search" name="search" id="headerSearch"  placeholder="Type to search" style="color: white">
-                        <button type="submit"><i class="fa fa-search" aria-hidden="true"></i></button>
-                    </form>
-                </div>
-                <!-- Add product area-->
-                 <div class="add-product-area">
-                    <a href="{{url_for('main.login')}}"><img src="../static/img/core-img/clipboard-plus-fill.svg" alt=""></a>
-                </div>
-                <!-- User Login Info -->
-                <div class="user-login-info">
-                    <a href="{{url_for('main.register')}}"><img src="../static/img/core-img/user.svg" alt=""></a>
-                    <ul class="ltbox2" style="font-size: large;background-image: linear-gradient(to top, #d5d4d0 0%, #d5d4d0 1%, #eeeeec 31%, #efeeec 75%, #e9e9e7 100%);;">
-                        <li class="li1"><a href="{{ url_for('main.logout') }}">Log out</a></li>
-                     </ul>
-                </div>
-
-                <!-- Cart Area -->
-                <div class="cart-area">
-                    <a href="#" id="essenceCartBtn"><img src="../static/img/core-img/bag.svg" alt=""> <span>3</span></a>
-                </div>
-            </div>
-
-        </div>
-    </header>
-    <!-- ##### Header Area End ##### -->
-
-    <!-- ##### Right Side Cart Area ##### -->
-    <div class="cart-bg-overlay"></div>
-
-    <div class="right-side-cart-area">
-
-        <!-- Cart Button -->
-        <div class="cart-button">
-            <a href="#" id="rightSidebar"><img src="../static/img/core-img/bag.svg" alt=""> <span>3</span></a>
-        </div>
-
-        <div class="sidebar-content d-flex">
-
-            <!-- Cart List Area -->
-            <div class="sidebar-List">
-                <!-- Single Cart Item -->
-                <div class="sidebar-item">
-                    <a href="#" class="product-image">
-                        <img src="../static/img/product-img/product-1.jpg" class="cart-thumb" alt="">
-
-                        <div class="cart-item-desc">
-                          <span class="product-remove"><i class="fa fa-close" aria-hidden="true"></i></span>
-                            <span class="badge">Mango</span>
-                            <h6>Button Through Strap Mini Dress</h6>
-                            <p class="size">Size: S</p>
-                            <p class="color">Color: Red</p>
-                            <p class="price">$45.00</p>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Single Cart Item -->
-                <div class="sidebar-item">
-                    <a href="#" class="product-image">
-                        <img src="../static/img/product-img/product-2.jpg" class="cart-thumb" alt="">
-
-                        <div class="cart-item-desc">
-                          <span class="product-remove"><i class="fa fa-close" aria-hidden="true"></i></span>
-                            <span class="badge">Mango</span>
-                            <h6>Button Through Strap Mini Dress</h6>
-                            <p class="size">Size: S</p>
-                            <p class="color">Color: Red</p>
-                            <p class="price">$45.00</p>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Single Cart Item -->
-                <div class="sidebar-item">
-                    <a href="#" class="product-image">
-                        <img src="../static/img/product-img/product-3.jpg" class="cart-thumb" alt="">
-
-                        <div class="cart-item-desc">
-                          <span class="product-remove"><i class="fa fa-close" aria-hidden="true"></i></span>
-                            <span class="badge">Mango</span>
-                            <h6>Button Through Strap Mini Dress</h6>
-                            <p class="size">Size: S</p>
-                            <p class="color">Color: Red</p>
-                            <p class="price">$45.00</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Cart Summary -->
-            <div class="cart-amount-summary">
-
-                <h2>Summary</h2>
-                <ul class="summary-table">
-                    <li><span>subtotal:</span> <span>$274.00</span></li>
-                    <li><span>delivery:</span> <span>Free</span></li>
-                    <li><span>discount:</span> <span>-15%</span></li>
-                    <li><span>total:</span> <span>$232.00</span></li>
-                </ul>
-                <div class="checkout-btn mt-100">
-                    <a href="checkout.html" class="btn essence-btn">check out</a>
-                </div>
-            </div>
-        </div>
-    </div>
     <!-- ##### Right Side Cart End ##### -->
 
 
-    <section class="ad_area bg-img background-overlay" style="background-image: url(../static/img/bg-img/bg-1.jpg);">
+    <section class="ad_area bg-img background-overlay" style="background-image: url(../static/img/background1.jpg); background-size: 100%, 100%">
         <div class="container h-100">
             <div class="row h-100 align-items-center">
                 <div class="col-12">
                     <div class="hero-content">
-                        <h6>asoss</h6>
+
+                        <p style="font-size: xxx-large; font-weight: bold; color: black">Dior</p>
                         <h2>New Collection</h2>
                         <a href="#" class="btn essence-btn" style="font-size: large">view collection</a>
                     </div>
@@ -221,7 +46,7 @@
             </div>
         </div>
     </section>
-    <!-- ##### Welcome Area End ##### -->
+    <!-- ##### advertise Area End ##### -->
 
     <!-- ##### Top Catagory Area Start ##### -->
     <div class="top_catagory_area section-padding-80 clearfix">
@@ -294,7 +119,7 @@
                     <div class="popular-products-slides owl-carousel">
 
                         <!-- Single Product -->
-                        <div class="single-product-wrapper">
+                        <div class="single-product-wrapper" style="background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
                             <!-- Product Image -->
                             <div class="product-img">
                                 <img src="../static/img/product-img/product-1.jpg" alt="">
@@ -322,10 +147,10 @@
                         </div>
 
                         <!-- Single Product -->
-                        <div class="single-product-wrapper">
+                        <div class="single-product-wrapper" style="background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
                             <!-- Product Image -->
                             <div class="product-img">
-                                <img src="../static/img/product-img/product-2.jpg" alt="">
+                                <img src="../static/img/product-img/product-6.jpg" alt="">
 
                                 <div class="product-favourite">
                                     <a href="#" class="favme fa fa-heart"></a>
@@ -350,10 +175,10 @@
                         </div>
 
                         <!-- Single Product -->
-                        <div class="single-product-wrapper">
+                        <div class="single-product-wrapper" style="background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
                             <!-- Product Image -->
                             <div class="product-img">
-                                <img src="../static/img/product-img/product-3.jpg" alt="">
+                                <img src="../static/img/product-img/product-7.jpg" alt="">
                                 <div class="product-badge offer-badge">
                                     <span>-30%</span>
                                 </div>
@@ -381,7 +206,7 @@
                             </div>
                         </div>
                         <!-- Single Product -->
-                        <div class="single-product-wrapper">
+                        <div class="single-product-wrapper" style="background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
                             <!-- Product Image -->
                             <div class="product-img">
                                 <img src="../static/img/product-img/product-5.jpg" alt="">
@@ -412,7 +237,7 @@
                             </div>
                         </div>
                         <!-- Single Product -->
-                        <div class="single-product-wrapper">
+                        <div class="single-product-wrapper" style="background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
                             <!-- Product Image -->
                             <div class="product-img">
                                 <img src="../static/img/product-img/product-4.jpg" alt="">
@@ -482,61 +307,7 @@
     <!-- ##### Brands Area End ##### -->
 
     <!-- ##### Footer Area Start ##### -->
-    <footer class="footer_area clearfix">
-        <div class="container">
-            <div class="row">
-                <!-- Single Widget Area -->
-                <div class="col-12 col-md-6">
-                    <div class="single_widget_area d-flex mb-30">
-                        <!-- Logo -->
-                        <div class="footer-logo mr-50">
-                            <a class="text" href="{{url_for('main.index')}}" style="font-size: xx-large;color: white;">GoodBuy</a>
-                        </div>
-                        <!-- Footer Menu -->
-                        <div class="footer_menu">
-                            <ul>
-                                <li><a href="shop.html" style="font-size: x-large;">Shop</a></li>
-                                <li><a href="blog.html" style="font-size: x-large;">Blog</a></li>
-                                <li><a href="contact.html" style="font-size: x-large;">Contact</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <!-- Single Widget Area -->
-                <div class="col-12 col-md-6">
-                    <div class="single_widget_area mb-30">
-                        <ul class="footer_widget_menu">
-                            <li><a href="#" style="font-size: medium;">Order Status</a></li>
-                            <li><a href="#" style="font-size: medium;">Payment Options</a></li>
-                            <li><a href="#" style="font-size: medium;">Shipping and Delivery</a></li>
-                            <li><a href="#" style="font-size: medium;">Guides</a></li>
-                            <li><a href="#" style="font-size: medium;">Privacy Policy</a></li>
-                            <li><a href="#" style="font-size: medium;">Terms of Use</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
 
-            <div class="row align-items-end">
-                <!-- Single Widget Area -->
-                <div class="col-12 col-md-6">
-                    <div class="single_widget_area">
-
-                    </div>
-                </div>
-            </div>
-
-            <div class="row mt-5">
-                <div class="col-md-12 text-center">
-                    <p style="color: white; font-size: large">Copyright &copy; 2022.Group11.Goodbuy online store</p>
-                </div>
-            </div>
-
-        </div>
-
-
-
-    </footer>
     <!-- ##### Footer Area End ##### -->
 
     <!-- jQuery (Necessary for All JavaScript Plugins) -->
@@ -553,5 +324,4 @@
     <script src="../static/js/active.js"></script>
 
 </body>
-
-</html>
+{% endblock %}
