@@ -25,6 +25,10 @@ class RegistrationForm(FlaskForm):
         if User.query.filter_by(username=field.data).first():
             raise ValidationError('Username already in use')
 
+class ProductForm(FlaskForm):
+    productName = StringField('ProductName', validators=[DataRequired(message='Enter the ProductName please'), Length(1, 64)])
+    description = TextAreaField('Description', validators=[DataRequired(message='Enter the Description to This Product please')])
+
 
 
 class CustomerLoginForm(FlaskForm):

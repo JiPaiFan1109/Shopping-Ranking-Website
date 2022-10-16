@@ -9,8 +9,8 @@ from werkzeug.utils import secure_filename, send_from_directory
 
 from . import main
 from .. import db
-from ..models import User, Permission
-from .forms import LoginForm, RegistrationForm
+from ..models import User, Permission, UploadProduct
+from .forms import LoginForm, RegistrationForm, ProductForm
 
 @main.route('/', methods=['GET', 'POST'])
 def index():
@@ -65,6 +65,7 @@ def shop():
 @main.route('/', methods=['GET', 'POST'])
 @login_required
 def upload():
+    productForm = ProductForm()
     if request.method == 'POST':
         # check if the post request has the file part
         if 'file' not in request.files:
@@ -91,7 +92,13 @@ def upload():
                 os.makedirs(file_path)
 
             file.save(os.path.join(file_path, filename))
-            return redirect(url_for('tuchuang.download_file', name=filename))
+            if productForm.validate_on_submit():
+                uploadProduct = UploadProduct(productPhoto=file_path+"/"+filename,
+                                              productName=productForm.productName.data,
+                                              description=productForm.description.data)
+                db.session.add(uploadProduct)
+                db.session.commit()
+            # return redirect(url_for('tuchuang.download_file', name=filename))
     return render_template("upload.html")
 
 def allowed_file(filename):                                          # 检查上传图片是否在可上传图片允许列表

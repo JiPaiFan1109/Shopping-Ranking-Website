@@ -87,6 +87,11 @@ class Role(db.Model):
             db.session.add(role)
         db.session.commit()
 
+class UploadProduct(db.Model):
+    productPhoto = db.Column(db.String(128))
+    productName = db.Column(db.String)
+    description = db.Column(db.Text)
+
 class Permission:
     FOLLOW = 1
     COMMENT = 2
