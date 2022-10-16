@@ -28,7 +28,7 @@ class RegistrationForm(FlaskForm):
 class ProductForm(FlaskForm):
     productName = StringField('ProductName', validators=[DataRequired(message='Enter the ProductName please'), Length(1, 64)])
     description = TextAreaField('Description', validators=[DataRequired(message='Enter the Description to This Product please')])
-
+    submit = SubmitField('Submit')
 
 
 class CustomerLoginForm(FlaskForm):

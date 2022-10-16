@@ -102,3 +102,55 @@ p. {
 #fileElem {
     display: none;
 }
+input.form-group{
+    width: 100%;
+		height:40px;
+        width:460px;
+		box-sizing: border-box;
+		border:4px solid #1f6377;
+		border-radius: 7px;
+        outline: none;
+        background-color: white;
+<!--        opacity:0.8;-->
+        font-size: 20px;
+<!--         background-image: url('../static/img/password.png');-->
+        background-size: 27px;
+
+        background-repeat: no-repeat;
+        padding: 5px 20px 5px 40px;
+}
+input.form-group::placeholder{
+    color: #fff;
+}
+
+
+
+input.form-group:focus{
+    color: #ffffff;
+    outline: none;
+    border-bottom: 1px solid #03e9f4;
+    transition: 0.5s;
+}
+input.form-group:focus::placeholder{
+    opacity: 0;
+}
+
+
+
+input.Submit{
+    margin-top: 3%;
+    background-color: #fff;
+    color: #213e96;
+
+    border: 1px solid #5269ad;
+    border-radius: 7px;
+    padding: 6px 10px;
+    letter-spacing: 1px;
+    outline: none;
+    /* The mouse becomes "small hand" */
+    cursor: pointer;
+}
+input.a:hover{
+    background-color: #5269ad;
+    color: #f6f6f6;
+}

@@ -92,13 +92,16 @@ def upload():
                 os.makedirs(file_path)
 
             file.save(os.path.join(file_path, filename))
-            if productForm.validate_on_submit():
-                uploadProduct = UploadProduct(productPhoto=file_path+"/"+filename,
-                                              productName=productForm.productName.data,
-                                              description=productForm.description.data)
-                db.session.add(uploadProduct)
-                db.session.commit()
+            # if productForm.validate_on_submit():
+            #     uploadProduct = UploadProduct(productPhoto=file_path+"/"+filename,
+            #                                   productName=productForm.productName.data,
+            #                                   description=productForm.description.data)
+            #     db.session.add(uploadProduct)
+            #     db.session.commit()
             # return redirect(url_for('tuchuang.download_file', name=filename))
+            product = UploadProduct(productPhoto=file_path+"/"+filename)
+            db.session.add(product)
+            db.session.commit()
     return render_template("upload.html", productForm=productForm)
 
 def allowed_file(filename):                                          # 检查上传图片是否在可上传图片允许列表

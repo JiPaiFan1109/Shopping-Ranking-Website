@@ -90,8 +90,8 @@ class Role(db.Model):
 class UploadProduct(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     productPhoto = db.Column(db.String(128))
-    productName = db.Column(db.String)
-    description = db.Column(db.Text)
+    # productName = db.Column(db.String)
+    # description = db.Column(db.Text)
 
 class Permission:
     FOLLOW = 1
