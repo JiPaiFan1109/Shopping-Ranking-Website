@@ -58,10 +58,13 @@ def logout():
     flash('You have been logged out.')
     return redirect(url_for('main.index'))
 
+@main.route('shop')
+def shop():
+    return redirect(url_for('shop.html'))
 
 @main.route('/', methods=['GET', 'POST'])
 @login_required
-def upload_file():
+def upload():
     if request.method == 'POST':
         # check if the post request has the file part
         if 'file' not in request.files:
@@ -106,6 +109,8 @@ def load_logged_in_user():
         g.user = None
     else:
         g.user = main.User.query.get(int(user_id))
+
+
 
 
 
