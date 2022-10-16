@@ -20,7 +20,17 @@
 
     <body>
         {% include "common/header.html" %}<!--Introduce header templates for web pages-->
-
+{% block flash_message %}
+    <div class="contain flash" >
+	{% for message in get_flashed_messages() %}
+	    <div class="alert alert-info">
+            <button type="button" class="btn-grad" data-dismiss="alert" aria-label="Close">
+		<span aria-hidden="true">Close</span>
+  </button><strong>{{ message }}</strong>
+</div>
+{% endfor %}
+	</div>
+{% endblock %}
 
                 {% block content %}<!--Customize the template area-->
 
@@ -30,11 +40,11 @@
         </div>
         {% include "common/footer.html" %}<!--Introduce the bottom template of the web page-->
         {% block js %}
+
         <script src="{{ url_for('static', filename='js/jquery-2.2.4.min.js') }}"></script>
         <script src="{{ url_for('static', filename='js/bootstrap.min.js') }}"></script>
         <script src="{{ url_for('static', filename='js/popper.min.js') }}"></script>
         <script src="{{ url_for('static', filename='js/plugins.js') }}"></script>
-        <script src="{{ url_for('static', filename='js/bootstrap.js') }}"></script>
         <script src="{{ url_for('static', filename='js/classy-nav.min.js') }}"></script>
         <script src="{{ url_for('static', filename='js/active.js') }}"></script>
         {% endblock %}
