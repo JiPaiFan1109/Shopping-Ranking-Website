@@ -9,12 +9,12 @@ from werkzeug.utils import secure_filename, send_from_directory
 
 from . import main
 from .. import db
-from ..models import User
+from ..models import User, Permission
 from .forms import LoginForm, RegistrationForm
 
 @main.route('/', methods=['GET', 'POST'])
 def index():
-    return render_template("index.html")
+    return render_template("index.html", Permission=Permission)
 
 def login_required(view):
     # 限制必须登录才能访问的页面装饰器
@@ -47,7 +47,7 @@ def register():
         db.session.commit()
         session.clear()
         flash("You can now login.")
-        return redirect(url_for(main.login))
+        return redirect(url_for('main.login'))
     return render_template('register.html', registrationForm=registrationForm)
 
 @main.route('/logout')
@@ -58,9 +58,9 @@ def logout():
     flash('You have been logged out.')
     return redirect(url_for('main.index'))
 
-@main.route('shop')
+@main.route('/shop')
 def shop():
-    return redirect(url_for('shop.html'))
+    return render_template("shop.html")
 
 @main.route('/', methods=['GET', 'POST'])
 @login_required
@@ -102,16 +102,13 @@ def allowed_file(filename):                                          # 检查上
 def download_file(name):
     return send_from_directory(current_app.config["PRODUCT_UPLOAD_FOLDER"], name)
 
-@main.before_app_request
-def load_logged_in_user():
-    user_id = session.get('user_id')
-    if user_id is None:
-        g.user = None
-    else:
-        g.user = main.User.query.get(int(user_id))
-
-
-
+# @main.before_app_request
+# def load_logged_in_user():
+#     user_id = session.get('user_id')
+#     if user_id is None:
+#         g.user = None
+#     else:
+#         g.user = main.User.query.get(int(user_id))
 
 
 def current_user() -> User:
