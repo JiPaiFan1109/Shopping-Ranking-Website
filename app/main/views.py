@@ -1,7 +1,7 @@
 import os
+import random
 import functools
 from datetime import datetime
-from random import random
 
 from flask import flash, render_template, session, redirect, url_for, request, make_response, g, current_app
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -105,6 +105,7 @@ def allowed_file(filename):                                          # 检查上
     return '.' in filename and \
            filename.rsplit('.', 1)[1].lower() in current_app.config['ALLOWED_EXTENSIONS']
 
+main.add_url_rule("/download/<name>", endpoint="download_file", build_only=True)
 @main.route('/download/<name>',endpoint="download_file", build_only=True)
 def download_file(name):
     return send_from_directory(current_app.config["PRODUCT_UPLOAD_FOLDER"], name)
