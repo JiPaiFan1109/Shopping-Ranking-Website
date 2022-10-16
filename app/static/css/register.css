@@ -211,9 +211,61 @@ div.contain.flash{
 }
 .alert-info{
 	font-size: 18px;
-	    font-family: 'Arial Rounded MT Bold';
+    font-family: 'Arial Rounded MT Bold';
+    background-image: linear-gradient(to right, #314755 0%, #26a0da  51%, #314755  100%);
+    margin: 10px;
+    padding: 15px 45px;
+    text-align: center;
+    text-transform: uppercase;
+    transition: 0.5s;
+    background-size: 200% auto;
+    color: white;
+    box-shadow: 0 0 20px #eee;
+    border-radius: 10px;
+    display: block;
 
 }
+
+         /*.btn-grad {*/
+         /*   background-image: linear-gradient(to right, #314755 0%, #26a0da  51%, #314755  100%);*/
+         /*   margin: 10px;*/
+         /*   padding: 15px 45px;*/
+         /*   text-align: center;*/
+         /*   text-transform: uppercase;*/
+         /*   transition: 0.5s;*/
+         /*   background-size: 200% auto;*/
+         /*   color: white;            */
+         /*   box-shadow: 0 0 20px #eee;*/
+         /*   border-radius: 10px;*/
+         /*   display: block;*/
+         /* }*/
+
+         /* .btn-grad:hover {*/
+         /*   background-position: right center; !* change the direction of the change here *!*/
+         /*   color: #fff;*/
+         /*   text-decoration: none;*/
+         /* }*/
+
+.btn-grad {
+background-image: linear-gradient(to right, #77A1D3 0%, #79CBCA  51%, #77A1D3  100%);
+margin: 10px;
+padding: 15px 45px;
+text-align: center;
+text-transform: uppercase;
+transition: 0.5s;
+background-size: 200% auto;
+color: white;
+box-shadow: 0 0 20px #eee;
+border-radius: 10px;
+display: block;
+}
+
+.btn-grad:hover {
+background-position: right center; /* change the direction of the change here */
+color: #fff;
+text-decoration: none;
+}
+
 button.closeU{
   float: right;
   font-size: 21px;

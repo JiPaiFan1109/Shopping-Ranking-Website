@@ -5,6 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register</title>
+{#<link rel='stylesheet' id='main-css-css' href='../static/css/core-style.css' type='text/css' media='all' />#}
     <link rel='stylesheet' id='main-css-css' href='../static/css/register.css' type='text/css' media='all' />
 </head>
 <body>
@@ -12,7 +13,7 @@
 <div class="contain flash" >
 	{% for message in get_flashed_messages() %}
 	<div class="alert alert-info">
-    <button type="button" class="closeU xxx" data-dismiss="alert" aria-label="Close">
+    <button type="button" class="btn-grad" data-dismiss="alert" aria-label="Close">
 		<span aria-hidden="true">Close</span>
   </button>
 
@@ -72,6 +73,16 @@
         </div>
 
     </div>
-
+<script src="../static/js/jquery/jquery-2.2.4.min.js"></script>
+    <!-- Popper js -->
+    <script src="../static/js/popper.min.js"></script>
+    <!-- Bootstrap js -->
+    <script src="../static/js/bootstrap.min.js"></script>
+    <!-- Plugins js -->
+    <script src="../static/js/plugins.js"></script>
+    <!-- Classy Nav js -->
+    <script src="../static/js/classy-nav.min.js"></script>
+    <!-- Active js -->
+    <script src="../static/js/active.js"></script>
 </body>
 </html>

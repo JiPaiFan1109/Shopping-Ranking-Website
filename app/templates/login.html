@@ -5,17 +5,18 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+{#   <link rel='stylesheet' id='main-css-css' href='../static/css/core-style.css' type='text/css' media='all' />#}
     <link rel='stylesheet' id='main-css-css' href='../static/css/login.css' type='text/css' media='all' />
 </head>
 <body>
-
 <div class="contain flash" >
 	{% for message in get_flashed_messages() %}
 	<div class="alert alert-info">
-    <button type="button" class="closeU xxx" data-dismiss="alert" aria-label="Close">
+    <button type="button" class="btn-grad" data-dismiss="alert" aria-label="Close" style="float:right;">
 		<span aria-hidden="true">Close</span>
   </button>
-{{ message }}
+
+        <strong>{{ message }}</strong>
 </div>
 {% endfor %}
 	</div>
@@ -40,9 +41,6 @@
                     {{error}}</span>
                     {% endfor %}
                 </div>
-{#                <input class="input" type="text" name="username" id="id_username" maxlength="128" placeholder="Username">#}
-{#                <input class="input" type="password" name="password" id="id_password" maxlength="320" minlength="6" placeholder="Password">#}
-{#                <input class="input" type="password" name="password1" id="id_password1" maxlength="320" minlength="6" placeholder="Confirm Password">#}
                  <div class="form-group">
                     {{loginForm.password(class='form-control')}}
                     {% for error in loginForm.password.errors %}
@@ -66,6 +64,16 @@
             </a>
         </div>
     </div>
-
+<script src="../static/js/jquery/jquery-2.2.4.min.js"></script>
+    <!-- Popper js -->
+    <script src="../static/js/popper.min.js"></script>
+    <!-- Bootstrap js -->
+    <script src="../static/js/bootstrap.min.js"></script>
+    <!-- Plugins js -->
+    <script src="../static/js/plugins.js"></script>
+    <!-- Classy Nav js -->
+    <script src="../static/js/classy-nav.min.js"></script>
+    <!-- Active js -->
+    <script src="../static/js/active.js"></script>
 </body>
 </html>

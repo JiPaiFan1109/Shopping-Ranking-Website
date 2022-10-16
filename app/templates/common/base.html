@@ -21,10 +21,10 @@
     <body>
         {% include "common/header.html" %}<!--Introduce header templates for web pages-->
 {% block flash_message %}
-    <div class="contain flash" >
+    <div class="contain flash" style="position: absolute; left: calc(30%)" >
 	{% for message in get_flashed_messages() %}
 	    <div class="alert alert-info">
-            <button type="button" class="btn-grad" data-dismiss="alert" aria-label="Close">
+            <button type="button" class="btn-grad" data-dismiss="alert" aria-label="Close" style="float: right">
 		<span aria-hidden="true">Close</span>
   </button><strong>{{ message }}</strong>
 </div>
