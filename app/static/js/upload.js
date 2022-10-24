@@ -75,7 +75,7 @@ window.onload=function(){
 
     function uploadFile(file) {
         // JS 合成表单，利用 POST 方法，实现上传（部署在远端时，要改下下面的 url）
-        let url = 'http://127.0.0.1:5000/tuchuang/'
+        let url = 'http://127.0.0.1:5000/main'
         let formData = new FormData()
 
         formData.append('file', file)

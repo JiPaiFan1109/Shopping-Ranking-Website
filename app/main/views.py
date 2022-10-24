@@ -12,10 +12,6 @@ from .. import db
 from ..models import User, Permission, UploadProduct
 from .forms import LoginForm, RegistrationForm, ProductForm
 
-@main.route('/', methods=['GET', 'POST'])
-def index():
-    return render_template("index.html", Permission=Permission)
-
 def login_required(view):
     # 限制必须登录才能访问的页面装饰器
     @functools.wraps(view)
@@ -24,6 +20,39 @@ def login_required(view):
             return redirect(url_for('main.login'))
         return view(**kwargs)
     return wrapped_view
+
+@main.before_app_request
+def load_logged_in_user():
+    user_id = session.get('user_id')
+    if user_id is None:
+        g.user = None
+    else:
+        g.user = User.query.get(int(user_id))
+
+@main.route('/', methods=['GET', 'POST'])
+def index():
+    return render_template("index.html", Permission=Permission)
+
+@main.route('/login&register', methods=['GET', 'POST'])
+def loginAndRegister():
+    loginForm = LoginForm()
+    registrationForm = RegistrationForm()
+    if loginForm.validate_on_submit():
+        user = User.query.filter_by(username=loginForm.username.data).first()
+        if user is not None and user.verify_password(loginForm.password.data):
+            session.clear()
+            session['user_id'] = user.id
+            return redirect(url_for('main.index'))
+        flash('Invalid username or password.')
+    if registrationForm.validate_on_submit():
+        user = User(username=registrationForm.username.data,
+                    password=registrationForm.password.data)
+        db.session.add(user)
+        db.session.commit()
+        session.clear()
+        flash("You can now login.")
+        return redirect(url_for('main.login'))
+    return render_template('login&register.html', loginForm=loginForm, registrationForm=registrationForm)
 
 @main.route('/login', methods=['GET', 'POST'])
 def login():
@@ -108,19 +137,10 @@ def allowed_file(filename):                                          # 检查上
     return '.' in filename and \
            filename.rsplit('.', 1)[1].lower() in current_app.config['ALLOWED_EXTENSIONS']
 
-main.add_url_rule("/download/<name>", endpoint="download_file", build_only=True)
-@main.route('/download/<name>',endpoint="download_file", build_only=True)
+# main.add_url_rule("/download/<name>", endpoint="dowwnload_file", build_only=True)
+@main.route('/download/<name>')
 def download_file(name):
     return send_from_directory(current_app.config["PRODUCT_UPLOAD_FOLDER"], name)
-
-@main.before_app_request
-def load_logged_in_user():
-    user_id = session.get('user_id')
-    if user_id is None:
-        g.user = None
-    else:
-        g.user = User.query.get(int(user_id))
-
 
 def current_user() -> User:
     user_id = session.get('user_id')

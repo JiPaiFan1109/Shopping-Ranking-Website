@@ -6,18 +6,20 @@ from wtforms import ValidationError
 from ..models import User, Customer, Merchant
 
 class LoginForm(FlaskForm):
-    username = StringField('UserName', render_kw={'placeholder': 'Username'}, validators=[DataRequired(message='Enter Name please'), Length(1, 64)])
+    username = StringField('UserName', render_kw={'placeholder': 'Username'}, validators=[DataRequired(message='Enter the Name please'), Length(1, 64)])
     password = PasswordField('Password', render_kw={'placeholder': 'Password'}, validators=[DataRequired(message='Password please')])
     submit = SubmitField('Submit')
 
 class RegistrationForm(FlaskForm):
-    username = StringField('Username', render_kw={'placeholder': 'Username'}, validators=[
-        DataRequired(), Length(1, 64), Regexp('^[A-Za-z][A-Za-z0-9_.]*$', 0,
-                                              'Usernames must have only letters,'
-                                              ' dots or underscores')])
-    password = PasswordField('Password', render_kw={'placeholder': 'Password'}, validators=[
-        DataRequired(), EqualTo('password2', message='Password must match.')])
-    password2 = PasswordField('Confirm Password', render_kw={'placeholder': 'Confirm password'}, validators=[DataRequired()])
+    username = StringField('Username', render_kw={'placeholder': 'Username'},
+                           validators=[DataRequired(message='The Username can not be empty.'),
+                                       Length(min=3, max=15, message='The username length should be from 3 to 15.'),
+                                       Regexp('^[A-Za-z][A-Za-z0-9_.]*$', 0, message='Username must have only letters, dots or underscores.')])
+    password = PasswordField('Password', render_kw={'placeholder': 'Password'},
+                             validators=[DataRequired(),
+                                         Length(min=6, max=15, message='The password length should be from 6 to 15.'),
+                                         EqualTo('password2', message='Password must match.')])
+    password2 = PasswordField('Confirm Password', render_kw={'placeholder': 'Confirm password'}, validators=[DataRequired(message='Please enter the password again.')])
     submit = SubmitField('Register')
 
 
