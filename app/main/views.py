@@ -75,7 +75,7 @@ def register():
         db.session.add(user)
         db.session.commit()
         session.clear()
-        flash("You can now login.")
+        flash("You Can Now Login.")
         return redirect(url_for('main.login'))
     return render_template('register.html', registrationForm=registrationForm)
 
@@ -84,7 +84,7 @@ def register():
 def logout():
     # 注销
     session.clear()
-    flash('You have been logged out.')
+    flash('You Have Logged Out.')
     return redirect(url_for('main.index'))
 
 @main.route('/shop')
@@ -95,47 +95,26 @@ def shop():
 @login_required
 def upload():
     productForm = ProductForm()
-    if request.method == 'POST':
-        # check if the post request has the file part
-        if 'file' not in request.files:
-            flash('No file part')
-            return redirect(request.url)
-        file = request.files['file']
-        # If the user does not select a file, the browser submits an
-        # empty file without a filename.
-        if file.filename == '':
-            flash('No selected file')
-            return redirect(request.url)
-        if file and allowed_file(file.filename):
-            # 获取安全的文件名 正常文件名
-            filename = secure_filename(file.filename)
-
-            # 生成随机数
-            random_num = random.randint(0, 100)
-            # f.filename.rsplit('.', 1)[1] 获取文件的后缀
-            filename = datetime.now().strftime("%Y%m%d%H%M%S") + "_" + str(random_num) + "." + filename.rsplit('.', 1)[1]
-            file_path = current_app.config['PRODUCT_UPLOAD_FOLDER']
-
-            # 如果文件夹不存在，就创建文件夹
-            if not os.path.exists(file_path):
-                os.makedirs(file_path)
-
-            file.save(os.path.join(file_path, filename))
-            # if productForm.validate_on_submit():
-            #     uploadProduct = UploadProduct(productPhoto=file_path+"/"+filename,
-            #                                   productName=productForm.productName.data,
-            #                                   description=productForm.description.data)
-            #     db.session.add(uploadProduct)
-            #     db.session.commit()
-            # return redirect(url_for('tuchuang.download_file', name=filename))
-            product = UploadProduct(productPhoto=file_path+"/"+filename)
-            db.session.add(product)
-            db.session.commit()
+    if productForm.validate_on_submit():
+        fileName = productForm.productPhoto.data.filename  # 获取传入的文件名
+        # 生成随机数
+        random_num = random.randint(0, 100)
+        # f.filename.rsplit('.', 1)[1] 获取文件的后缀
+        fileName = datetime.now().strftime("%Y%m%d%H%M%S") + "_" + str(random_num) + "." + fileName.rsplit('.', 1)[1]
+        savePath = current_app.config['PRODUCT_UPLOAD_FOLDER']  # 获取当前项目的文件路径
+        # 如果文件夹不存在，就创建文件夹
+        if not os.path.exists(savePath):
+            os.makedirs(savePath)
+        productForm.productPhoto.data.save(os.path.join(savePath, fileName))  # 保存文件
+        newProduct = UploadProduct(productPhoto=savePath+'/'+fileName,
+                                   merchantName=current_user(),
+                                   productName=productForm.productName.data,
+                                   description=productForm.description.data)
+        db.session.add(newProduct)
+        db.session.commit()
+        flash('You Have Successfully Upload A New Product Information.')
     return render_template("upload.html", productForm=productForm)
 
-def allowed_file(filename):                                          # 检查上传图片是否在可上传图片允许列表
-    return '.' in filename and \
-           filename.rsplit('.', 1)[1].lower() in current_app.config['ALLOWED_EXTENSIONS']
 
 # main.add_url_rule("/download/<name>", endpoint="dowwnload_file", build_only=True)
 @main.route('/download/<name>')

@@ -7,7 +7,7 @@ class Config:
     FLASKY_ADMIN_A = 'Li Luyi'
     FLASKY_ADMIN_B = 'Li Biyao'
     MAX_CONTENT_LENGTH = 16 * 1000 * 1000
-    ALLOWED_EXTENSIONS = {'txt', 'pdf', 'png', 'jpg', 'jpeg', 'gif'}
+
 
     @staticmethod
     def init_app(app):
