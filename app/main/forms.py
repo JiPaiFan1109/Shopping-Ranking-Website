@@ -9,7 +9,7 @@ from ..models import User, Customer, Merchant
 class LoginForm(FlaskForm):
     username = StringField(label='UserName', render_kw={'placeholder': 'Username'}, validators=[DataRequired(message='Name please')])
     password = PasswordField(label='Password', render_kw={'placeholder': 'Password'}, validators=[DataRequired(message='Password please')])
-    submit = SubmitField(label='Submit')
+    loginSubmit = SubmitField(label='Submit')
 
     def validate_username(self, field):
         if not User.query.filter_by(username=field.data).first():
@@ -28,7 +28,7 @@ class RegistrationForm(FlaskForm):
                                          EqualTo('password2', message='Password Must Match.')])
     password2 = PasswordField(label='Confirm Password', render_kw={'placeholder': 'Confirm password'},
                               validators=[DataRequired(message='Please Enter the Password Again.')])
-    submit = SubmitField(label='Register')
+    registrationSubmit = SubmitField(label='Register')
 
 
     def validate_username(self, field):

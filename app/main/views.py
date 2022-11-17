@@ -37,14 +37,14 @@ def index():
 def loginAndRegister():
     loginForm = LoginForm()
     registrationForm = RegistrationForm()
-    if loginForm.validate_on_submit():
+    if loginForm.loginSubmit.data and loginForm.validate_on_submit():
         user = User.query.filter_by(username=loginForm.username.data).first()
         if user is not None and user.verify_password(loginForm.password.data):
             session.clear()
             session['user_id'] = user.id
             return redirect(url_for('main.index'))
         flash('Invalid username or password.')
-    if registrationForm.validate_on_submit():
+    if registrationForm.registrationSubmit.data and registrationForm.validate_on_submit():
         user = User(username=registrationForm.username.data,
                     password=registrationForm.password.data)
         db.session.add(user)
