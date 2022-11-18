@@ -51,33 +51,32 @@ def loginAndRegister():
         db.session.commit()
         session.clear()
         flash("You can now login.")
-        return redirect(url_for('main.login'))
     return render_template('login&register.html', loginForm=loginForm, registrationForm=registrationForm)
 
-@main.route('/login', methods=['GET', 'POST'])
-def login():
-    loginForm = LoginForm()
-    if loginForm.validate_on_submit():
-        user = User.query.filter_by(username=loginForm.username.data).first()
-        if user is not None and user.verify_password(loginForm.password.data):
-            session.clear()
-            session['user_id'] = user.id
-            return redirect(url_for('main.index'))
-        flash('Invalid username or password.')
-    return render_template('login.html', loginForm=loginForm)
+# @main.route('/login', methods=['GET', 'POST'])
+# def login():
+#     loginForm = LoginForm()
+#     if loginForm.validate_on_submit():
+#         user = User.query.filter_by(username=loginForm.username.data).first()
+#         if user is not None and user.verify_password(loginForm.password.data):
+#             session.clear()
+#             session['user_id'] = user.id
+#             return redirect(url_for('main.index'))
+#         flash('Invalid username or password.')
+#     return render_template('login.html', loginForm=loginForm)
 
-@main.route('/register', methods=['GET', 'POST'])
-def register():
-    registrationForm = RegistrationForm()
-    if registrationForm.validate_on_submit():
-        user = User(username=registrationForm.username.data,
-                    password=registrationForm.password.data)
-        db.session.add(user)
-        db.session.commit()
-        session.clear()
-        flash("You Can Now Login.")
-        return redirect(url_for('main.login'))
-    return render_template('register.html', registrationForm=registrationForm)
+# @main.route('/register', methods=['GET', 'POST'])
+# def register():
+#     registrationForm = RegistrationForm()
+#     if registrationForm.validate_on_submit():
+#         user = User(username=registrationForm.username.data,
+#                     password=registrationForm.password.data)
+#         db.session.add(user)
+#         db.session.commit()
+#         session.clear()
+#         flash("You Can Now Login.")
+#         return redirect(url_for('main.login'))
+#     return render_template('register.html', registrationForm=registrationForm)
 
 @main.route('/logout')
 @login_required
