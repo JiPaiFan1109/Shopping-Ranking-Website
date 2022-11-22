@@ -17,7 +17,7 @@ def login_required(view):
     @functools.wraps(view)
     def wrapped_view(**kwargs):
         if g.user is None:
-            return redirect(url_for('main.login'))
+            return redirect(url_for('main.loginAndRegister'))
         return view(**kwargs)
     return wrapped_view
 
@@ -42,6 +42,7 @@ def loginAndRegister():
         if user is not None and user.verify_password(loginForm.password.data):
             session.clear()
             session['user_id'] = user.id
+            flash("Successfully Enter")
             return redirect(url_for('main.index'))
         flash('Invalid username or password.')
     if registrationForm.registrationSubmit.data and registrationForm.validate():
@@ -106,7 +107,7 @@ def upload():
             os.makedirs(savePath)
         productForm.productPhoto.data.save(os.path.join(savePath, fileName))  # 保存文件
         newProduct = UploadProduct(productPhoto=savePath+'/'+fileName,
-                                   merchantName=current_user(),
+                                   merchantId=session.get('user_id'),
                                    productName=productForm.productName.data,
                                    description=productForm.description.data)
         db.session.add(newProduct)
@@ -120,11 +121,4 @@ def upload():
 def download_file(name):
     return send_from_directory(current_app.config["PRODUCT_UPLOAD_FOLDER"], name)
 
-def current_user() -> User:
-    user_id = session.get('user_id')
-    if user_id is None:
-        g.user = None
-    else:
-        g.user = User.query.get(int(user_id))
-    return g.user
 

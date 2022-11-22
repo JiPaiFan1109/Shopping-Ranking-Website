@@ -90,7 +90,7 @@ class Role(db.Model):
 class UploadProduct(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     productPhoto = db.Column(db.String(128))
-    merchantName = db.Column(db.String)
+    merchantId = db.Column(db.Integer)
     productName = db.Column(db.String)
     description = db.Column(db.Text)
 
