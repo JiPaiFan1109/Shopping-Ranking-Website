@@ -1,3 +1,14 @@
+*{
+    /* initialize */
+    padding: 0;
+    margin: 0;
+}
+body {
+  margin-top: 85px; }
+  @media only screen and (max-width: 767px) {
+    body {
+      margin-top: 80px; }
+  }
 
 
 
@@ -102,46 +113,80 @@ p. {
 #fileElem {
     display: none;
 }
-input.form-group{
-    width: 100%;
-		height:40px;
-        width:460px;
-		box-sizing: border-box;
-		border:4px solid #1f6377;
-		border-radius: 7px;
-        outline: none;
-        background-color: white;
-<!--        opacity:0.8;-->
-        font-size: 20px;
-<!--         background-image: url('../static/img/password.png');-->
-        background-size: 27px;
+input[type=text]{
+                height:50px;
+                width:460px;
+                box-sizing: border-box;
+                border:4px solid #1f6377;
+                border-radius: 7px;
+                outline: none;
+                background-color: white;
+        <!--        opacity:0.8;-->
+                font-size: 20px;
+                background-size: 27px;
+                color: black;
+                background-repeat: no-repeat;
+                padding: 5px 20px 5px 40px;
+                position:absolute;
+                margin-left:calc(50% - 100px);
+                margin-top: calc(-360px);
 
-        background-repeat: no-repeat;
-        padding: 5px 20px 5px 40px;
 }
-input.form-group::placeholder{
-    color: #fff;
+input[type=text]::placeholder{
+    color: black;
 }
 
 
 
-input.form-group:focus{
-    color: #ffffff;
+input[type=text]:focus{
+    color: black;
     outline: none;
     border-bottom: 1px solid #03e9f4;
     transition: 0.5s;
 }
-input.form-group:focus::placeholder{
+input[type=text]:focus::placeholder{
     opacity: 0;
+}
+
+textarea.Description{
+    height:150px;
+    width:460px;
+    box-sizing: border-box;
+    border:4px solid #1f6377;
+    border-radius: 7px;
+    outline: none;
+    background-color: white;
+<!--        opacity:0.8;-->
+    color: black;
+    font-size: 20px;
+    background-size: 27px;
+    background-repeat: no-repeat;
+    padding: 5px 20px 5px 40px;
+    position:absolute;
+    margin-left:calc(50% - 100px);
+    margin-top: -15%;
+
+}
+textarea.Description::placeholder{
+    color: black;
 }
 
 
 
+textarea.Description:focus{
+    color: black;
+    outline: none;
+    border-bottom: 1px solid #03e9f4;
+    transition: 0.5s;
+}
+textarea.Description:focus::placeholder{
+    opacity: 0;
+}
+
 input.Submit{
-    margin-top: 3%;
+    margin-top: -3%;
     background-color: #fff;
     color: #213e96;
-
     border: 1px solid #5269ad;
     border-radius: 7px;
     padding: 6px 10px;
@@ -149,6 +194,10 @@ input.Submit{
     outline: none;
     /* The mouse becomes "small hand" */
     cursor: pointer;
+    position:absolute;
+    margin-left:calc(50% + 90px);
+
+
 }
 input.a:hover{
     background-color: #5269ad;
