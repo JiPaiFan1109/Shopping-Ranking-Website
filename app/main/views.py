@@ -31,7 +31,23 @@ def load_logged_in_user():
 
 @main.route('/', methods=['GET', 'POST'])
 def index():
-    return render_template("index.html", Permission=Permission)
+    photoPosition = []
+    merchantName = []
+    productName = []
+    description = []
+    for position in UploadProduct.query.with_entities(UploadProduct.productPhoto).order_by(UploadProduct.id).all():
+        photoPosition.append(position[0])
+    for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).order_by(UploadProduct.id).all():
+        merchantName.append(getNameById(merchantId[0]))
+    for name in UploadProduct.query.with_entities(UploadProduct.productName).order_by(UploadProduct.id).all():
+        productName.append(name[0])
+    for text in UploadProduct.query.with_entities(UploadProduct.description).order_by(UploadProduct.id).all():
+        description.append(text[0])
+    return render_template("index.html", photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description)
+
+@main.route('/index2', methods=['GET', 'POST'])
+def index2():
+    return render_template("index2.html")
 
 @main.route('/login&register', methods=['GET', 'POST'])
 def loginAndRegister():
@@ -44,15 +60,36 @@ def loginAndRegister():
             session['user_id'] = user.id
             flash("Successfully Enter")
             return redirect(url_for('main.index'))
-        flash('Invalid username or password.')
+        flash('Invalid Username or Password.')
     if registrationForm.registrationSubmit.data and registrationForm.validate():
         user = User(username=registrationForm.username.data,
                     password=registrationForm.password.data)
         db.session.add(user)
         db.session.commit()
         session.clear()
-        flash("You can now login.")
+        flash("You Can Now Login.")
     return render_template('login&register.html', loginForm=loginForm, registrationForm=registrationForm)
+
+@main.route('/login&register2', methods=['GET', 'POST'])
+def loginAndRegister2():
+    loginForm = LoginForm()
+    registrationForm = RegistrationForm()
+    if loginForm.loginSubmit.data and loginForm.validate():
+        user = User.query.filter_by(username=loginForm.username.data).first()
+        if user is not None and user.verify_password(loginForm.password.data):
+            session.clear()
+            session['user_id'] = user.id
+            flash("Successfully Enter")
+            return redirect(url_for('main.index'))
+        flash('Invalid Username or Password.')
+    if registrationForm.registrationSubmit.data and registrationForm.validate():
+        user = User(username=registrationForm.username.data,
+                    password=registrationForm.password.data)
+        db.session.add(user)
+        db.session.commit()
+        session.clear()
+        flash("You Can Now Login.")
+    return render_template('login&register2.html', loginForm=loginForm, registrationForm=registrationForm)
 
 # @main.route('/login', methods=['GET', 'POST'])
 # def login():
@@ -117,8 +154,11 @@ def upload():
 
 
 # main.add_url_rule("/download/<name>", endpoint="dowwnload_file", build_only=True)
-@main.route('/download/<name>')
-def download_file(name):
-    return send_from_directory(current_app.config["PRODUCT_UPLOAD_FOLDER"], name)
+# @main.route('/download/<name>')
+# def download_file(name):
+#     return send_from_directory(current_app.config["PRODUCT_UPLOAD_FOLDER"], name)
+
+def getNameById(Id):
+    return User.query.filter_by(id=Id).with_entities(User.username).first()[0]
 
 
