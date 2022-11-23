@@ -1,6 +1,6 @@
 @import url(../css/bootstrap.min.css);
 @import url(../css/classy-nav.min.css);
-@import url(../css/owl.carousel.css);
+@import url(slideActive.css);
 * {
   margin: 0;
   padding: 0; }
@@ -241,11 +241,11 @@ img {
   -webkit-transition-duration: 500ms;
   transition-duration: 500ms; }
   @media only screen and (max-width: 767px) {
-    .header_area .classy-nav-container {
+    .header_area .nav-container {
       -ms-flex-wrap: wrap;
       flex-wrap: wrap; } }
   @media only screen and (max-width: 767px) {
-    .header_area .classy-nav-container .classy-navbar-toggler {
+    .header_area .nav-container .classy-navbar-toggler {
       margin-left: auto;
       margin-right: 15px; } }
   .header_area .classy-navbar,
@@ -1842,7 +1842,34 @@ text-decoration: none;
             text-decoration: none;
           }
 
+.nav-container {
+    position: relative;
+    z-index: 100;
+    background: linear-gradient(200deg,#d3878c,#194558);
+}
 
+.nav-container *{
+  box-sizing:border-box
+}
+.nav-container a{
+  -webkit-transition-duration:.5s;
+  transition-duration:.5s;
+  text-decoration:none;
+  outline:0;
+  font-size:14px;
+  font-weight:400;
+  color:#232323;
+  display:inline-block
+}
+.nav-container a:focus,
+.nav-container a:hover{
+  -webkit-transition-duration:.5s;
+  transition-duration:.5s;
+  text-decoration:none;
+  outline:0;
+  font-size:14px;
+  font-weight:400;
+  color:#1abc9c}
 /* ##### The End ##### */
 
 /*# sourceMappingURL=core-style.css.map */
