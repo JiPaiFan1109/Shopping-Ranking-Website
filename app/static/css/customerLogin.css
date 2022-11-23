@@ -11,10 +11,9 @@ body{
     display: flex;
     align-items: center;
     justify-content: center;
+    /*background: linear-gradient(200deg,#d3878c,#194558);*/
     background-image: url("../img/b.jpg");
     background-size: 100%, 100%;
-    /*background: radial-gradient(200% 100% at right top,#f7f7b6,#e96f92,#1b2947);*/
-    /*background: radial-gradient(220% 105% at left bottom ,#1b2947 10%,#75517d 40%,#e96f92 65%,#f7f7b6);*/
 }
 
 .container{
@@ -30,8 +29,8 @@ body{
     /* Absolute positioning */
     position: absolute;
     top: -10%;
-    left: 44.6%;
-    background-color: #010124;
+    left: 5%;
+    background-color: #603813;
     width: 320px;
     height: 500px;
     border-radius: 5px;
@@ -41,11 +40,11 @@ body{
      align-items: center;
      justify-content: center;
      z-index: 2;
-     /* Animation transitions speed up after deceleration */
+     /* Flexible layout Horizontal + vertical centering */
      transition: 0.5s ease-in-out;
 }
 
-.login-box,.register-box{
+.register-box,.login-box{
     /* Flexible layout Arranged vertically */
     display: flex;
     flex-direction: column;
@@ -78,7 +77,7 @@ input{
     text-indent: 10px;
     margin: 8px 0;
     font-size: 14px;
-    /* Word spacing  */
+    /* Word spacing */
     letter-spacing: 2px;
 }
 input::placeholder{
@@ -96,13 +95,6 @@ input:focus{
 input:focus::placeholder{
     opacity: 0;
 }
-
-input::placeholder{
-    color: #fff;
-}
-
-
-
 
 .from-box button{
     width: 70%;
@@ -145,7 +137,7 @@ input::placeholder{
 }
 
 .con-box h2{
-    color: #8e9aaf;
+    color: #16A085;
     font-size: 25px;
     font-weight: bold;
     letter-spacing: 3px;
@@ -156,11 +148,11 @@ input::placeholder{
 .con-box p{
     font-size: 12px;
     letter-spacing: 2px;
-    color: #8e9aaf;
+    color: #16A085;
     text-align: center;
 }
 .con-box span{
-    color: #d3b7d8;
+    color: #F4D03F;
 }
 
 .con-box img{
@@ -170,11 +162,12 @@ input::placeholder{
     margin: 40px 0;
 }
 
+
 .con-box button{
     margin-top: 3%;
     background-color: #fff;
-    color: #213e96;
-    border: 1px solid #5269ad;
+    color: #603813;
+    border: 1px solid #b29f94;
     border-radius: 7px;
     padding: 6px 10px;
     letter-spacing: 1px;
@@ -183,14 +176,14 @@ input::placeholder{
     cursor: pointer;
 }
 .con-box button:hover{
-    background-color: #5269ad;
+    background-color: #b29f94;
     color: #f6f6f6;
 }
 input.Submit{
     margin-top: 3%;
     background-color: #fff;
-    color: #213e96;
-    border: 1px solid #5269ad;
+    color: #603813;
+    border: 1px solid #b29f94;
     border-radius: 7px;
     padding: 6px 10px;
     letter-spacing: 1px;
@@ -199,22 +192,23 @@ input.Submit{
     cursor: pointer;
 }
 input.a:hover{
-    background-color: #5269ad;
+    background-color: #b29f94;
     color: #f6f6f6;
 }
 div.contain.flash{
 	position: absolute;
 	z-index: 999;
-	width: 50%;
+	width: 40%;
+    top: 0;
 	text-align: center;
-	left: 25%;
+	left: calc(50%- 20px);
 }
 .alert-info{
 	font-size: 18px;
     font-family: 'Arial Rounded MT Bold';
     background-image: linear-gradient(to right, #314755 0%, #26a0da  51%, #314755  100%);
     margin: 10px;
-    padding: 15px 45px;
+    padding: 18px 26px;
     text-align: center;
     text-transform: uppercase;
     transition: 0.5s;
@@ -226,30 +220,11 @@ div.contain.flash{
 
 }
 
-         /*.btn-grad {*/
-         /*   background-image: linear-gradient(to right, #314755 0%, #26a0da  51%, #314755  100%);*/
-         /*   margin: 10px;*/
-         /*   padding: 15px 45px;*/
-         /*   text-align: center;*/
-         /*   text-transform: uppercase;*/
-         /*   transition: 0.5s;*/
-         /*   background-size: 200% auto;*/
-         /*   color: white;            */
-         /*   box-shadow: 0 0 20px #eee;*/
-         /*   border-radius: 10px;*/
-         /*   display: block;*/
-         /* }*/
-
-         /* .btn-grad:hover {*/
-         /*   background-position: right center; !* change the direction of the change here *!*/
-         /*   color: #fff;*/
-         /*   text-decoration: none;*/
-         /* }*/
 
 .btn-grad {
 background-image: linear-gradient(to right, #77A1D3 0%, #79CBCA  51%, #77A1D3  100%);
-margin: 10px;
-padding: 15px 45px;
+margin: 0px;
+padding: 5px 15px;
 text-align: center;
 text-transform: uppercase;
 transition: 0.5s;
@@ -266,33 +241,9 @@ color: #fff;
 text-decoration: none;
 }
 
-button.closeU{
-  float: right;
-  font-size: 21px;
-  font-weight: bold;
-  line-height: 1;
-  color: #000;
-  text-shadow: 0 1px 0 #fff;
-  filter: alpha(opacity=20);
-  opacity: .6;
-}
-.closeU:hover,
-/*When the mouse is placed on the button*/
-.closeU:focus {
-  color: #000;
-  text-decoration: none;
-  cursor: pointer;
-  filter: alpha(opacity=50);
-  opacity: .8;
-}
-/*button has no border*/
-button.closeU {
-  -webkit-appearance: none;
-  padding: 0;
-  cursor: pointer;
-  background: transparent;
-  border: 0;
-}
+
+
+
 #back{
      margin-top: 3%;
     background-color: #fff;
@@ -310,9 +261,11 @@ button.closeU {
     cursor: pointer;
 }
 #back .img{
-    width: 100%;
+    width: 110%;
 }
 #back:hover{
     background-color: #5269ad;
     color: #f6f6f6;
 }
+
+

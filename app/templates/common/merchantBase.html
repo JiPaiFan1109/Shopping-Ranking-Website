@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+        <link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}"><!--引入项目的图标，将需要的 ico 文件放到 static/images 文件夹下．-->
+
+        <title>{% block title %}GoodBuy{% endblock %}</title>
+        <!--Set the title of the web page, through such settings, you can use some features of jinja2 to set the title of each web page incomprehensible．-->
+
+        {% block css %}　<!--CSS module area-->
+        <!-- Bootstrap core CSS -->
+
+        <!-- Custom styles for this template -->
+        <link href="{{ url_for('static', filename='css/merchantStyle.css') }}" rel="stylesheet">
+        {% endblock %}
+    </head>
+
+    <body>
+        {% include "common/merchantHeader.html" %}<!--Introduce header templates for web pages-->
+{% block flash_message %}
+    <div class="contain flash" style="position: absolute; left: calc(30%)" >
+	{% for message in get_flashed_messages() %}
+	    <div class="alert alert-info">
+            <button type="button" class="btn-grad" data-dismiss="alert" aria-label="Close" style="float: right">
+		<span aria-hidden="true">Close</span>
+  </button><strong>{{ message }}</strong>
+</div>
+{% endfor %}
+	</div>
+{% endblock %}
+
+                {% block content %}<!--Customize the template area-->
+
+                {% endblock %}
+           <!--/row-->
+
+        </div>
+        {% include "common/footer.html" %}<!--Introduce the bottom template of the web page-->
+        {% block js %}
+
+        <script src="{{ url_for('static', filename='js/jquery/jquery-2.2.4.min.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/slidePlugins.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/classy-nav.min.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/slideActive.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/popWindow.js') }}"></script>
+        {% endblock %}
+    </body>
+</html>
