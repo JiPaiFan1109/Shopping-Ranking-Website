@@ -29,6 +29,7 @@ def load_logged_in_user():
     else:
         g.user = User.query.get(int(user_id))
 
+
 @main.route('/', methods=['GET', 'POST'])
 def index():
     photoPosition = []
@@ -46,7 +47,7 @@ def index():
         description.append(text[0])
     return render_template("index.html",
                            photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description,
-                           product=product)
+                           products=product)
 
 @main.route('/merchantIndex', methods=['GET', 'POST'])
 def merchantIndex():
@@ -146,7 +147,7 @@ def upload():
         if not os.path.exists(savePath):
             os.makedirs(savePath)
         productForm.productPhoto.data.save(os.path.join(savePath, fileName))  # 保存文件
-        newProduct = UploadProduct(productPhoto=savePath+'/'+fileName,
+        newProduct = UploadProduct(productPhoto=savePath+'\\'+fileName,
                                    merchantId=session.get('user_id'),
                                    productName=productForm.productName.data,
                                    description=productForm.description.data)
