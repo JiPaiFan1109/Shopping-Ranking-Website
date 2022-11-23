@@ -45,9 +45,9 @@ def index():
         description.append(text[0])
     return render_template("index.html", photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description)
 
-@main.route('/index2', methods=['GET', 'POST'])
-def index2():
-    return render_template("index2.html")
+@main.route('/merchantIndex', methods=['GET', 'POST'])
+def merchantIndex():
+    return render_template("merchantIndex.html")
 
 @main.route('/login&register', methods=['GET', 'POST'])
 def loginAndRegister():
