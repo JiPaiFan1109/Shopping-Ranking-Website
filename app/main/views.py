@@ -31,8 +31,22 @@ def load_logged_in_user():
 
 @main.route('/', methods=['GET', 'POST'])
 def index():
+    photoPosition = []
+    merchantName = []
+    productName = []
+    description = []
     product = UploadProduct.query.order_by(UploadProduct.id).all()
-    return render_template("index.html", products=product)
+    for position in UploadProduct.query.with_entities(UploadProduct.productPhoto).order_by(UploadProduct.id).all():
+        photoPosition.append(position[0])
+    for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).order_by(UploadProduct.id).all():
+        merchantName.append(getNameById(merchantId[0]))
+    for name in UploadProduct.query.with_entities(UploadProduct.productName).order_by(UploadProduct.id).all():
+        productName.append(name[0])
+    for text in UploadProduct.query.with_entities(UploadProduct.description).order_by(UploadProduct.id).all():
+        description.append(text[0])
+    return render_template("index.html",
+                           photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description,
+                           product=product)
 
 @main.route('/merchantIndex', methods=['GET', 'POST'])
 def merchantIndex():
