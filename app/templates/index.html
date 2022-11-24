@@ -122,8 +122,7 @@
                         {% for UploadProduct in products %}
                         <div class="single-product-wrapper" style="background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
                             <div class="product-img">
-                                <img src="{{ UploadProduct.productPhoto }}" alt="">
-                                {{ UploadProduct.productPhoto}}
+                                <img src={{UploadProduct.productPhoto }} alt="">
                                 <div class="product-favourite">
                                     <a href="#" class="favme fa fa-heart"></a>
                                 </div>
@@ -131,7 +130,7 @@
                             <div class="product-description">
                                 <span>{{ UploadProduct.productName}}</span>
                                 <a href="single-product-details.html">
-                                    <h6>{{ UploadProduct.description}}</h6>
+                                    <h6>{{UploadProduct.description}}</h6>
                                 </a>
                                 <p class="product-price">{{UploadProduct.merchantId}}</p>
                                 <div class="hover-content">
@@ -148,7 +147,7 @@
                         <div class="single-product-wrapper" style="background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
                             <!-- Product Image -->
                             <div class="product-img">
-                                <img src="../static/img/product-img/product-6.jpg" alt="">
+                                <img src="../static/products/20221123220823_3.jpeg" alt="">
 
                                 <div class="product-favourite">
                                     <a href="#" class="favme fa fa-heart"></a>

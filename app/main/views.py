@@ -143,11 +143,12 @@ def upload():
         # f.filename.rsplit('.', 1)[1] 获取文件的后缀
         fileName = datetime.now().strftime("%Y%m%d%H%M%S") + "_" + str(random_num) + "." + fileName.rsplit('.', 1)[1]
         savePath = current_app.config['PRODUCT_UPLOAD_FOLDER']  # 获取当前项目的文件路径
+        storePath = os.getcwd() + '\\app\\static\\products'
         # 如果文件夹不存在，就创建文件夹
-        if not os.path.exists(savePath):
-            os.makedirs(savePath)
-        productForm.productPhoto.data.save(os.path.join(savePath, fileName))  # 保存文件
-        newProduct = UploadProduct(productPhoto=savePath+'\\'+fileName,
+        if not os.path.exists(storePath):
+            os.makedirs(storePath)
+        productForm.productPhoto.data.save(os.path.join(storePath, fileName))  # 保存文件
+        newProduct = UploadProduct(productPhoto=savePath+fileName,
                                    merchantId=session.get('user_id'),
                                    productName=productForm.productName.data,
                                    description=productForm.description.data)
