@@ -157,6 +157,10 @@ def upload():
         flash('You Have Successfully Upload A New Product Information.')
     return render_template("upload.html", productForm=productForm)
 
+@main.route('/product/<int:id>')
+def product(id):
+    chosenProduct = UploadProduct.query.get_or_404(id)
+    return render_template('product.html', products=[chosenProduct])
 
 # main.add_url_rule("/download/<name>", endpoint="dowwnload_file", build_only=True)
 # @main.route('/download/<name>')
