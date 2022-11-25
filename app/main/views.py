@@ -9,7 +9,7 @@ from werkzeug.utils import secure_filename, send_from_directory
 
 from . import main
 from .. import db
-from ..models import User, Permission, UploadProduct
+from ..models import User, UploadProduct, Merchant, Customer
 from .forms import LoginForm, RegistrationForm, ProductForm
 
 def login_required(view):
@@ -59,16 +59,24 @@ def loginAndRegister():
     registrationForm = RegistrationForm()
     if loginForm.loginSubmit.data and loginForm.validate():
         user = User.query.filter_by(username=loginForm.username.data).first()
-        if user is not None and user.verify_password(loginForm.password.data):
+        if user is not None and user.is_customer and user.verify_password(loginForm.password.data) :
             session.clear()
             session['user_id'] = user.id
             flash("Successfully Enter")
             return redirect(url_for('main.index'))
         flash('Invalid Username or Password.')
     if registrationForm.registrationSubmit.data and registrationForm.validate():
+
         user = User(username=registrationForm.username.data,
-                    password=registrationForm.password.data)
+                    password=registrationForm.password.data,
+                    is_customer=True)
         db.session.add(user)
+        db.session.commit()
+        session.clear()
+
+        registeredCustomer = User.query.filter_by(username=registrationForm.username.data).first()
+        customer = Customer(customerId=registeredCustomer.id)
+        db.session.add(customer)
         db.session.commit()
         session.clear()
         flash("You Can Now Login.")
@@ -80,7 +88,7 @@ def loginAndRegister2():
     registrationForm = RegistrationForm()
     if loginForm.loginSubmit.data and loginForm.validate():
         user = User.query.filter_by(username=loginForm.username.data).first()
-        if user is not None and user.verify_password(loginForm.password.data):
+        if user is not None and not user.is_customer and user.verify_password(loginForm.password.data):
             session.clear()
             session['user_id'] = user.id
             flash("Successfully Enter")
@@ -88,8 +96,15 @@ def loginAndRegister2():
         flash('Invalid Username or Password.')
     if registrationForm.registrationSubmit.data and registrationForm.validate():
         user = User(username=registrationForm.username.data,
-                    password=registrationForm.password.data)
+                    password=registrationForm.password.data,
+                    is_customer=False)
         db.session.add(user)
+        db.session.commit()
+        session.clear()
+
+        registeredMerchant = User.query.filter_by(username=registrationForm.username.data).first()
+        merchant = Merchant(merchantId=registeredMerchant.id)
+        db.session.add(merchant)
         db.session.commit()
         session.clear()
         flash("You Can Now Login.")
@@ -142,19 +157,20 @@ def upload():
         random_num = random.randint(0, 100)
         # f.filename.rsplit('.', 1)[1] 获取文件的后缀
         fileName = datetime.now().strftime("%Y%m%d%H%M%S") + "_" + str(random_num) + "." + fileName.rsplit('.', 1)[1]
-        savePath = current_app.config['PRODUCT_UPLOAD_FOLDER']  # 获取当前项目的文件路径
-        storePath = os.getcwd() + '\\app\\static\\products'
+        absolutePath = current_app.config['PRODUCT_UPLOAD_FOLDER']  # 获取当前项目的文件路径
+        relativePath = '../static/products/'
         # 如果文件夹不存在，就创建文件夹
-        if not os.path.exists(storePath):
-            os.makedirs(storePath)
-        productForm.productPhoto.data.save(os.path.join(storePath, fileName))  # 保存文件
-        newProduct = UploadProduct(productPhoto=savePath+fileName,
+        if not os.path.exists(absolutePath):
+            os.makedirs(absolutePath)
+        productForm.productPhoto.data.save(os.path.join(absolutePath, fileName))  # 保存文件
+        newProduct = UploadProduct(productPhoto=relativePath+fileName,
                                    merchantId=session.get('user_id'),
                                    productName=productForm.productName.data,
                                    description=productForm.description.data)
         db.session.add(newProduct)
         db.session.commit()
         flash('You Have Successfully Upload A New Product Information.')
+        return redirect(url_for('main.index'))
     return render_template("upload.html", productForm=productForm)
 
 @main.route('/product/<int:id>')
@@ -162,7 +178,7 @@ def product(id):
     chosenProduct = UploadProduct.query.get_or_404(id)
     return render_template('product.html', products=[chosenProduct])
 
-# main.add_url_rule("/download/<name>", endpoint="dowwnload_file", build_only=True)
+# main.add_url_rule("/download/<name>", endpoint="download_file", build_only=True)
 # @main.route('/download/<name>')
 # def download_file(name):
 #     return send_from_directory(current_app.config["PRODUCT_UPLOAD_FOLDER"], name)

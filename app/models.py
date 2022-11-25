@@ -8,7 +8,7 @@ class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(64), unique=True, index=True)
     password_hash = db.Column(db.String(128))
-    # is_customer = db.Column(db.Boolean)
+    is_customer = db.Column(db.Boolean, nullable=False)
     role_id = db.Column(db.Integer, db.ForeignKey('roles.id'))
 
     def __init__(self, **kwargs):
@@ -105,7 +105,7 @@ class Permission:
 class Customer(db.Model):
     __tablename__ = 'customers'
     id = db.Column(db.Integer, primary_key=True)
-    customerName = db.Column(db.String(64), unique=True, index=True)
+    customerId = db.Column(db.String(64), unique=True, index=True)
 
     def __repr__(self):
         return '<Customer %r>' % self.customerName
@@ -113,7 +113,7 @@ class Customer(db.Model):
 class Merchant(db.Model):
     __tablename__ = 'merchants'
     id = db.Column(db.Integer, primary_key=True)
-    merchantName = db.Column(db.String(64), unique=True, index = True)
+    merchantId = db.Column(db.String(64), unique=True, index = True)
 
     def __repr__(self):
         return '<Merchant %r>' % self.merchantName

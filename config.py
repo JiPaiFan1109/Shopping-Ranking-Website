@@ -5,7 +5,7 @@ basedir = os.path.abspath(os.path.dirname(__file__))
 
 class Config:
     SECRET_KEY = '9e82d216207c469aa01902049ae8c3b8'
-    PRODUCT_UPLOAD_FOLDER = '../static/products/'
+    PRODUCT_UPLOAD_FOLDER = os.getcwd() + '\\app\\static\\products'
     FLASKY_ADMIN_A = 'Li Luyi'
     FLASKY_ADMIN_B = 'Li Biyao'
     MAX_CONTENT_LENGTH = 16 * 1000 * 1000
