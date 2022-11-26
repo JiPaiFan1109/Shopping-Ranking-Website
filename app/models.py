@@ -93,6 +93,7 @@ class UploadProduct(db.Model):
     productPhoto = db.Column(db.String(128))
     merchantId = db.Column(db.Integer)
     productName = db.Column(db.String)
+    price = db.Column(db.Float)
     description = db.Column(db.Text)
 
 class Permission:

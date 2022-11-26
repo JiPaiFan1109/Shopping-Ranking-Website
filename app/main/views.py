@@ -166,6 +166,7 @@ def upload():
         newProduct = UploadProduct(productPhoto=relativePath+fileName,
                                    merchantId=session.get('user_id'),
                                    productName=productForm.productName.data,
+                                   price=productForm.price.data,
                                    description=productForm.description.data)
         db.session.add(newProduct)
         db.session.commit()
