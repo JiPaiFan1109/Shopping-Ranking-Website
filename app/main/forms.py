@@ -1,23 +1,14 @@
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileRequired, FileAllowed
-from wtforms import StringField, PasswordField, FileField, BooleanField, SubmitField, TextAreaField
-from wtforms.validators import DataRequired, Length, Regexp, EqualTo
+from wtforms import StringField, PasswordField, FileField, BooleanField, SubmitField, TextAreaField, FloatField
+from wtforms.validators import DataRequired, Length, Regexp, EqualTo, NumberRange
 from wtforms import ValidationError
 
-from ..models import User, Customer, Merchant
+from ..models import User
 
 class LoginForm(FlaskForm):
-    username = StringField(label='UserName', render_kw={'placeholder': 'Username'}, validators=[DataRequired(message='Name please')])
-    password = PasswordField(label='Password', render_kw={'placeholder': 'Password'}, validators=[DataRequired(message='Password please')])
-    loginSubmit = SubmitField(label='Submit')
-
-    def validate_username(self, field):
-        if not User.query.filter_by(username=field.data).first():
-            raise ValidationError('This Username Is Not Exist.')
-
-class LoginForm2(FlaskForm):
-    username = StringField(label='UserName', render_kw={'placeholder': 'Username'}, validators=[DataRequired(message='Name please')])
-    password = PasswordField(label='Password', render_kw={'placeholder': 'Password'}, validators=[DataRequired(message='Password please')])
+    username = StringField(label='UserName', render_kw={'placeholder': 'Username'}, validators=[DataRequired(message='Name please.')])
+    password = PasswordField(label='Password', render_kw={'placeholder': 'Password'}, validators=[DataRequired(message='Password please.')])
     loginSubmit = SubmitField(label='Submit')
 
     def validate_username(self, field):
@@ -30,7 +21,7 @@ class RegistrationForm(FlaskForm):
                                        Length(min=3, max=15, message='The Username Length Should be From 3 To 15.'),
                                        Regexp('^[A-Za-z][A-Za-z0-9_.]*$', 0, message='Username Must Have Only Letters, Dots or Underscores.')])
     password = PasswordField(label='Password', render_kw={'placeholder': 'Password'},
-                             validators=[DataRequired(message='Please Enter Your Password please'),
+                             validators=[DataRequired(message='Please Enter Your Password please.'),
                                          Length(min=6, max=15, message='The Password Length Should be From 6 To 15.'),
                                          EqualTo('password2', message='Password Must Match.')])
     password2 = PasswordField(label='Confirm Password', render_kw={'placeholder': 'Confirm password'},
@@ -40,32 +31,15 @@ class RegistrationForm(FlaskForm):
 
     def validate_username(self, field):
         if User.query.filter_by(username=field.data).first():
-            raise ValidationError('Username already in use')
-
-class RegistrationForm2(FlaskForm):
-    username = StringField(label='Username', render_kw={'placeholder': 'Username'},
-                           validators=[DataRequired(message='The Username Can Not be Empty.'),
-                                       Length(min=3, max=15, message='The Username Length Should be From 3 To 15.'),
-                                       Regexp('^[A-Za-z][A-Za-z0-9_.]*$', 0, message='Username Must Have Only Letters, Dots or Underscores.')])
-    password = PasswordField(label='Password', render_kw={'placeholder': 'Password'},
-                             validators=[DataRequired(message='Please Enter Your Password please'),
-                                         Length(min=6, max=15, message='The Password Length Should be From 6 To 15.'),
-                                         EqualTo('password2', message='Password Must Match.')])
-    password2 = PasswordField(label='Confirm Password', render_kw={'placeholder': 'Confirm password'},
-                              validators=[DataRequired(message='Please Enter the Password Again.')])
-    registrationSubmit = SubmitField(label='Register')
-
-
-    def validate_username(self, field):
-        if User.query.filter_by(username=field.data).first():
-            raise ValidationError('Username already in use')
+            raise ValidationError('Username Already in Use.')
 
 class ProductForm(FlaskForm):
     productPhoto = FileField(label='Product Photo',
-                             validators=[FileRequired(message='Upload the Product Photo please'),
+                             validators=[FileRequired(message='Upload the Product Photo please.'),
                                          FileAllowed(['jpg', 'jpeg', 'png', 'gif'], message='The Photo Suffix Should be One of JPG, JPEG, PNG and GIF.')])
-    productName = StringField(label='ProductName', validators=[DataRequired(message='Enter the ProductName please'), Length(min=1, max=64)])
-    description = TextAreaField(label='Description', validators=[DataRequired(message='Enter the Description to This Product please')])
+    productName = StringField(label='ProductName', validators=[DataRequired(message='Enter the ProductName please.'), Length(min=1, max=64)])
+    price = FloatField(label='ProductPrice', validators=[DataRequired(message='Enter the ProductPrice please.'), NumberRange(min=0, max=None, message='Please Enter a Positive Number.')])
+    description = TextAreaField(label='Description', validators=[DataRequired(message='Enter the Description to This Product please.')])
     submit = SubmitField('Submit')
 
 
