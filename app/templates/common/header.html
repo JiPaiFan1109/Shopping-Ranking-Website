@@ -1,73 +1,42 @@
 <header class="header_area">
         <div class="nav-container breakpoint-off d-flex align-items-center justify-content-between">
             <!-- Classy Menu -->
-            <nav class="classy-navbar" id="essenceNav">
+            <nav class="top-navbar" id="essenceNav">
                 <!-- Logo -->
 
                 <a class="text" href="{{url_for('main.index')}}" style="font-size: large;color: white;">GoodBuy</a>
 
                 <!-- Menu -->
-                <div class="classy-menu">
-                    <!-- close btn -->
-                    <div class="classycloseIcon">
-                        <div class="cross-wrap"><span class="top"></span><span class="bottom"></span></div>
-                    </div>
+                <div class="drop-menu">
                     <!-- Nav Start -->
                     <div class="classynav">
-                        <ul>
-                            {% if g.user %}
-                                <li><a href="{{url_for('main.index')}}" style="font-size: large;color: white;">&nbsp;Hi, {{ g.user['username'] }}</a>
-                                    <ul class="dropdown" style="font-size: large;background-image: linear-gradient(to top, #d5d4d0 0%, #d5d4d0 1%, #eeeeec 31%, #efeeec 75%, #e9e9e7 100%);;">
-                                        <li><a href="{{url_for('main.logout')}}">Log out</a></li>
-
-                                    </ul>
-                                </li>
+                    <div class="dropdown">
+                        {% if g.user %}
+                        <a href="{{url_for('main.index')}}">
+                            <button class="dropbtn">Hi, {{ g.user['username'] }}</button>
+                        </a>
+                            <div class="dropdown-content">
+                                <a href="{{url_for('main.logout')}}">Logout</a></div>
                             {% else %}
-                                <li><a href="{{url_for('main.index')}}" style="font-size: large;color: white;">Hi, Stranger!</a></li>
-                            {% endif %}
-                            <li><a href="{{url_for('main.shop')}}" style="font-size: large;color: white;">Shop</a>
-                                <div class="megamenu" style="font-size: large;background-image: linear-gradient(to top, #d5d4d0 0%, #d5d4d0 1%, #eeeeec 31%, #efeeec 75%, #e9e9e7 100%);;">
-                                    <ul class="single-mega cn-col-4">
-                                        <li class="title" style="font-size: large;"><b>Women's Collection</b></li>
-                                        <li><a href="shop.html">Dresses</a></li>
-                                        <li><a href="shop.html">Blouses &amp; Shirts</a></li>
-                                        <li><a href="shop.html">T-shirts</a></li>
-                                        <li><a href="shop.html">Rompers</a></li>
-                                        <li><a href="shop.html">Bras &amp; Panties</a></li>
-                                    </ul>
-                                    <ul class="single-mega cn-col-4">
-                                        <li class="title" style="font-size: large;"><b>Men's Collection</b></li>
-                                        <li><a href="shop.html">T-Shirts</a></li>
-                                        <li><a href="shop.html">Polo</a></li>
-                                        <li><a href="shop.html">Shirts</a></li>
-                                        <li><a href="shop.html">Jackets</a></li>
-                                        <li><a href="shop.html">Trench</a></li>
-                                    </ul>
-                                    <ul class="single-mega cn-col-4">
-                                        <li class="title" style="font-size: large;"><b>Kid's Collection</b></li>
-                                        <li><a href="shop.html">Dresses</a></li>
-                                        <li><a href="shop.html">Shirts</a></li>
-                                        <li><a href="shop.html">T-shirts</a></li>
-                                        <li><a href="shop.html">Jackets</a></li>
-                                        <li><a href="shop.html">Trench</a></li>
-                                    </ul>
-                                    <div class="single-mega cn-col-4">
-                                        <img src="../static/img/bg-img/bg-6.jpg" alt="">
-                                    </div>
-                                </div>
-                            </li>
-                            <li><a href="#" style="font-size: large;color: white;">Pages</a>
-                                <ul class="dropdown" style="font-size: large;background-image: linear-gradient(to top, #d5d4d0 0%, #d5d4d0 1%, #eeeeec 31%, #efeeec 75%, #e9e9e7 100%);;">
-                                    <li><a href="index.html">Home</a></li>
-                                    <li><a href="shop.html">Shop</a></li>
-                                    <li><a href="single-product-details.html">Product Details</a></li>
-                                    <li><a href="checkout.html">Checkout</a></li>
-                                    <li><a href="contact.html">Contact</a></li>
-                                </ul>
-                            </li>
-{#                            <li><a href="javascript:void(0)" onclick="displayWindow()">Contact</a></li>#}
+                                   <a href="{{url_for('main.index')}}"><button class="dropbtn">Hi, Stranger!</button></a>
 
-                        </ul>
+                            {% endif %}
+                        </div>
+
+                        <div class="dropdown">
+                           <button class="dropbtn">Pages</button>
+                           <div class="dropdown-content">
+                            <a href="{{url_for('main.index')}}">Home</a>
+                            <a href="{{url_for('main.shop')}}">Shop</a>
+                            <a href="{{url_for('main.product') }}">Product Details</a>
+                           </div>
+                        </div>
+
+                    <div>
+                        <a href="{{url_for('main.shop')}}">
+                            <span style="color: white; font-size: large">Shop&emsp; </span>
+                        </a>
+                    </div>
                     <div>
                         <a href="javascript:void(0)" onclick="displayWindow()">
                             <span style="color: white; font-size: large">Contact</span>
@@ -112,85 +81,3 @@
             </div>
         </div>
     </header>
-    <!-- ##### Header Area End ##### -->
-
-    <!-- ##### Right Side Cart Area ##### -->
-    <div class="cart-bg-overlay"></div>
-
-    <div class="right-side-cart-area">
-
-        <!-- Cart Button -->
-        <div class="cart-button">
-            <a href="#" id="rightSidebar"><img src="../static/img/core-img/bag.svg" alt=""> <span>3</span></a>
-        </div>
-
-        <div class="sidebar-content d-flex">
-
-            <!-- Cart List Area -->
-            <div class="sidebar-List">
-                <!-- Single Cart Item -->
-                <div class="sidebar-item">
-                    <a href="#" class="product-image">
-                        <img src="../static/img/product-img/product-1.jpg" class="cart-thumb" alt="">
-
-                        <div class="cart-item-desc">
-                          <span class="product-remove"><i class="fa fa-close" aria-hidden="true"></i></span>
-                            <span class="badge">Mango</span>
-                            <h6>Button Through Strap Mini Dress</h6>
-                            <p class="size">Size: S</p>
-                            <p class="color">Color: Red</p>
-                            <p class="price">$45.00</p>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Single Cart Item -->
-                <div class="sidebar-item">
-                    <a href="#" class="product-image">
-                        <img src="../static/img/product-img/product-2.jpg" class="cart-thumb" alt="">
-
-                        <div class="cart-item-desc">
-                          <span class="product-remove"><i class="fa fa-close" aria-hidden="true"></i></span>
-                            <span class="badge">Mango</span>
-                            <h6>Button Through Strap Mini Dress</h6>
-                            <p class="size">Size: S</p>
-                            <p class="color">Color: Red</p>
-                            <p class="price">$45.00</p>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Single Cart Item -->
-                <div class="sidebar-item">
-                    <a href="#" class="product-image">
-                        <img src="../static/img/product-img/product-3.jpg" class="cart-thumb" alt="">
-
-                        <div class="cart-item-desc">
-                          <span class="product-remove"><i class="fa fa-close" aria-hidden="true"></i></span>
-                            <span class="badge">Mango</span>
-                            <h6>Button Through Strap Mini Dress</h6>
-                            <p class="size">Size: S</p>
-                            <p class="color">Color: Red</p>
-                            <p class="price">$45.00</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Cart Summary -->
-            <div class="cart-amount-summary">
-
-                <h2>Summary</h2>
-                <ul class="summary-table">
-                    <li><span>subtotal:</span> <span>$274.00</span></li>
-                    <li><span>delivery:</span> <span>Free</span></li>
-                    <li><span>discount:</span> <span>-15%</span></li>
-                    <li><span>total:</span> <span>$232.00</span></li>
-                </ul>
-                <div class="checkout-btn mt-100">
-                    <a href="checkout.html" class="btn essence-btn">check out</a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- ##### Right Side Cart End ##### -->
