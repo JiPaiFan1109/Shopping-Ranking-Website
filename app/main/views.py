@@ -177,7 +177,8 @@ def upload():
 @main.route('/product/<int:id>')
 def product(id):
     chosenProduct = UploadProduct.query.get_or_404(id)
-    return render_template('product.html', products=[chosenProduct])
+    merchantName = getNameById(chosenProduct.merchantId)
+    return render_template('product.html', products=[chosenProduct], merchantName=merchantName)
 
 # main.add_url_rule("/download/<name>", endpoint="download_file", build_only=True)
 # @main.route('/download/<name>')
