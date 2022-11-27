@@ -180,6 +180,15 @@ def product(id):
     merchantName = getNameById(chosenProduct.merchantId)
     return render_template('product.html', products=[chosenProduct], merchantName=merchantName)
 
+@main.route('/getTheme', methods=['GET'])
+def getTheme():
+    css_object = open('app/static/css/theme.txt', "r")
+    try:
+        css_string = css_object.read()
+    finally:
+        css_object.close()
+    return css_string
+
 # main.add_url_rule("/download/<name>", endpoint="download_file", build_only=True)
 # @main.route('/download/<name>')
 # def download_file(name):
