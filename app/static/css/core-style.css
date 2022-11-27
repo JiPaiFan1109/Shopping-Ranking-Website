@@ -1001,7 +1001,7 @@ img {
     .single_product_details_area .single_product_desc .product-price {
       margin-bottom: 0;
       font-family: "Ubuntu", sans-serif;
-      font-size: 44px;
+      font-size: 24px;
       color: #dc0345;
       font-weight: 700; }
       @media only screen and (min-width: 768px) and (max-width: 991px) {
@@ -2069,12 +2069,12 @@ text-decoration: none;
 .dropdown:hover .dropbtn {
     background-color: transparent;
 }
-/* ##### The End ##### */
 
-/* 主题新增样式 */
 #theme {
   color: #fff;
   font-size: large;
   margin-left: 15px;
 }
+/* ##### The End ##### */
+
 /*# sourceMappingURL=core-style.css.map */

@@ -41,15 +41,35 @@
                             <span style="color: white; font-size: large">Contact</span>
                         </a>
 		            </div>
+                    {# <li><a href="javascript:void(0)" onclick="displayWindow()">Contact</a></li>#}
+                        <!-- 主图新增代码 -->
+                        <li>
+                            <a href="javascript:void(0)" onclick="displayWindow()"
+                                style="color: white; font-size: large">
+                                Contact
+                            </a>
+                        </li>
+                        <li><a href="javascript:;" id="theme">Light</a></li>
+
+                    </ul>
+
+                    <!-- 主图新增注释代码
+                    <div>
+                        <a href="javascript:void(0)" onclick="displayWindow()">
+                            <span style="color: white; font-size: large">Contact</span>
+                        </a>
+                    </div>
+                    -->
                     <div id="window" class="window_css">
-			            <a href="javascript:void(0)" onclick="hideWindow()">
-				            <button id="btn-jump">Close</button>
-			            </a>
+                        <a href="javascript:void(0)" onclick="hideWindow()">
+                            <button id="btn-jump">Close</button>
+                        </a>
                         <br>
-                        <p style="font-size: x-large; position: relative; left:calc(20%); color: #007fff">Feel free to contact us by email!</p>
-		            </div>
-		<!--出现悬浮窗口后,背景变暗-->
-		            <div id="shadow" class="shadow_css"></div>
+                        <p style="font-size: x-large; position: relative; left:calc(20%); color: #007fff">Feel free to
+                            contact us by email!</p>
+                    </div>
+                    <!--出现悬浮窗口后,背景变暗-->
+                    <div id="shadow" class="shadow_css"></div>
                     </div>
                     <!-- Nav End -->
                 </div>
