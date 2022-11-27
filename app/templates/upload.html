@@ -37,13 +37,20 @@
                         {{error}}</span>
                         {% endfor %}
                     </div>
-                     <div class="formGroup">
+                    <div class="form-group" >
+                        {{productForm.price(class='Price')}}
+                        {% for error in productForm.price.errors %}
+                            <span style="color: red;">
+                        {{error}}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="formGroup">
                         {{productForm.description(class='Description')}}
                         {% for error in productForm.description.errors %}
                             <span style="color: red;">
                         {{error}}</span>
                         {% endfor %}
-                     </div>
+                    </div>
                 <div class="form-group">{{productForm.submit(class="Submit a")}}</div>
                 </form>
 

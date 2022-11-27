@@ -32,7 +32,7 @@
     <!-- ##### Right Side Cart End ##### -->
 
 
-    <section class="ad_area bg-img background-overlay" style="background-image: url(../static/img/bg2.jpg); background-size: 100%, 100%">
+    <section class="ad_area bg-img background-overlay" >
         <div class="container h-100">
             <div class="row h-100 align-items-center">
                 <div class="col-12">
@@ -122,22 +122,23 @@
                         {% for UploadProduct in products %}
                         <div class="single-product-wrapper" style="background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
                             <div class="product-img">
+                                <a href="{{ url_for('.product', id=UploadProduct.id) }}" class="favme fa fa-heart">
                                 <img src={{UploadProduct.productPhoto }} alt="">
                                 <div class="product-favourite">
-                                    <a href="{{ url_for('.product', id=UploadProduct.id) }}" class="favme fa fa-heart"></a>
                                 </div>
+                                </a>
                             </div>
                             <div class="product-description">
                                 <span>{{ UploadProduct.productName}}</span>
-                                <a href="{{ url_for('.product', id=UploadProduct.id) }}" class="favme fa fa-heart">
+                                <a href="{{ url_for('.product', id=UploadProduct.id) }}">
                                     <h6>{{UploadProduct.description}}</h6>
                                 </a>
-                                <p class="product-price">{{merchantName[UploadProduct.merchantId - 1]}}</p>
-                                <div class="hover-content">
-                                    <div class="add-to-cart-btn">
-                                        <a href="{{ url_for('.product', id=UploadProduct.id) }}" class="favme fa fa-heart">Add to Cart</a>
-                                    </div>
-                                </div>
+                                <a href="{{ url_for('.product', id=UploadProduct.id) }}">
+                                    <h6>{{UploadProduct.price}}</h6>
+                                </a>
+                                <a href="{{ url_for('.product', id=UploadProduct.id) }}">
+                                    <h6>{{merchantName[UploadProduct.id - 1]}}</h6>
+                                </a>
                             </div>
                         </div>
                         {% endfor %}

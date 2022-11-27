@@ -153,6 +153,8 @@ img {
 .bg-img {
   background-position: center center;
   background-size: cover;
+  background-image: url("../img/bg3.jpg");
+  background-size: 100%;
   background-repeat: no-repeat; }
 
 .bg-white {
@@ -981,7 +983,7 @@ img {
       .single_product_details_area .single_product_desc {
         padding: 30px 3%; } }
     .single_product_details_area .single_product_desc span {
-      font-size: 14px;
+      font-size: 40px;
       text-transform: uppercase;
       font-weight: 600;
       color: #787878;
@@ -1000,7 +1002,7 @@ img {
     .single_product_details_area .single_product_desc .product-price {
       margin-bottom: 0;
       font-family: "Ubuntu", sans-serif;
-      font-size: 24px;
+      font-size: 44px;
       color: #dc0345;
       font-weight: 700; }
       @media only screen and (min-width: 768px) and (max-width: 991px) {
@@ -1015,10 +1017,10 @@ img {
         text-decoration: line-through;
         margin-right: 15px; }
     .single_product_details_area .single_product_desc .product-desc {
-      font-size: 16px; }
+      font-size: 40px; }
       @media only screen and (min-width: 768px) and (max-width: 991px) {
         .single_product_details_area .single_product_desc .product-desc {
-          font-size: 14px; } }
+          font-size: 40px; } }
     .single_product_details_area .single_product_desc .nice-select {
       position: relative;
       z-index: 100;

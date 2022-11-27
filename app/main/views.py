@@ -92,7 +92,7 @@ def loginAndRegister2():
             session.clear()
             session['user_id'] = user.id
             flash("Successfully Enter")
-            return redirect(url_for('main.index'))
+            return redirect(url_for('main.merchantIndex'))
         flash('Invalid Username or Password.')
     if registrationForm.registrationSubmit.data and registrationForm.validate():
         user = User(username=registrationForm.username.data,
