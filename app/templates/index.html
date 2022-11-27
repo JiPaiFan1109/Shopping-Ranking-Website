@@ -132,7 +132,7 @@
                                 <a href="{{ url_for('.product', id=UploadProduct.id) }}" class="favme fa fa-heart">
                                     <h6>{{UploadProduct.description}}</h6>
                                 </a>
-                                <p class="product-price">{{merchantName[UploadProduct.merchantId - 1]}}</p>
+                                <p class="product-price">{{merchantName[UploadProduct.Id - 1]}}</p>
                                 <div class="hover-content">
                                     <div class="add-to-cart-btn">
                                         <a href="{{ url_for('.product', id=UploadProduct.id) }}" class="favme fa fa-heart">Add to Cart</a>

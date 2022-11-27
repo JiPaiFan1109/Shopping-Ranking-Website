@@ -92,7 +92,7 @@ def loginAndRegister2():
             session.clear()
             session['user_id'] = user.id
             flash("Successfully Enter")
-            return redirect(url_for('main.index'))
+            return redirect(url_for('main.merchantIndex'))
         flash('Invalid Username or Password.')
     if registrationForm.registrationSubmit.data and registrationForm.validate():
         user = User(username=registrationForm.username.data,
@@ -177,7 +177,8 @@ def upload():
 @main.route('/product/<int:id>')
 def product(id):
     chosenProduct = UploadProduct.query.get_or_404(id)
-    return render_template('product.html', products=[chosenProduct])
+    merchantName = getNameById(chosenProduct.merchantId)
+    return render_template('product.html', products=[chosenProduct], merchantName=merchantName)
 
 # main.add_url_rule("/download/<name>", endpoint="download_file", build_only=True)
 # @main.route('/download/<name>')
