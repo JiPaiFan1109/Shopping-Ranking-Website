@@ -215,7 +215,39 @@ textarea.Description:focus{
 textarea.Description:focus::placeholder{
     opacity: 0;
 }
+input[type=file]{
+    height:50px;
+    width:460px;
+    box-sizing: border-box;
+    border:4px solid #1f6377;
+    border-radius: 7px;
+    outline: none;
+    background-color: white;
+<!--        opacity:0.8;-->
+    color: black;
+    font-size: 20px;
+    background-size: 27px;
+    background-repeat: no-repeat;
+    padding: 5px 20px 5px 40px;
+    position:absolute;
+    margin-top: -50px;
 
+}
+input[type=file]::placeholder{
+    color: black;
+}
+
+
+
+input[type=file]:focus{
+    color: black;
+    outline: none;
+    border-bottom: 1px solid #03e9f4;
+    transition: 0.5s;
+}
+input[type=file]:focus::placeholder{
+    opacity: 0;
+}
 input.Submit{
     margin-top: -3%;
     background-color: #fff;
