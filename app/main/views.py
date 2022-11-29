@@ -51,7 +51,21 @@ def index():
 
 @main.route('/merchantIndex', methods=['GET', 'POST'])
 def merchantIndex():
-    return render_template("merchantIndex.html")
+    photoPosition = []
+    merchantName = []
+    productName = []
+    description = []
+    product = UploadProduct.query.order_by(UploadProduct.id).all()
+    for position in UploadProduct.query.with_entities(UploadProduct.productPhoto).order_by(UploadProduct.id).all():
+        photoPosition.append(position[0])
+    for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).order_by(UploadProduct.id).all():
+        merchantName.append(getNameById(merchantId[0]))
+    for name in UploadProduct.query.with_entities(UploadProduct.productName).order_by(UploadProduct.id).all():
+        productName.append(name[0])
+    for text in UploadProduct.query.with_entities(UploadProduct.description).order_by(UploadProduct.id).all():
+        description.append(text[0])
+    return render_template("merchantIndex.html", photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description,
+                           products=product)
 
 @main.route('/login&register', methods=['GET', 'POST'])
 def loginAndRegister():

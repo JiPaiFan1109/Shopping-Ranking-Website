@@ -34,12 +34,12 @@ class RegistrationForm(FlaskForm):
             raise ValidationError('Username Already in Use.')
 
 class ProductForm(FlaskForm):
-    productPhoto = FileField(label='Product Photo',
+    productPhoto = FileField(label='Product Photo',render_kw={'placeholder': 'Product Photo'},
                              validators=[FileRequired(message='Upload the Product Photo please.'),
                                          FileAllowed(['jpg', 'jpeg', 'png', 'gif'], message='The Photo Suffix Should be One of JPG, JPEG, PNG and GIF.')])
-    productName = StringField(label='ProductName', validators=[DataRequired(message='Enter the ProductName please.'), Length(min=1, max=64)])
-    price = FloatField(label='ProductPrice', validators=[DataRequired(message='Enter the ProductPrice please.'), NumberRange(min=0, max=None, message='Please Enter a Positive Number.')])
-    description = TextAreaField(label='Description', validators=[DataRequired(message='Enter the Description to This Product please.')])
+    productName = StringField(label='ProductName', render_kw={'placeholder': 'Product Name'}, validators=[DataRequired(message='Enter the ProductName please.'), Length(min=1, max=64)])
+    price = FloatField(label='ProductPrice', render_kw={'placeholder': 'Product Price'}, validators=[DataRequired(message='Enter the ProductPrice please.'), NumberRange(min=0, max=None, message='Please Enter a Positive Number.')])
+    description = TextAreaField(label='Description', render_kw={'placeholder': 'Product Description'}, validators=[DataRequired(message='Enter the Description to This Product please.')])
     submit = SubmitField('Submit')
 
 
