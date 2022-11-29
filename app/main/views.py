@@ -182,10 +182,8 @@ def product(id):
 
 @main.route('/getTheme', methods=['GET'])
 def getTheme():
-    css_object = open('app/static/css/theme.txt', "r")
-    try:
+    with open('app/static/css/theme.txt', "r") as css_object:
         css_string = css_object.read()
-    finally:
         css_object.close()
     return css_string
 
