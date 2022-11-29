@@ -34,7 +34,7 @@ class RegistrationForm(FlaskForm):
             raise ValidationError('Username Already in Use.')
 
 class ProductForm(FlaskForm):
-    productPhoto = FileField(label='Product Photo',render_kw={'placeholder': 'Product Photo'},
+    productPhoto = FileField(label='Product Photo', render_kw={'placeholder': 'Product Photo'},
                              validators=[FileRequired(message='Upload the Product Photo please.'),
                                          FileAllowed(['jpg', 'jpeg', 'png', 'gif'], message='The Photo Suffix Should be One of JPG, JPEG, PNG and GIF.')])
     productName = StringField(label='ProductName', render_kw={'placeholder': 'Product Name'}, validators=[DataRequired(message='Enter the ProductName please.'), Length(min=1, max=64)])
