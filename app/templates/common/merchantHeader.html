@@ -4,7 +4,7 @@
             <nav class="top-navbar" id="essenceNav">
                 <!-- Logo -->
 
-                <a class="text" href="{{url_for('main.index')}}" style="font-size: large;color: white;">GoodBuy</a>
+                <a class="text" href="{{url_for('main.merchantIndex')}}" style="font-size: large;color: white;">GoodBuy</a>
 
                 <!-- Menu -->
                 <div class="drop-menu">
@@ -12,23 +12,15 @@
                     <div class="classynav">
                     <div class="dropdown">
                         {% if g.user %}
-                        <a href="{{url_for('main.index')}}">
+                        <a href="{{url_for('main.merchantIndex')}}">
                             <button class="dropbtn">Hi, {{ g.user['username'] }}</button>
                         </a>
                             <div class="dropdown-content">
-                                <a href="{{url_for('main.logout')}}">Logout</a></div>
+                                <a href="{{url_for('main.logout2')}}">Logout</a></div>
                             {% else %}
                                    <a href="{{url_for('main.index')}}"><button class="dropbtn">Hi, Stranger!</button></a>
 
                             {% endif %}
-                        </div>
-
-                        <div class="dropdown">
-                           <button class="dropbtn">Pages</button>
-                           <div class="dropdown-content">
-                            <a href="{{url_for('main.index')}}">Home</a>
-                            <a href="{{url_for('main.shop')}}">Shop</a>
-                           </div>
                         </div>
 
                     <div>

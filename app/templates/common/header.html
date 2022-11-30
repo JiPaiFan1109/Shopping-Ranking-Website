@@ -23,37 +23,18 @@
                             {% endif %}
                         </div>
 
-                        <div class="dropdown">
-                           <button class="dropbtn">Pages</button>
-                           <div class="dropdown-content">
-                            <a href="{{url_for('main.index')}}">Home</a>
-                            <a href="{{url_for('main.shop')}}">Shop</a>
-                           </div>
-                        </div>
-
                     <div>
                         <a href="{{url_for('main.shop')}}">
                             <span style="color: white; font-size: large">Shop&emsp; </span>
                         </a>
                     </div>
-                    <div>
-                        <a href="javascript:void(0)" onclick="displayWindow()">
-                            <span style="color: white; font-size: large">Contact</span>
-                        </a>
-		            </div>
                     {# <li><a href="javascript:void(0)" onclick="displayWindow()">Contact</a></li>#}
                         <!-- 主图新2增代码 -->
-                        <li><a href="javascript:" id="theme" data-theme="dark"><img src="../static/img/light.png" alt=""></a></li>
-
-                    </ul>
-
-                    <!-- 主图新增注释代码
                     <div>
                         <a href="javascript:void(0)" onclick="displayWindow()">
                             <span style="color: white; font-size: large">Contact</span>
                         </a>
                     </div>
-                    -->
                     <div id="window" class="window_css">
                         <a href="javascript:void(0)" onclick="hideWindow()">
                             <button id="btn-jump">Close</button>
@@ -62,8 +43,11 @@
                         <p style="font-size: x-large; position: relative; left:calc(20%); color: #007fff">Feel free to
                             contact us by email!</p>
                     </div>
-                    <!--出现悬浮窗口后,背景变暗-->
+                    <!--After the hover window appears, the background darkens-->
                     <div id="shadow" class="shadow_css"></div>
+                        <li><a href="javascript:" id="theme" data-theme="dark"><img src="../static/img/light.png" alt=""></a></li>
+
+                    </ul>
                     </div>
                     <!-- Nav End -->
                 </div>
@@ -77,10 +61,6 @@
                         <input type="search" name="search" id="headerSearch" class="searchColor"  placeholder="Type to search" >
                         <button type="submit"><i class="fa fa-search" aria-hidden="true"></i></button>
                     </form>
-                </div>
-                <!-- Add product area-->
-                 <div class="add-product-area">
-                    <a href=""><img src="../static/img/core-img/clipboard-plus-fill.svg" alt=""></a>
                 </div>
                 <!-- User Login Info -->
                 <div class="user-login-info">
