@@ -1,4 +1,4 @@
-// 主题新增样式
+// change light/dark mode
 var theme = window.localStorage.getItem('theme')
 var themeContent = window.localStorage.getItem('themeContent')
 if (!theme) theme = 'dark'
@@ -11,7 +11,7 @@ if (theme === 'light' && themeContent) {
 
 $('#theme').click(function () {
 	var theme = $(this).attr('data-theme')
-	// 如果是dark表示现在是dark主题，点击后即将切换到light主题
+	// If it is dark, it means that it is now the dark mode. After clicking, it will switch to the light mode
 	if (theme === 'dark') {
 		$(this).attr('data-theme', 'light')
 		$('body').addClass('light')
@@ -33,7 +33,7 @@ $('#theme').click(function () {
 		}
 	}
 
-	// 如果是light表示现在是light主题，即将变成dark主题
+	// If it is light, it means that it is now a light mode and will become a dark mode
 	if (theme === 'light') {
 		$('body').removeClass('light')
 		$(this).attr('data-theme','dark')
