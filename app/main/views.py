@@ -2,6 +2,7 @@ import os
 import random
 import functools
 from datetime import datetime
+from PIL import Image
 
 from flask import flash, render_template, session, redirect, url_for, request, make_response, g, current_app
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -21,13 +22,28 @@ def login_required(view):
         return view(**kwargs)
     return wrapped_view
 
+def login_required2(view):
+    # 限制必须登录才能访问的页面装饰器
+    @functools.wraps(view)
+    def wrapped_view(**kwargs):
+        if g.user2 is None:
+            return redirect(url_for('main.loginAndRegister2'))
+        return view(**kwargs)
+    return wrapped_view
+
 @main.before_app_request
 def load_logged_in_user():
-    user_id = session.get('user_id')
+    user_id  = session.get('user_id')
+    user_id2 = session.get('user_id2')
     if user_id is None:
         g.user = None
     else:
         g.user = User.query.get(int(user_id))
+
+    if user_id2 is None:
+        g.user2 = None
+    else:
+        g.user2 = User.query.get(int(user_id2))
 
 
 @main.route('/', methods=['GET', 'POST'])
@@ -74,25 +90,21 @@ def loginAndRegister():
     if loginForm.loginSubmit.data and loginForm.validate():
         user = User.query.filter_by(username=loginForm.username.data).first()
         if user is not None and user.is_customer and user.verify_password(loginForm.password.data) :
-            session.clear()
             session['user_id'] = user.id
             flash("Successfully Enter")
             return redirect(url_for('main.index'))
         flash('Invalid Username or Password.')
     if registrationForm.registrationSubmit.data and registrationForm.validate():
-
         user = User(username=registrationForm.username.data,
                     password=registrationForm.password.data,
                     is_customer=True)
         db.session.add(user)
         db.session.commit()
-        session.clear()
 
         registeredCustomer = User.query.filter_by(username=registrationForm.username.data).first()
         customer = Customer(customerId=registeredCustomer.id)
         db.session.add(customer)
         db.session.commit()
-        session.clear()
         flash("You Can Now Login.")
     return render_template('login&register.html', loginForm=loginForm, registrationForm=registrationForm)
 
@@ -103,8 +115,7 @@ def loginAndRegister2():
     if loginForm.loginSubmit.data and loginForm.validate():
         user = User.query.filter_by(username=loginForm.username.data).first()
         if user is not None and not user.is_customer and user.verify_password(loginForm.password.data):
-            session.clear()
-            session['user_id'] = user.id
+            session['user_id2'] = user.id
             flash("Successfully Enter")
             return redirect(url_for('main.merchantIndex'))
         flash('Invalid Username or Password.')
@@ -114,13 +125,12 @@ def loginAndRegister2():
                     is_customer=False)
         db.session.add(user)
         db.session.commit()
-        session.clear()
 
         registeredMerchant = User.query.filter_by(username=registrationForm.username.data).first()
         merchant = Merchant(merchantId=registeredMerchant.id)
         db.session.add(merchant)
         db.session.commit()
-        session.clear()
+
         flash("You Can Now Login.")
     return render_template('login&register2.html', loginForm=loginForm, registrationForm=registrationForm)
 
@@ -152,15 +162,14 @@ def loginAndRegister2():
 @main.route('/logout')
 @login_required
 def logout():
-    # 注销
-    session.clear()
+    session["user_id"] = None
     flash('You Have Logged Out.')
     return redirect(url_for('main.index'))
 
 @main.route('/logout2')
-@login_required
+@login_required2
 def logout2():
-    session.clear()
+    session["user_id2"] = None
     flash('You Have Logged Out.')
     return redirect(url_for('main.merchantIndex'))
 
@@ -186,7 +195,7 @@ def shop():
                            products=product)
 
 @main.route('/upload', methods=['GET', 'POST'])
-@login_required
+@login_required2
 def upload():
     productForm = ProductForm()
     if productForm.validate_on_submit():
@@ -201,8 +210,11 @@ def upload():
         if not os.path.exists(absolutePath):
             os.makedirs(absolutePath)
         productForm.productPhoto.data.save(os.path.join(absolutePath, fileName))  # 保存文件
-        newProduct = UploadProduct(productPhoto=relativePath+fileName,
-                                   merchantId=session.get('user_id'),
+        picture = Image.open(absolutePath+fileName)
+        new_picture = picture.resize((100,100))
+        new_picture.save(absolutePath+'\\'+fileName+"changed")
+        newProduct = UploadProduct(productPhoto=relativePath+fileName+"changed",
+                                   merchantId=session.get('user_id2'),
                                    productName=productForm.productName.data,
                                    price=productForm.price.data,
                                    description=productForm.description.data)
@@ -216,7 +228,13 @@ def upload():
 def product(id):
     chosenProduct = UploadProduct.query.get_or_404(id)
     merchantName = getNameById(chosenProduct.merchantId)
-    return render_template('product.html', products=[chosenProduct], merchantName=merchantName)
+    return render_template('product.html', product=[chosenProduct], merchantName=merchantName)
+
+@main.route('/merchant/<string:merchantName>')
+def merchant(merchantName):
+    chosenMerchantId = getIdByName(merchantName)
+    products = UploadProduct.query.filter_by(merchantId=chosenMerchantId).all()
+    return render_template('merchant.html', products=products)
 
 @main.route('/getTheme', methods=['GET'])
 def getTheme():
@@ -232,3 +250,6 @@ def getTheme():
 
 def getNameById(Id):
     return User.query.filter_by(id=Id).with_entities(User.username).first()[0]
+
+def getIdByName(Name):
+    return User.query.filter_by(username=Name).with_entities(User.id).first()[0]
