@@ -157,6 +157,13 @@ def logout():
     flash('You Have Logged Out.')
     return redirect(url_for('main.index'))
 
+@main.route('/logout2')
+@login_required
+def logout2():
+    session.clear()
+    flash('You Have Logged Out.')
+    return redirect(url_for('main.merchantIndex'))
+
 @main.route('/shop')
 def shop():
     return render_template("shop.html")
@@ -208,5 +215,3 @@ def getTheme():
 
 def getNameById(Id):
     return User.query.filter_by(id=Id).with_entities(User.username).first()[0]
-
-
