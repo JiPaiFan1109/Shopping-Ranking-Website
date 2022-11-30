@@ -224,7 +224,13 @@ def upload():
 def product(id):
     chosenProduct = UploadProduct.query.get_or_404(id)
     merchantName = getNameById(chosenProduct.merchantId)
-    return render_template('product.html', products=[chosenProduct], merchantName=merchantName)
+    return render_template('product.html', product=[chosenProduct], merchantName=merchantName)
+
+@main.route('/merchant/<string:merchantName>')
+def merchant(merchantName):
+    chosenMerchantId = getIdByName(merchantName)
+    products = UploadProduct.query.filter_by(merchantId=chosenMerchantId).all()
+    return render_template('merchant.html', products=products)
 
 @main.route('/getTheme', methods=['GET'])
 def getTheme():
@@ -240,3 +246,6 @@ def getTheme():
 
 def getNameById(Id):
     return User.query.filter_by(id=Id).with_entities(User.username).first()[0]
+
+def getIdByName(Name):
+    return User.query.filter_by(username=Name).with_entities(User.id).first()[0]
