@@ -2,6 +2,7 @@ import os
 import random
 import functools
 from datetime import datetime
+from PIL import Image
 
 from flask import flash, render_template, session, redirect, url_for, request, make_response, g, current_app
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -209,7 +210,10 @@ def upload():
         if not os.path.exists(absolutePath):
             os.makedirs(absolutePath)
         productForm.productPhoto.data.save(os.path.join(absolutePath, fileName))  # 保存文件
-        newProduct = UploadProduct(productPhoto=relativePath+fileName,
+        picture = Image.open(absolutePath+fileName)
+        new_picture = picture.resize((100,100))
+        new_picture.save(absolutePath+'\\'+fileName+"changed")
+        newProduct = UploadProduct(productPhoto=relativePath+fileName+"changed",
                                    merchantId=session.get('user_id2'),
                                    productName=productForm.productName.data,
                                    price=productForm.price.data,
