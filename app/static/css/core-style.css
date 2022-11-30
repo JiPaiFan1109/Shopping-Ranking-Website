@@ -1148,7 +1148,7 @@ img {
     font-size: 40px;
     text-transform: uppercase;
     font-weight: 700;
-    color: #003eff;
+    color: #9900d5;
     font-family: "Ubuntu", sans-serif;
     letter-spacing: 1px;
     margin-bottom: 0; }
@@ -1281,13 +1281,13 @@ img {
   margin-bottom: 40px; }
   .product-topbar .total-products p {
     margin-bottom: 0;
-    font-size: 12px;
+    font-size: 24px;
     font-weight: 600;
-    color: #000000;
+    color: white;
     text-transform: uppercase;
     letter-spacing: 0.75px; }
     .product-topbar .total-products p span {
-      color: #0315ff; }
+      color: #9900d5; }
   .product-topbar .product-sorting p {
     margin-bottom: 0;
     font-size: 12px;
@@ -2072,6 +2072,13 @@ text-decoration: none;
 p.welcomeSlogan{
   font-size: xxx-large;
   font-weight: bold;
+  color: white;
+}
+div.total-products{
+  font-size: large;
+  color: #1f00d5;
+}
+p.totalProducts{
   color: white;
 }
 input.searchColor::placeholder{
