@@ -58,7 +58,7 @@
                             <div class="widget-desc">
                             {% for i in orderedMerchantName %}
                                 <ul>
-                                    <li><a href="{{ url_for('.merchantShop', merchantName=i) }}">{{i}}</a></li>
+                                    <li><a href="{{ url_for('.merchant2', merchantName=i) }}">{{i}}</a></li>
                                 </ul>
                             {% endfor %}
                             </div>
@@ -77,27 +77,27 @@
                                 </div>
                             </div>
                             <!-- Single Product -->
-                           <div class="col-12 col-sm-6 col-lg-12" style="display: flex; flex-wrap: wrap;">
+                             <div class="col-12 col-sm-6 col-lg-12" style="display: flex; flex-wrap: wrap;">
                                 {% for UploadProduct in products %}
                                 <div class="single-product-wrapper" style="display: flex;width: 31.33%; margin: 0 1% 5% 1%; flex-direction: column;justify-content: space-around;background-image: linear-gradient(to right, #DBD5A4  51%, #649173  100%);">
 
 
                                     <!-- Product Image -->
                                     <div class="product-img">
-                                    <a href="{{ url_for('.mProduct', id=UploadProduct.id) }}">
+                                    <a href="{{ url_for('.merchantProduct', id=UploadProduct.id) }}">
                                         <img src={{UploadProduct.productPhoto }} alt="">
                                     </a>
                                     </div>
 
                                     <!-- Product Description -->
                                     <div class="product-description">
-                                    <a href="{{ url_for('.mProduct', id=UploadProduct.id) }}">
+                                    <a href="{{ url_for('.merchantProduct', id=UploadProduct.id) }}">
                                         <span>{{ UploadProduct.productName}}</span>
                                     </a>
-                                        <a href="{{ url_for('.mProduct', id=UploadProduct.id) }}">
+                                        <a href="{{ url_for('.merchantProduct', id=UploadProduct.id) }}">
                                             <h6>{{UploadProduct.description}}</h6>
                                         </a>
-                                        <a href="{{ url_for('.mProduct', id=UploadProduct.id) }}">
+                                        <a href="{{ url_for('.merchantProduct', id=UploadProduct.id) }}">
                                         <p class="product-price">{{UploadProduct.price}}￥</p>
                                         </a>
                                         </div>

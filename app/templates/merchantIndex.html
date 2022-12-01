@@ -120,7 +120,7 @@
                         {% for UploadProduct in products %}
                         <div class="single-product-wrapper" style="background-image: linear-gradient(to right, #DBD5A4  51%, #649173  100%);">
                             <div class="product-img">
-                                <a href="{{ url_for('.mProduct', id=UploadProduct.id) }}" class="favme fa fa-heart">
+                                <a href="{{ url_for('.merchantProduct', id=UploadProduct.id) }}" class="favme fa fa-heart">
                                 <img src={{UploadProduct.productPhoto }} alt="">
                                 <div class="product-favourite">
                                 </div>
@@ -128,13 +128,13 @@
                             </div>
                             <div class="product-description">
                                 <span>{{ UploadProduct.productName}}</span>
-                                <a href="{{ url_for('.mProduct', id=UploadProduct.id) }}">
+                                <a href="{{ url_for('.merchantProduct', id=UploadProduct.id) }}">
                                     <h6>{{UploadProduct.description}}</h6>
                                 </a>
-                                <a href="{{ url_for('.mProduct', id=UploadProduct.id) }}">
+                                <a href="{{ url_for('.merchantProduct', id=UploadProduct.id) }}">
                                     <h6>{{UploadProduct.price}}￥</h6>
                                 </a>
-                                <a href="{{ url_for('.mProduct', id=UploadProduct.id) }}">
+                                <a href="{{ url_for('.merchantProduct', id=UploadProduct.id) }}">
                                     <h6>{{merchantName[UploadProduct.id - 1]}}</h6>
                                 </a>
                             </div>

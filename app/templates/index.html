@@ -116,7 +116,7 @@
             <div class="row">
                 <div class="col-12">
                     <div class="popular-products-slides owl-carousel">
-                        {% if g.user %}
+
                         {% for UploadProduct in products %}
                         <div class="single-product-wrapper" style="background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
                             <div class="product-img">
@@ -140,31 +140,7 @@
                             </div>
                         </div>
                         {% endfor %}
-                    {% else %}
-                        {% for UploadProduct in products %}
-                        <div class="single-product-wrapper" style="background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
-                            <div class="product-img">
-                                <a href="{{ url_for('.uProduct', id=UploadProduct.id) }}" class="favme fa fa-heart">
-                                <img src={{UploadProduct.productPhoto }} alt="">
-                                <div class="product-favourite">
-                                </div>
-                                </a>
-                            </div>
-                            <div class="product-description">
-                                <span>{{ UploadProduct.productName}}</span>
-                                <a href="{{ url_for('.uProduct', id=UploadProduct.id) }}">
-                                    <h6>{{UploadProduct.description}}</h6>
-                                </a>
-                                <a href="{{ url_for('.uProduct', id=UploadProduct.id) }}">
-                                    <h6>{{UploadProduct.price}}￥</h6>
-                                </a>
-                                <a href="{{ url_for('.uProduct', id=UploadProduct.id) }}">
-                                    <h6>{{merchantName[UploadProduct.id - 1]}}</h6>
-                                </a>
-                            </div>
-                        </div>
-                        {% endfor %}
-                    {% endif %}
+
 
                         </div>
 
