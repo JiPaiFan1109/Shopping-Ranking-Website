@@ -1,15 +1,20 @@
+from datetime import datetime
+import bleach as bleach
+from markdown import markdown
+
 from flask import current_app
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from . import db
 
 class User(db.Model):
-    __tablename__ = 'users'
+    __tableName__ = 'Users'
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(64), unique=True, index=True)
     password_hash = db.Column(db.String(128))
     is_customer = db.Column(db.Boolean, nullable=False)
     role_id = db.Column(db.Integer, db.ForeignKey('roles.id'))
+    comments = db.relationship('Comment', backref='author', lazy='dynamic')
 
     def __init__(self, **kwargs):
         super(User, self).__init__(**kwargs)
@@ -18,7 +23,6 @@ class User(db.Model):
                 self.role = Role.query.filter_by(name='Administrator').first()
             if self.username == current_app.config['FLASKY_ADMIN_B']:
                 self.role = Role.query.filter_by(name='Administrator').first()
-
 
     def can(self, perm):
         return self.role is not None and self.role.has_permission(perm)
@@ -41,7 +45,7 @@ class User(db.Model):
         return '<User %r>' % self.username
 
 class Role(db.Model):
-    __tablename__ = 'roles'
+    __tableName__ = 'Roles'
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(64), unique=True)
     users = db.relationship('User', backref='role', lazy='dynamic')
@@ -89,12 +93,33 @@ class Role(db.Model):
         db.session.commit()
 
 class UploadProduct(db.Model):
+    __tableName__ = 'UploadProducts'
     id = db.Column(db.Integer, primary_key=True)
     productPhoto = db.Column(db.String(128))
     merchantId = db.Column(db.Integer)
     productName = db.Column(db.String)
     price = db.Column(db.Float)
     description = db.Column(db.Text)
+    comments = db.relationship('Comment', backref='post', lazy='dynamic')
+
+
+class Comment(db.Model):
+    __tableName__ = "Comments"
+    id = db.Column(db.Integer, primary_key=True)
+    body = db.Column(db.Text)
+    body_html = db.Column(db.Text)
+    timestamp = db.Column(db.DateTime, index=True, default=datetime.utcnow)
+    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'))
+    product_id = db.Column(db.Integer, db.ForeignKey('UploadProducts.id'))
+
+    @staticmethod
+    def on_changed_body(target, value, oldValue, initiator):
+        allowed_tags = ['a', 'abbr', 'acronym', 'b', 'code', 'em', 'i', 'strong']
+        target.body_html = bleach.linkify(bleach.clean(markdown(value, output_format='html'),
+                                                       tags=allowed_tags, strip=True))
+
+
+db.event.listen(Comment.body, 'set', Comment.on_changed_body)
 
 class Permission:
     FOLLOW = 1
@@ -104,7 +129,7 @@ class Permission:
     ADMIN = 16
 
 class Customer(db.Model):
-    __tablename__ = 'customers'
+    __tableName__ = 'Customers'
     id = db.Column(db.Integer, primary_key=True)
     customerId = db.Column(db.String(64), unique=True, index=True)
 
@@ -112,9 +137,9 @@ class Customer(db.Model):
         return '<Customer %r>' % self.customerName
 
 class Merchant(db.Model):
-    __tablename__ = 'merchants'
+    __tableName__ = 'Merchants'
     id = db.Column(db.Integer, primary_key=True)
-    merchantId = db.Column(db.String(64), unique=True, index = True)
+    merchantId = db.Column(db.String(64), unique=True, index=True)
 
     def __repr__(self):
         return '<Merchant %r>' % self.merchantName

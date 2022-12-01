@@ -42,6 +42,10 @@ class ProductForm(FlaskForm):
     description = TextAreaField(label='Description', render_kw={'placeholder': 'Product Description'}, validators=[DataRequired(message='Enter the Description to This Product please.')])
     submit = SubmitField('Submit')
 
+class CommentForm(FlaskForm):
+	body = StringField('',validators=[DataRequired()])
+	submit = SubmitField('Submit')
+
 
 # class CustomerLoginForm(FlaskForm):
 #     customerName = StringField('CustomerName', validators=[DataRequired(message='Enter Name please'), Length(1, 64)])

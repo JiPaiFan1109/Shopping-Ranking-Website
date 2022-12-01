@@ -56,9 +56,9 @@
                             <p class="widget-title2 mb-30">Merchants</p>
 
                             <div class="widget-desc">
-                            {% for i in orderedMerchantName %}
+                            {% for merchantName in orderedMerchantName %}
                                 <ul>
-                                    <li><a href="{{ url_for('.merchant', merchantName=i) }}">{{i}}</a></li>
+                                    <li><a href="{{ url_for('.merchant', merchantName=merchantName) }}">{{merchantName}}</a></li>
                                 </ul>
                             {% endfor %}
                             </div>

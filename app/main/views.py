@@ -2,16 +2,13 @@ import os
 import random
 import functools
 from datetime import datetime
-from PIL import Image
 
 from flask import flash, render_template, session, redirect, url_for, request, make_response, g, current_app
-from werkzeug.security import check_password_hash, generate_password_hash
-from werkzeug.utils import secure_filename, send_from_directory
 
 from . import main
 from .. import db
-from ..models import User, UploadProduct, Merchant, Customer
-from .forms import LoginForm, RegistrationForm, ProductForm
+from ..models import User, UploadProduct, Merchant, Customer, Comment
+from .forms import LoginForm, RegistrationForm, ProductForm, CommentForm
 
 def login_required(view):
     # 限制必须登录才能访问的页面装饰器
@@ -236,7 +233,7 @@ def upload():
             os.makedirs(absolutePath)
         productForm.productPhoto.data.save(os.path.join(absolutePath, fileName))  # 保存文件
         newProduct = UploadProduct(productPhoto=relativePath+fileName,
-                                   merchantId=session.get('user_id2'),
+                                   merchantId=session.get('user_id'),
                                    productName=productForm.productName.data,
                                    price=productForm.price.data,
                                    description=productForm.description.data)
@@ -246,11 +243,30 @@ def upload():
         return redirect(url_for('main.index'))
     return render_template("upload.html", productForm=productForm)
 
-@main.route('/product/<int:id>')
+@main.route('/product/<int:id>', methods=['GET', 'POST'])
 def product(id):
     chosenProduct = UploadProduct.query.get_or_404(id)
     merchantName = getNameById(chosenProduct.merchantId)
-    return render_template('product.html', product=[chosenProduct], merchantName=merchantName)
+    commentForm = CommentForm()
+    if commentForm.validate_on_submit():
+        comment = Comment(body=commentForm.body.data,
+                          UploadProduct=chosenProduct,
+                          author=session.get('user_id2'),
+                          moment=datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
+        db.session.add(comment)
+        db.session.commit()
+        flash('Your comment has been published')
+        return redirect(url_for('.post', id=UploadProduct.id, page=-1))
+    page = request.args.get('page', 1, type=int)
+    if page == -1:
+        page = (chosenProduct.comments.count() - 1) // \
+               current_app.config['FLASKY_COMMENTS_PER_PAGE'] + 1
+    pagination = chosenProduct.comments.order_by(Comment.timestamp.desc()).paginate(
+        page, per_page=current_app.config['FLASKY_COMMENTS_PER_PAGE'],
+        error_out=False)
+    comments = pagination.items
+    return render_template('product.html', product=[chosenProduct], merchantName=merchantName,
+                           commentForm=commentForm, comments=comments, pagination=pagination)
 
 @main.route('/merchant/<string:merchantName>')
 def merchant(merchantName):
@@ -259,7 +275,6 @@ def merchant(merchantName):
     orderedMerchantName = []
     for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).distinct().all():
         orderedMerchantName.append(getNameById(merchantId[0]))
-
     return render_template('merchant.html', products=products, merchantName=merchantName, orderedMerchantName=orderedMerchantName)
 
 @main.route('/merchantShop/<string:merchantName>')
