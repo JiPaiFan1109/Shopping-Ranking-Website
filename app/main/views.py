@@ -179,6 +179,7 @@ def shop():
     merchantName = []
     productName = []
     description = []
+    orderedMerchantName = []
     product = UploadProduct.query.order_by(UploadProduct.id).all()
     for position in UploadProduct.query.with_entities(UploadProduct.productPhoto).order_by(UploadProduct.id).all():
         photoPosition.append(position[0])
@@ -188,11 +189,12 @@ def shop():
         productName.append(name[0])
     for text in UploadProduct.query.with_entities(UploadProduct.description).order_by(UploadProduct.id).all():
         description.append(text[0])
+    for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).distinct().order_by(UploadProduct.id).all():
+        orderedMerchantName.append(getNameById(merchantId[0]))
 
     return render_template("shop.html",
-                           photoPosition=photoPosition, merchantName=merchantName, productName=productName,
-                           description=description,
-                           products=product)
+                           photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description,
+                           products=product, orderedMerchantName=orderedMerchantName)
 
 @main.route('/upload', methods=['GET', 'POST'])
 @login_required2
@@ -210,10 +212,7 @@ def upload():
         if not os.path.exists(absolutePath):
             os.makedirs(absolutePath)
         productForm.productPhoto.data.save(os.path.join(absolutePath, fileName))  # 保存文件
-        picture = Image.open(absolutePath+fileName)
-        new_picture = picture.resize((100,100))
-        new_picture.save(absolutePath+'\\'+fileName+"changed")
-        newProduct = UploadProduct(productPhoto=relativePath+fileName+"changed",
+        newProduct = UploadProduct(productPhoto=relativePath+fileName,
                                    merchantId=session.get('user_id2'),
                                    productName=productForm.productName.data,
                                    price=productForm.price.data,
@@ -234,7 +233,7 @@ def product(id):
 def merchant(merchantName):
     chosenMerchantId = getIdByName(merchantName)
     products = UploadProduct.query.filter_by(merchantId=chosenMerchantId).all()
-    return render_template('merchant.html', products=products)
+    return render_template('merchant.html', products=products, merchantName=merchantName)
 
 @main.route('/getTheme', methods=['GET'])
 def getTheme():
