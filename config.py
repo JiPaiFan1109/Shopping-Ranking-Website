@@ -8,6 +8,7 @@ class Config:
     PRODUCT_UPLOAD_FOLDER = os.getcwd() + '\\app\\static\\products'
     FLASKY_ADMIN_A = 'Li Luyi'
     FLASKY_ADMIN_B = 'Li Biyao'
+    FLASKY_COMMENTS_PER_PAGE = 5
     MAX_CONTENT_LENGTH = 16 * 1000 * 1000
 
     @staticmethod

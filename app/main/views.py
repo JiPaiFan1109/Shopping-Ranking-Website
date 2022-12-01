@@ -251,7 +251,7 @@ def product(id):
     if commentForm.validate_on_submit():
         comment = Comment(body=commentForm.body.data,
                           UploadProduct=chosenProduct,
-                          author=session.get('user_id2'),
+                          author=session.get('user_id'),
                           moment=datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
         db.session.add(comment)
         db.session.commit()

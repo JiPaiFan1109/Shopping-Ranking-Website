@@ -1,5 +1,5 @@
-from datetime import datetime
 import bleach as bleach
+from datetime import datetime
 from markdown import markdown
 
 from flask import current_app
@@ -8,12 +8,12 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from . import db
 
 class User(db.Model):
-    __tableName__ = 'Users'
+    __tablename__ = 'Users'
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(64), unique=True, index=True)
     password_hash = db.Column(db.String(128))
     is_customer = db.Column(db.Boolean, nullable=False)
-    role_id = db.Column(db.Integer, db.ForeignKey('roles.id'))
+    role_id = db.Column(db.Integer, db.ForeignKey('Roles.id'))
     comments = db.relationship('Comment', backref='author', lazy='dynamic')
 
     def __init__(self, **kwargs):
@@ -45,7 +45,7 @@ class User(db.Model):
         return '<User %r>' % self.username
 
 class Role(db.Model):
-    __tableName__ = 'Roles'
+    __tablename__ = 'Roles'
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(64), unique=True)
     users = db.relationship('User', backref='role', lazy='dynamic')
@@ -93,7 +93,7 @@ class Role(db.Model):
         db.session.commit()
 
 class UploadProduct(db.Model):
-    __tableName__ = 'UploadProducts'
+    __tablename__ = 'UploadProducts'
     id = db.Column(db.Integer, primary_key=True)
     productPhoto = db.Column(db.String(128))
     merchantId = db.Column(db.Integer)
@@ -104,7 +104,7 @@ class UploadProduct(db.Model):
 
 
 class Comment(db.Model):
-    __tableName__ = "Comments"
+    __tablename__ = "Comments"
     id = db.Column(db.Integer, primary_key=True)
     body = db.Column(db.Text)
     body_html = db.Column(db.Text)
@@ -129,7 +129,7 @@ class Permission:
     ADMIN = 16
 
 class Customer(db.Model):
-    __tableName__ = 'Customers'
+    __tablename__ = 'Customers'
     id = db.Column(db.Integer, primary_key=True)
     customerId = db.Column(db.String(64), unique=True, index=True)
 
@@ -137,7 +137,7 @@ class Customer(db.Model):
         return '<Customer %r>' % self.customerName
 
 class Merchant(db.Model):
-    __tableName__ = 'Merchants'
+    __tablename__ = 'Merchants'
     id = db.Column(db.Integer, primary_key=True)
     merchantId = db.Column(db.String(64), unique=True, index=True)
 
