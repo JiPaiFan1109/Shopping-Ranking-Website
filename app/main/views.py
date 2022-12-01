@@ -267,7 +267,7 @@ def product(id):
         error_out=False)
     comments = pagination.items
     return render_template('product.html', product=[chosenProduct], merchantName=merchantName,
-                           commentForm=commentForm, comments=comments, pagination=pagination)
+                           commentForm=commentForm, comments=comments, pagination=pagination, userName=getNameById(session.get('user_id')))
 
 @main.route('/merchantProduct/<int:id>')
 def merchantProduct(id):
