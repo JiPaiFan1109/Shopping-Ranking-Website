@@ -250,14 +250,15 @@ def product(id):
     chosenProduct = UploadProduct.query.get_or_404(id)
     merchantName = getNameById(chosenProduct.merchantId)
     commentForm = CommentForm()
+    user_id = session.get('user.id')
     if commentForm.validate_on_submit():
         comment = Comment(body=commentForm.body.data,
-                          user_id=session.get('user_id'),
-                          product_id=chosenProduct)
+                          user_id=user_id,
+                          product_id=id)
         db.session.add(comment)
         db.session.commit()
         flash('Your comment has been published')
-        return redirect(url_for('.post', id=UploadProduct.id, page=-1))
+        return redirect(url_for('.post', id=chosenProduct.id, page=-1))
     page = request.args.get('page', 1, type=int)
     if page == -1:
         page = (chosenProduct.comments.count() - 1) // \
@@ -267,7 +268,8 @@ def product(id):
         error_out=False)
     comments = pagination.items
     return render_template('product.html', product=[chosenProduct], merchantName=merchantName,
-                           commentForm=commentForm, comments=comments, pagination=pagination)
+                           commentForm=commentForm, comments=comments, pagination=pagination,
+                           currentUserName=getNameById(user_id))
 
 
 @main.route('/uProduct/<int:id>', methods=['GET', 'POST'])
