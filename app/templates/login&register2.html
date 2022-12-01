@@ -13,7 +13,7 @@
 <div class="contain flash" >
 	{% for message in get_flashed_messages() %}
 	<div class="alert alert-info" id="alertmessage">
-    <button type="button" class = "btn-grad" οnclick="close_flash_message();">
+    <button id="close-flash" type="button" class = "btn-grad" οnclick="close_flash_message();">
      <span aria-hidden="true">Close</span>
     </button>
 
@@ -121,6 +121,11 @@
             form_box.style.transform='translateX(0%)';
             register_box.classList.add('hidden');
             login_box.classList.remove('hidden');
+        })
+
+        const close = document.getElementById("close-flash")
+        close.addEventListener('click', function(){
+            this.parentElement.style.display = 'none'
         })
     </script>
 

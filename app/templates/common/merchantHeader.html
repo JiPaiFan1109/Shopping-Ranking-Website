@@ -11,14 +11,14 @@
                     <!-- Nav Start -->
                     <div class="classynav">
                     <div class="dropdown">
-                        {% if g.user %}
+                        {% if g.user2 %}
                         <a href="{{url_for('main.merchantIndex')}}">
-                            <button class="dropbtn">Hi, {{ g.user['username'] }}</button>
+                            <button class="dropbtn">Hi, {{ g.user2['username'] }}</button>
                         </a>
                             <div class="dropdown-content">
                                 <a href="{{url_for('main.logout2')}}">Logout</a></div>
                             {% else %}
-                                   <a href="{{url_for('main.index')}}"><button class="dropbtn">Hi, Stranger!</button></a>
+                                   <a href="{{url_for('main.merchantIndex')}}"><button class="dropbtn">Hi, Stranger!</button></a>
 
                             {% endif %}
                         </div>

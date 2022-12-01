@@ -10,3 +10,8 @@ function hideWindow () {
 	document.getElementById("window").style.display = "none";
 	document.getElementById("shadow").style.display = "none";
 }
+
+const close = document.getElementById("close-flash")
+close.addEventListener('click', function(){
+	this.parentElement.style.display = 'none'
+})

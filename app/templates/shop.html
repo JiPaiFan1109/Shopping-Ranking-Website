@@ -53,18 +53,15 @@
                         <!-- ##### Single Widget ##### -->
                         <div class="widget brands mb-50">
                             <!-- Widget Title 2 -->
-                            <p class="widget-title2 mb-30">Brands</p>
+                            <p class="widget-title2 mb-30">Merchants</p>
+                            {% for UploadProduct in products %}
                             <div class="widget-desc">
                                 <ul>
-                                    <li><a href="#">Asos</a></li>
-                                    <li><a href="#">CHANEL</a></li>
-                                    <li><a href="#">Dior</a></li>
-                                    <li><a href="#">Mango</a></li>
-                                    <li><a href="#">River Island</a></li>
-                                    <li><a href="#">Topshop</a></li>
-                                    <li><a href="#">Zara</a></li>
+                                    <li><a href="{{ url_for('.merchant', merchantName=merchantName[UploadProduct.id - 1]) }}">{{ merchantName[UploadProduct.id - 1]}}</a></li>
                                 </ul>
+
                             </div>
+                            {% endfor %}
                         </div>
                     </div>
                 </div>

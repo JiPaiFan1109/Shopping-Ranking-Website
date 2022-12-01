@@ -12,11 +12,11 @@
 <div class="contain flash" >
 	{% for message in get_flashed_messages() %}
 	<div class="alert alert-info">
-    <button type="button" class="btn-grad" data-dismiss="alert" aria-label="Close" style="float:right;">
+    <button id="close-flash" type="button" class="btn-grad" data-dismiss="alert" aria-label="Close" style="float:right;">
 		<span aria-hidden="true">Close</span>
     </button>
 
-        <strong>{{ message }}</strong>
+    <strong>{{ message }}</strong>
 </div>
 {% endfor %}
 	</div>
@@ -120,6 +120,11 @@
             form_box.style.transform='translateX(0%)';
             register_box.classList.add('hidden');
             login_box.classList.remove('hidden');
+        })
+
+        const close = document.getElementById("close-flash")
+        close.addEventListener('click', function(){
+            this.parentElement.style.display = 'none'
         })
     </script>
 

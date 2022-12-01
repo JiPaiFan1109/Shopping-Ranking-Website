@@ -86,5 +86,16 @@ window.onload=function(){
         })
             .then(progressDone) // <- Add `progressDone` call here
             .catch(() => { /* Error. Inform the user */ })
+
+
+        var myimg = URL.createObjectURL(document.getElementById('tp').files[0]);
+        var img = new Image();
+        img.src = myimg;
+        img.onload = function(){
+        if(img.width > 425 || img.height > 295){
+        alert("You can only upload pictures that are 418x282!");
+        $(".remove").click();
+        }
+        };
     }
 }

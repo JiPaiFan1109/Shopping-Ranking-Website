@@ -7,7 +7,17 @@
 <script type="text/javascript"  src="../static/js/upload.js"></script>
 </head>
 <body><!-- ##### Header Area Start ##### -->
+<div class="contain flash" >
+	{% for message in get_flashed_messages() %}
+	<div class="alert alert-info" id="alertmessage">
+    <button id="close-flash" type="button" class = "btn-grad" οnclick="close_flash_message();">
+     <span aria-hidden="true">Close</span>
+    </button>
 
+        <strong>{{ message }}</strong>
+</div>
+{% endfor %}
+	</div>
     <div class="container">
 <form action="{{ url_for('main.upload') }}" method="post" enctype="multipart/form-data">
 {{ productForm.csrf_token }}
@@ -60,5 +70,11 @@
 
 
     <script src="../static/js/jquery/jquery-2.2.4.min.js"></script>
+    <script>
+        const close = document.getElementById("close-flash")
+        close.addEventListener('click', function(){
+            this.parentElement.style.display = 'none'
+        })
+    </script>
 </body>
 {% endblock %}
