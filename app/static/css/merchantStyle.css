@@ -1282,7 +1282,7 @@ img {
   margin-bottom: 40px; }
   .product-topbar .total-products p {
     margin-bottom: 0;
-    font-size: 12px;
+    font-size: 24px;
     font-weight: 600;
     color: #000000;
     text-transform: uppercase;
@@ -2070,6 +2070,13 @@ text-decoration: none;
 }
 .dropdown:hover .dropbtn {
     background-color: transparent;
+}
+div.total-products{
+  font-size: large;
+  color: #1f00d5;
+}
+p.totalProducts{
+  color: white;
 }
 /* ##### The End ##### */
 

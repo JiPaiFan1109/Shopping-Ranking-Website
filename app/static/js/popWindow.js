@@ -1,7 +1,7 @@
 function displayWindow () {
 	/*To suspend the display of the window,  turn display into a block*/
 	document.getElementById("window").style.display = "block";
-	/*将背景变暗*/
+	/*Darken the background*/
 	document.getElementById("shadow").style.display = "block";
 }
 

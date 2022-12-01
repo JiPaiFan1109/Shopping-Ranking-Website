@@ -103,25 +103,25 @@
     </div>
 
   <script>
-        //要操作到的元素
+        //The element to be manipulated
         let login = document.getElementById("login");
         let register = document.getElementById("register");
         let form_box = document.getElementsByClassName("from-box")[0];
         let register_box = document.getElementsByClassName("register-box")[0];
         let login_box = document.getElementsByClassName("login-box")[0];
-        //点击去注册按钮点击事件
+        //Click the Register button to click the event
         register.addEventListener('click',()=>{
             form_box.style.transform='translateX(80%)';
             login_box.classList.add('hidden');
             register_box.classList.remove('hidden');
         })
-        //点击去登录按钮点击事件
+        //Click the Login button to click the event
         login.addEventListener('click',()=>{
             form_box.style.transform='translateX(0%)';
             register_box.classList.add('hidden');
             login_box.classList.remove('hidden');
         })
-
+        //Click the Close button to close the flash window
         const close = document.getElementById("close-flash")
         close.addEventListener('click', function(){
             this.parentElement.style.display = 'none'

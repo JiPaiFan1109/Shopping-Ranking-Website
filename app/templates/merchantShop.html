@@ -1,0 +1,133 @@
+{% extends "common/merchantBase.html" %}
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <!-- The above 4 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+
+    <!-- Title  -->
+    <title>Essence - Fashion Ecommerce Template</title>
+
+    <!-- Favicon  -->
+    <link rel="icon" href="../static/img/core-img/favicon.ico">
+
+    <!-- Core Style CSS -->
+    <link rel="stylesheet" href="../static/css/merchantStyle.css">
+
+</head>
+
+<body>
+
+
+    <!-- ##### Breadcumb Area Start ##### -->
+    <div class="breadcumb_area bg-img" style="background-image: url(../static/img/bg-img/breadcrumb.jpg);">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center">
+                <div class="col-12">
+                    <div class="page-title text-center">
+                        <h2 class="Dress">dresses</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- ##### Breadcumb Area End ##### -->
+
+    <!-- ##### Shop Grid Area Start ##### -->
+    <section class="shop_grid_area section-padding-80">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-4 col-lg-3">
+                    <div class="shop_sidebar_area">
+
+                        <!-- ##### Single Widget ##### -->
+                        <div class="widget catagory mb-50">
+                            <!-- Widget Title -->
+                            <p class="widget-title mb-30" style="font-size: 24px; color: white">Catagories</p>
+
+
+                        </div>
+
+                        <!-- ##### Single Widget ##### -->
+                        <div class="widget brands mb-50">
+                            <!-- Widget Title 2 -->
+                            <p class="widget-title2 mb-30">Merchants</p>
+
+                            <div class="widget-desc">
+                            {% for i in orderedMerchantName %}
+                                <ul>
+                                    <li><a href="{{ url_for('.merchantShop', merchantName=i) }}">{{i}}</a></li>
+                                </ul>
+                            {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8 col-lg-9">
+                    <div class="shop_grid_product_area">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="product-topbar d-flex align-items-center justify-content-between">
+                                    <!-- Total Products -->
+                                    <div class="total-products">
+                                        <p class="totalProducts"><span class="total-products">All&emsp;</span>products found</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Single Product -->
+                             <div class="col-12 col-sm-6 col-lg-12" style="display: flex; flex-wrap: wrap;">
+                                {% for UploadProduct in products %}
+                                <div class="single-product-wrapper" style="display: flex;width: 31.33%; margin: 0 1% 5% 1%; flex-direction: column;justify-content: space-around;background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
+
+
+                                    <!-- Product Image -->
+                                    <div class="product-img">
+                                    <a href="{{ url_for('.product', id=UploadProduct.id) }}">
+                                        <img src={{UploadProduct.productPhoto }} alt="">
+                                    </a>
+                                    </div>
+
+                                    <!-- Product Description -->
+                                    <div class="product-description">
+                                    <a href="{{ url_for('.product', id=UploadProduct.id) }}">
+                                        <span>{{ UploadProduct.productName}}</span>
+                                    </a>
+                                        <a href="{{ url_for('.product', id=UploadProduct.id) }}">
+                                            <h6>{{UploadProduct.description}}</h6>
+                                        </a>
+                                        <a href="{{ url_for('.product', id=UploadProduct.id) }}">
+                                        <p class="product-price">{{UploadProduct.price}}￥</p>
+                                        </a>
+                                        </div>
+
+                                    </div>
+                                {% endfor %}
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ##### Shop Grid Area End ##### -->
+
+
+    <script src="../static/js/jquery/jquery-2.2.4.min.js"></script>
+
+</body>
+
+</html>
+
+{% endblock  %}

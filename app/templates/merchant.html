@@ -52,11 +52,11 @@
                             <!-- Widget Title 2 -->
                             <p class="widget-title2 mb-30">Merchants</p>
                             <div class="widget-desc">
-{#                                {% for UploadProduct in products %}#}
-{#                                <ul>#}
-{#                                    <li><a href="">{{ merchantName[UploadProduct.id - 1]}}</a></li>#}
-{#                                </ul>#}
-{#                                {% endfor %}#}
+                                {% for i in orderedMerchantName %}
+                                <ul>
+                                    <li><a href="{{ url_for('.merchant', merchantName=i) }}">{{i}}</a></li>
+                                </ul>
+                                {% endfor %}
                             </div>
                         </div>
                     </div>
@@ -73,18 +73,10 @@
                                 </div>
                             </div>
                             <!-- Single Product -->
-                            <div class="col-12 col-sm-6 col-lg-4" style="width: 100%;
-		height: auto;
-		display: flex;
-		flex-wrap: wrap;
-		flex-direction: row; ">
+                            <div class="col-12 col-sm-6 col-lg-12" style="display: flex; flex-wrap: wrap;">
                                 {% for UploadProduct in products %}
-                                <div class="single-product-wrapper" style="display: flex;
-                                  width: 100%;
-                                  flex-direction: column;
-                                  justify-content: space-around;background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);
+                                <div class="single-product-wrapper" style="display: flex;width: 31.33%; margin: 0 1% 5% 1%; flex-direction: column;justify-content: space-around;background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
 
-">
 
                                     <!-- Product Image -->
                                     <div class="product-img">

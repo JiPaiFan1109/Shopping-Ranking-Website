@@ -189,10 +189,33 @@ def shop():
         productName.append(name[0])
     for text in UploadProduct.query.with_entities(UploadProduct.description).order_by(UploadProduct.id).all():
         description.append(text[0])
-    for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).distinct().order_by(UploadProduct.id).all():
+    for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).distinct().all():
         orderedMerchantName.append(getNameById(merchantId[0]))
 
     return render_template("shop.html",
+                           photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description,
+                           products=product, orderedMerchantName=orderedMerchantName)
+
+@main.route('/mShop')
+def mShop():
+    photoPosition = []
+    merchantName = []
+    productName = []
+    description = []
+    orderedMerchantName = []
+    product = UploadProduct.query.order_by(UploadProduct.id).all()
+    for position in UploadProduct.query.with_entities(UploadProduct.productPhoto).order_by(UploadProduct.id).all():
+        photoPosition.append(position[0])
+    for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).order_by(UploadProduct.id).all():
+        merchantName.append(getNameById(merchantId[0]))
+    for name in UploadProduct.query.with_entities(UploadProduct.productName).order_by(UploadProduct.id).all():
+        productName.append(name[0])
+    for text in UploadProduct.query.with_entities(UploadProduct.description).order_by(UploadProduct.id).all():
+        description.append(text[0])
+    for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).distinct().all():
+        orderedMerchantName.append(getNameById(merchantId[0]))
+
+    return render_template("mShop.html",
                            photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description,
                            products=product, orderedMerchantName=orderedMerchantName)
 
@@ -233,7 +256,21 @@ def product(id):
 def merchant(merchantName):
     chosenMerchantId = getIdByName(merchantName)
     products = UploadProduct.query.filter_by(merchantId=chosenMerchantId).all()
-    return render_template('merchant.html', products=products, merchantName=merchantName)
+    orderedMerchantName = []
+    for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).distinct().all():
+        orderedMerchantName.append(getNameById(merchantId[0]))
+
+    return render_template('merchant.html', products=products, merchantName=merchantName, orderedMerchantName=orderedMerchantName)
+
+@main.route('/merchantShop/<string:merchantName>')
+def merchantShop(merchantName):
+    chosenMerchantId = getIdByName(merchantName)
+    products = UploadProduct.query.filter_by(merchantId=chosenMerchantId).all()
+    orderedMerchantName = []
+    for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).distinct().all():
+        orderedMerchantName.append(getNameById(merchantId[0]))
+
+    return render_template('merchantShop.html', products=products, merchantName=merchantName, orderedMerchantName=orderedMerchantName)
 
 @main.route('/getTheme', methods=['GET'])
 def getTheme():
