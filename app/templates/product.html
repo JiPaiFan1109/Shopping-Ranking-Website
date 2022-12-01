@@ -32,33 +32,20 @@
         <p class="line"></p>
 
         <div class="comment-area">
-<!--        <div class="page-container">-->
-            <div class="container">
-                <div class="row">
-                    <!-- start of page content -->
-                    <div class="span8 page-content">
-                        <div class="page-section" id="projects_New">
-                            <div class="row">
-                                <ul class="comments">
-                                {% for Comment in comments %}
-                                <div class="col-md-12 main-listing">
-                                    <article class="format-standard type-post hentry clearfix">
-                                        <header class="clearfix">
-                                            <div class="post-meta clearfix">
-                                                <h5>{{ Comment.author}}</h5>
-                                                <h5> {{Comment.moment}}</h5>
-                                            </div><!-- end of post meta -->
-                                        </header>
-                                        <div class="comment-body">{{ Comment.body }}</div>
-                                    </article>
-                                </div>
-                                {% endfor %}
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            {% for Comment in comments %}
+            <div class="col-md-12 main-listing">
+                <article class="format-standard type-post hentry clearfix">
+                    <header class="clearfix">
+                        <div class="post-meta clearfix">
+                            <h4>{{ userName}}</h4>
+                            <h6>{{ Comment.timestamp}}</h6>
+                        </div><!-- end of post meta -->
+                    </header>
+                    <div class="comment-body">{{ Comment.body }}</div>
+                </article>
             </div>
+                 <p class="lineBlock"></p>
+            {% endfor %}
         </div>
 
         <p class="line"></p>
