@@ -10,6 +10,7 @@ from .. import db
 from ..models import User, UploadProduct, Merchant, Customer, Comment, Role
 from .forms import LoginForm, RegistrationForm, ProductForm, CommentForm
 
+
 def login_required(view):
     # 限制必须登录才能访问的页面装饰器
     @functools.wraps(view)
@@ -80,6 +81,31 @@ def merchantIndex():
     return render_template("merchantIndex.html", photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description,
                            products=product)
 
+# @main.route('/login', methods=['GET', 'POST'])
+# def login():
+#     loginForm = LoginForm()
+#     if loginForm.validate_on_submit():
+#         user = User.query.filter_by(username=loginForm.username.data).first()
+#         if user is not None and user.verify_password(loginForm.password.data):
+#             session.clear()
+#             session['user_id'] = user.id
+#             return redirect(url_for('main.index'))
+#         flash('Invalid username or password.')
+#     return render_template('login.html', loginForm=loginForm)
+
+# @main.route('/register', methods=['GET', 'POST'])
+# def register():
+#     registrationForm = RegistrationForm()
+#     if registrationForm.validate_on_submit():
+#         user = User(username=registrationForm.username.data,
+#                     password=registrationForm.password.data)
+#         db.session.add(user)
+#         db.session.commit()
+#         session.clear()
+#         flash("You Can Now Login.")
+#         return redirect(url_for('main.login'))
+#     return render_template('register.html', registrationForm=registrationForm)
+
 @main.route('/login&register', methods=['GET', 'POST'])
 def loginAndRegister():
     loginForm = LoginForm()
@@ -131,30 +157,6 @@ def loginAndRegister2():
         flash("You Can Now Login.")
     return render_template('login&register2.html', loginForm=loginForm, registrationForm=registrationForm)
 
-# @main.route('/login', methods=['GET', 'POST'])
-# def login():
-#     loginForm = LoginForm()
-#     if loginForm.validate_on_submit():
-#         user = User.query.filter_by(username=loginForm.username.data).first()
-#         if user is not None and user.verify_password(loginForm.password.data):
-#             session.clear()
-#             session['user_id'] = user.id
-#             return redirect(url_for('main.index'))
-#         flash('Invalid username or password.')
-#     return render_template('login.html', loginForm=loginForm)
-
-# @main.route('/register', methods=['GET', 'POST'])
-# def register():
-#     registrationForm = RegistrationForm()
-#     if registrationForm.validate_on_submit():
-#         user = User(username=registrationForm.username.data,
-#                     password=registrationForm.password.data)
-#         db.session.add(user)
-#         db.session.commit()
-#         session.clear()
-#         flash("You Can Now Login.")
-#         return redirect(url_for('main.login'))
-#     return render_template('register.html', registrationForm=registrationForm)
 
 @main.route('/logout')
 @login_required
@@ -194,7 +196,7 @@ def shop():
                            products=product, orderedMerchantName=orderedMerchantName)
 
 @main.route('/mShop')
-def mShop():
+def merchantShop():
     photoPosition = []
     merchantName = []
     productName = []
@@ -250,9 +252,8 @@ def product(id):
     commentForm = CommentForm()
     if commentForm.validate_on_submit():
         comment = Comment(body=commentForm.body.data,
-                          UploadProduct=chosenProduct,
-                          author=session.get('user_id'),
-                          moment=datetime.now().strftime('%Y-%m-%d %H:%M:%S'))
+                          user_id=session.get('user_id'),
+                          product_id=chosenProduct)
         db.session.add(comment)
         db.session.commit()
         flash('Your comment has been published')
@@ -270,7 +271,7 @@ def product(id):
 
 
 @main.route('/mProduct/<int:id>')
-def mProduct(id):
+def merchantProduct(id):
     chosenProduct = UploadProduct.query.get_or_404(id)
     merchantName = getNameById(chosenProduct.merchantId)
     return render_template('mProduct.html', product=[chosenProduct], merchantName=merchantName)
@@ -285,14 +286,14 @@ def merchant(merchantName):
     return render_template('merchant.html', products=products, merchantName=merchantName, orderedMerchantName=orderedMerchantName)
 
 @main.route('/merchantShop/<string:merchantName>')
-def merchantShop(merchantName):
+def merchant2(merchantName):
     chosenMerchantId = getIdByName(merchantName)
     products = UploadProduct.query.filter_by(merchantId=chosenMerchantId).all()
     orderedMerchantName = []
     for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).distinct().all():
         orderedMerchantName.append(getNameById(merchantId[0]))
-
     return render_template('merchantShop.html', products=products, merchantName=merchantName, orderedMerchantName=orderedMerchantName)
+
 
 @main.route('/getTheme', methods=['GET'])
 def getTheme():
@@ -329,11 +330,6 @@ def deleteAll():
         db.session.delete(user)
     db.session.commit()
 
-
-# main.add_url_rule("/download/<name>", endpoint="download_file", build_only=True)
-# @main.route('/download/<name>')
-# def download_file(name):
-#     return send_from_directory(current_app.config["PRODUCT_UPLOAD_FOLDER"], name)
 
 def getNameById(Id):
     return User.query.filter_by(id=Id).with_entities(User.username).first()[0]
