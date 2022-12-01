@@ -1,6 +1,10 @@
 {% extends "common/base.html" %}
 {% block content %}
-
+<head>
+    <title>Upload New File</title>
+    <link rel="stylesheet" href="../static/css/comment.css" rel="external nofollow" >
+    <link rel="icon" href="../static/img/core-img/favicon.ico">
+</head>
 <body>
     <!-- ##### Single Product Details Area Start ##### -->
     {% for UploadProduct in product %}
@@ -21,7 +25,52 @@
 
         </div>
     </section>
-{% endfor %}
+    {% endfor %}
+
+        <div class="commentBox">
+        <div class="com">Comments</div>
+        <p class="line"></p>
+
+        <div class="comment-area">
+<!--        <div class="page-container">-->
+            <div class="container">
+                <div class="row">
+                    <!-- start of page content -->
+                    <div class="span8 page-content">
+                        <div class="page-section" id="projects_New">
+                            <div class="row">
+                                <ul class="comments">
+                                {% for Comment in comments %}
+                                <div class="col-md-12 main-listing">
+                                    <article class="format-standard type-post hentry clearfix">
+                                        <header class="clearfix">
+                                            <div class="post-meta clearfix">
+                                                <h5>{{ Comment.author}}</h5>
+                                                <h5> {{Comment.moment}}</h5>
+                                            </div><!-- end of post meta -->
+                                        </header>
+                                        <div class="comment-body">{{ Comment.body }}</div>
+                                    </article>
+                                </div>
+                                {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="line"></p>
+        <form action="" method="post" class="search-form clearfix comment" novalidate autocomplete="off">
+            {{ commentForm.csrf_token }}
+            <div class="formGroup">
+                {{commentForm.body(class='body')}}
+            </div>
+            <div class="form-group">{{commentForm.submit(class="Submit a")}}</div>
+        </form>
+
+        </div>
     <script src="../static/js/jquery/jquery-2.2.4.min.js"></script>
 </body>
 {% endblock %}

@@ -270,6 +270,13 @@ def product(id):
                            commentForm=commentForm, comments=comments, pagination=pagination)
 
 
+@main.route('/uProduct/<int:id>', methods=['GET', 'POST'])
+def uProduct(id):
+    chosenProduct = UploadProduct.query.get_or_404(id)
+    merchantName = getNameById(chosenProduct.merchantId)
+    commentForm = CommentForm()
+    return render_template('uProduct.html', product=[chosenProduct], merchantName=merchantName)
+
 @main.route('/mProduct/<int:id>')
 def merchantProduct(id):
     chosenProduct = UploadProduct.query.get_or_404(id)

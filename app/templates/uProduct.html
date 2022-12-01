@@ -1,0 +1,31 @@
+{% extends "common/base.html" %}
+{% block content %}
+<head>
+    <title>Upload New File</title>
+    <link rel="stylesheet" href="../static/css/comment.css" rel="external nofollow" >
+    <link rel="icon" href="../static/img/core-img/favicon.ico">
+</head>
+<body>
+    <!-- ##### Single Product Details Area Start ##### -->
+    {% for UploadProduct in product %}
+    <section class="single_product_details_area d-flex align-items-center">
+
+        <!-- Single Product Thumb -->
+        <div class="single_product_thumb clearfix">
+
+                <img src={{UploadProduct.productPhoto }} alt="" style="width: 400px; height: 500px; position: relative;left: 200px">
+        </div>
+        <!-- Single Product Description -->
+        <div class="single_product_desc clearfix">
+            <span class="productName">{{ UploadProduct.productName }}</span>
+
+            <p class="product-desc">{{ UploadProduct.description }}</p>
+            <p class="product-price">{{ UploadProduct.price }}￥</p>
+            <p class="product-desc">{{ merchantName[UploadProduct.id - 1] }}</p>
+
+        </div>
+    </section>
+    {% endfor %}
+    <script src="../static/js/jquery/jquery-2.2.4.min.js"></script>
+</body>
+{% endblock %}
