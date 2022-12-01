@@ -253,11 +253,11 @@ def product(id):
     if commentForm.validate_on_submit():
         comment = Comment(body=commentForm.body.data,
                           user_id=session.get('user_id'),
-                          product_id=chosenProduct)
+                          product_id=id)
         db.session.add(comment)
         db.session.commit()
         flash('Your comment has been published')
-        return redirect(url_for('.post', id=UploadProduct.id, page=-1))
+        return redirect(url_for('.product', id=chosenProduct.id, page=-1))
     page = request.args.get('page', 1, type=int)
     if page == -1:
         page = (chosenProduct.comments.count() - 1) // \

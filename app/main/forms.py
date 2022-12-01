@@ -43,7 +43,7 @@ class ProductForm(FlaskForm):
     submit = SubmitField('Submit')
 
 class CommentForm(FlaskForm):
-	body = StringField('',validators=[DataRequired()])
+	body = StringField('', render_kw={'placeholder': 'Enter your comment......'}, validators=[DataRequired()])
 	submit = SubmitField('Submit')
 
 
