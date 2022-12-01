@@ -7,7 +7,7 @@ from flask import flash, render_template, session, redirect, url_for, request, m
 
 from . import main
 from .. import db
-from ..models import User, UploadProduct, Merchant, Customer, Comment
+from ..models import User, UploadProduct, Merchant, Customer, Comment, Role
 from .forms import LoginForm, RegistrationForm, ProductForm, CommentForm
 
 def login_required(view):
@@ -300,6 +300,35 @@ def getTheme():
         css_string = css_object.read()
         css_object.close()
     return css_string
+
+
+@main.route('/deleteAll')
+def deleteAll():
+    comments = Comment.query.all()
+    for comment in comments:
+        db.session.delete(comment)
+
+    customers = Customer.query.all()
+    for customer in customers:
+        db.session.delete(customer)
+
+    merchants = Merchant.query.all()
+    for merchant in merchants:
+        db.session.delete(merchant)
+
+    roles = Role.query.all()
+    for role in roles:
+        db.session.delete(role)
+
+    UploadProducts = UploadProduct.query.all()
+    for uploadProduct in UploadProducts:
+        db.session.delete(uploadProduct)
+
+    users = User.query.all()
+    for user in users:
+        db.session.delete(user)
+    db.session.commit()
+
 
 # main.add_url_rule("/download/<name>", endpoint="download_file", build_only=True)
 # @main.route('/download/<name>')
