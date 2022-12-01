@@ -1,25 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
+
+    <!-- This page is the login/register page of the Customer Version -->
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-{#   <link rel='stylesheet' id='main-css-css' href='../static/css/core-style.css' type='text/css' media='all' />#}
     <link rel='stylesheet' id='main-css-css' href='../static/css/login.css' type='text/css' media='all' />
 </head>
 <body>
+
+<!-- Flash -->
 <div class="contain flash" >
 	{% for message in get_flashed_messages() %}
-	<div class="alert alert-info">
-    <button id="close-flash" type="button" class="btn-grad" data-dismiss="alert" aria-label="Close" style="float:right;">
-		<span aria-hidden="true">Close</span>
-    </button>
+        <div class="alert alert-info">
+        <button id="close-flash" type="button" class="btn-grad" data-dismiss="alert" aria-label="Close" style="float:right;">
+            <span aria-hidden="true">Close</span>
+        </button>
 
-    <strong>{{ message }}</strong>
-</div>
-{% endfor %}
+        <strong>{{ message }}</strong>
+    </div>
+    {% endfor %}
 	</div>
+
+<!-- This button can go back to Customer index page -->
     <div id="back">
         <a href="{{url_for('main.index')}}">
             <img src="../static/img/core-img/door-open-fill.svg">
@@ -28,7 +33,7 @@
 
     <div class="container">
         <div class="from-box">
-            <!-- 注册 -->
+            <!-- Register -->
             <div class="register-box hidden">
                 <h1>register</h1>
                 <form action="" method="post" novalidate>
@@ -57,7 +62,7 @@
                     <p>{{registrationForm.registrationSubmit(class="Submit a")}}</p>
                 </form>
             </div>
-            <!-- 登录 -->
+            <!-- Login -->
             <div class="login-box">
                 <h1>login</h1>
                 <form action="" method="post" novalidate>
@@ -81,6 +86,7 @@
             </div>
         </div>
 
+        <!-- Left Warning Box -->
         <div class="con-box left">
             <h2>Welcome to<span><br>GoodBuy</span></h2>
             <p>Best for<span> Feelings</span></p><br>
@@ -90,8 +96,7 @@
             <button id="login">Login</button>
         </div>
 
-
-
+        <!-- Right Warning Box -->
         <div class="con-box right">
             <h2>Welcome to<span><br>GoodBuy</span></h2>
             <p>Best for<span> Feelings</span></p><br>
@@ -103,6 +108,7 @@
     </div>
 
   <script>
+      //Achieve login registration page sliding
         //The element to be manipulated
         let login = document.getElementById("login");
         let register = document.getElementById("register");

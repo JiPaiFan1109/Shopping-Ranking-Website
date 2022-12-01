@@ -20,7 +20,17 @@
                 <div class="col-12 col-md-6">
                     <div class="single_widget_area mb-30">
                         <ul class="footer_widget_menu">
-                            <li><a href="#" style="font-size: medium;">Order Status</a></li>
+                            <!-- Click to Clear database -->
+                            <li style="color: white; font-size: large;" onclick="Test()">Remove all records in Database</li>
+                                <div class="confirmWindow" id="confirmwindow">
+                                  <div class="body">
+                                    <div class="content">Do you want to remove all the records in the Database?</div>
+                                    <div class="btns">
+                                      <a href="javascript:void(0)" class="btn-cancel" id="btn_cancel" onClick="cancelOnClick()">Cancel</a>
+                                      <a href="{{url_for('main.deleteAll')}}" class="btn-confirm" id="btn_ok" onClick="okOnClick()">Yes</a>
+                                    </div>
+                                  </div>
+                                </div>
                         </ul>
                     </div>
                 </div>

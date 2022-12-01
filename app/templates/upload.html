@@ -1,31 +1,39 @@
 {% extends "common/merchantBase.html" %}
 {% block content %}
+
+    <!-- This page is the shop page of the Customer Version -->
 <head>
     <title>Upload new File</title>
     <link rel="stylesheet" href="../static/css/upload.css" rel="external nofollow" >
     <link rel="icon" href="../static/img/core-img/favicon.ico">
-<script type="text/javascript"  src="../static/js/upload.js"></script>
 </head>
 <body><!-- ##### Header Area Start ##### -->
-<div class="contain flash" >
-	{% for message in get_flashed_messages() %}
-	<div class="alert alert-info" id="alertmessage">
-    <button id="close-flash" type="button" class = "btn-grad" οnclick="close_flash_message();">
-     <span aria-hidden="true">Close</span>
-    </button>
 
-        <strong>{{ message }}</strong>
-</div>
-{% endfor %}
+    <!-- Flash -->
+    <div class="contain flash" >
+        {% for message in get_flashed_messages() %}
+        <div class="alert alert-info" id="alertmessage">
+        <button id="close-flash" type="button" class = "btn-grad" οnclick="close_flash_message();">
+         <span aria-hidden="true">Close</span>
+        </button>
+
+            <strong>{{ message }}</strong>
+        </div>
+        {% endfor %}
 	</div>
-    <div class="container">
-<form action="{{ url_for('main.upload') }}" method="post" enctype="multipart/form-data">
-{{ productForm.csrf_token }}
-        <h1 style = "position:absolute;left:calc(14%); top:20%">Upload New Photo</h1>
-        <div id="drop-area" style=" position: relative;left: calc(-29%);">
 
-                    <p id="drop-area text" style="font-size: large; color:#304352;"><b>Please upload the photo of your product by clicking the above button which can help you select photo file you need.</b></p>
-                    <div class="form-group">
+        <!-- Upload the product -->
+    <div class="container">
+        <form action="{{ url_for('main.upload') }}" method="post" enctype="multipart/form-data">
+        {{ productForm.csrf_token }}
+                <h1 style = "position:absolute;left:calc(14%); top:20%">Upload New Photo</h1>
+                <div id="drop-area" style=" position: relative;left: calc(-29%);">
+
+                            <p id="drop-area text" style="font-size: large; color:#304352;"><b>Please upload the photo of your product by clicking the above button which can help you select photo file you need.</b></p>
+                            <div class="form-group">
+
+                            <!-- Form to upload-->
+                            <!-- Product Photo -->
                         {{productForm.productPhoto(class='Photo a')}}
                                 {% for error in productForm.productPhoto.errors %}
                                     <span style="color: red;">
@@ -33,12 +41,11 @@
                                 {% endfor %}
                     </div>
                     <progress id="progress-bar" max=100 value=0 style="width: 100%;"></progress>
-{#                    <label class="button" for="fileElem" style="font-size: large"><b>Select some files</b></label>#}
                     <div id="gallery"></div>
         </div>
 
 
-
+                    <!-- Product Name -->
                     <div class="form-group" >
                         {{productForm.productName(class='Product')}}
                         {% for error in productForm.productName.errors %}
@@ -46,16 +53,16 @@
                         {{error}}</span>
                         {% endfor %}
                     </div>
+                    <!-- Product Price -->
                     <div class="form-group" >
-{#                        {{ productForm.price.label(class='Price a') }}#}
                         {{productForm.price(class='Price')}}
                         {% for error in productForm.price.errors %}
                             <span style="color: red;">
                         {{error}}</span>
                         {% endfor %}
                     </div>
+                    <!-- Product Description -->
                     <div class="formGroup">
-{#                    {{ productForm.description.label(class='Description a') }}#}
                         {{productForm.description(class='Description')}}
                         {% for error in productForm.description.errors %}
                             <span style="color: red;">

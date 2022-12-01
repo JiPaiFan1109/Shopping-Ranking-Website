@@ -1,3 +1,6 @@
+/* The part of CSS which should be changed with the mode */
+/* This file is the mentioned part in Light mode */
+
 body.light {
     background-image: linear-gradient(#b6fbff 51%, #83a4d4 100%);
 }

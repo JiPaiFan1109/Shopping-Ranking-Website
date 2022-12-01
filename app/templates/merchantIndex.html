@@ -1,5 +1,7 @@
 {% extends "common/merchantBase.html" %}
 {% block content %}
+
+    <!-- This page is the index page of the Merchant Version -->
 <head>
    <meta charset="UTF-8">
     <meta name="description" content="">
@@ -48,7 +50,7 @@
     </section>
     <!-- ##### advertise Area End ##### -->
 
-    <!-- ##### Top Catagory Area Start ##### -->
+    <!-- ##### Top Catagory Introduction Area Start ##### -->
     <div class="top_catagory_area section-padding-80 clearfix">
         <div class="container">
             <div class="row justify-content-center">
@@ -79,9 +81,9 @@
             </div>
         </div>
     </div>
-    <!-- ##### Top Catagory Area End ##### -->
+    <!-- ##### Top Catagory Introduction Area End ##### -->
 
-    <!-- ##### CTA Area Start ##### -->
+    <!-- ##### Central Catagory Introduction Area Start ##### -->
     <div class="center-area">
         <div class="container">
             <div class="row">
@@ -99,7 +101,7 @@
             </div>
         </div>
     </div>
-    <!-- ##### CTA Area End ##### -->
+    <!-- ##### Central Catagory Introduction Area End ##### -->
 
     <!-- ##### New Arrivals Area Start ##### -->
     <section class="new_arrivals_area section-padding-80 clearfix">
@@ -112,28 +114,37 @@
                 </div>
             </div>
         </div>
-
+        <!-- Display the product -->
         <div class="container">
             <div class="row">
                 <div class="col-12">
                     <div class="popular-products-slides owl-carousel">
+                    <!-- Retrieve the uploaded product data from the database -->
                         {% for UploadProduct in products %}
                         <div class="single-product-wrapper" style="background-image: linear-gradient(to right, #DBD5A4  51%, #649173  100%);">
                             <div class="product-img">
                                 <a href="{{ url_for('.merchantProduct', id=UploadProduct.id) }}" class="favme fa fa-heart">
-                                <img src={{UploadProduct.productPhoto }} alt="">
+                                <!-- Show the uploaded product photo from the database -->
+                                    <img src={{UploadProduct.productPhoto }} alt="">
                                 <div class="product-favourite">
                                 </div>
                                 </a>
                             </div>
                             <div class="product-description">
+                                <!-- Show the uploaded product name from the database -->
                                 <span>{{ UploadProduct.productName}}</span>
+
+                                <!-- Show the uploaded product description from the database -->
                                 <a href="{{ url_for('.merchantProduct', id=UploadProduct.id) }}">
                                     <h6>{{UploadProduct.description}}</h6>
                                 </a>
+
+                                <!-- Show the uploaded product price from the database -->
                                 <a href="{{ url_for('.merchantProduct', id=UploadProduct.id) }}">
                                     <h6>{{UploadProduct.price}}￥</h6>
                                 </a>
+
+                                <!-- Show the merchant who uploaded the product -->
                                 <a href="{{ url_for('.merchantProduct', id=UploadProduct.id) }}">
                                     <h6>{{merchantName[UploadProduct.id - 1]}}</h6>
                                 </a>

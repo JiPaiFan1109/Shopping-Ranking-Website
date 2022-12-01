@@ -1,5 +1,7 @@
 {% extends "common/base.html" %}
 {% block content %}
+
+    <!-- This page is the shop page of single merchant in the Customer Version -->
 <head>
     <meta charset="UTF-8">
     <meta name="description" content="">
@@ -51,6 +53,7 @@
                         <div class="widget brands mb-50">
                             <!-- Widget Title 2 -->
                             <p class="widget-title2 mb-30">Merchants</p>
+                        <!-- Show all the merchant who uploaded the product -->
                             <div class="widget-desc">
                                 {% for i in orderedMerchantName %}
                                 <ul>
@@ -85,14 +88,17 @@
                                     </a>
                                     </div>
 
-                                    <!-- Product Description -->
+                                    <!-- Product Information -->
                                     <div class="product-description">
+                                        <!-- Product Name -->
                                     <a href="{{ url_for('.product', id=UploadProduct.id) }}">
                                         <span>{{ UploadProduct.productName}}</span>
                                     </a>
+                                        <!-- Product Description -->
                                         <a href="{{ url_for('.product', id=UploadProduct.id) }}">
                                             <h6>{{UploadProduct.description}}</h6>
                                         </a>
+                                        <!-- Product Price -->
                                         <a href="{{ url_for('.product', id=UploadProduct.id) }}">
                                         <p class="product-price">{{UploadProduct.price}}￥</p>
                                         </a>

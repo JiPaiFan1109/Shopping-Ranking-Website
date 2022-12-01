@@ -1,5 +1,7 @@
 {% extends "common/base.html" %}
 {% block content %}
+
+    <!-- This page is the single product page in the Merchant Version -->
 <head>
     <title>Upload New File</title>
     <link rel="stylesheet" href="../static/css/comment.css" rel="external nofollow" >
@@ -10,17 +12,23 @@
     {% for UploadProduct in product %}
     <section class="single_product_details_area d-flex align-items-center">
 
-        <!-- Single Product Thumb -->
+        <!-- Single Product Photo -->
         <div class="single_product_thumb clearfix">
 
                 <img src={{UploadProduct.productPhoto }} alt="" style="width: 400px; height: 500px; position: relative;left: 200px">
         </div>
-        <!-- Single Product Description -->
+        <!-- Single Product Information -->
         <div class="single_product_desc clearfix">
+            <!-- Product Name -->
             <span class="productName">{{ UploadProduct.productName }}</span>
 
+            <!-- Product Description -->
             <p class="product-desc">{{ UploadProduct.description }}</p>
+
+            <!-- Product Price -->
             <p class="product-price">{{ UploadProduct.price }}￥</p>
+
+            <!-- Product Merchant -->
             <p class="product-desc">{{ merchantName[UploadProduct.id - 1] }}</p>
 
         </div>
@@ -31,16 +39,20 @@
         <div class="com">Comments</div>
         <p class="line"></p>
 
+        <!-- Retrieve the comments from the database and display them -->
         <div class="comment-area">
             {% for Comment in comments %}
             <div class="col-md-12 main-listing">
                 <article class="format-standard type-post hentry clearfix">
                     <header class="clearfix">
                         <div class="post-meta clearfix">
+                            <!-- Display the username -->
                             <h4>{{ userName}}</h4>
+                            <!-- Display the time when the user comments -->
                             <h6>{{ Comment.timestamp}}</h6>
                         </div><!-- end of post meta -->
                     </header>
+                    <!-- Display the content of the comment -->
                     <div class="comment-body">{{ Comment.body }}</div>
                 </article>
             </div>
@@ -48,7 +60,10 @@
             {% endfor %}
         </div>
 
+
         <p class="line"></p>
+
+        <!-- Form to input the comment -->
         <form action="" method="post" novalidate>
             {{ commentForm.csrf_token }}
             <div class="formGroup">

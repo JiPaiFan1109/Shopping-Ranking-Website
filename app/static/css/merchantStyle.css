@@ -1,5 +1,7 @@
 @import url(../css/bootstrap.min.css);
 @import url(slideActive.css);
+
+/* The Core CSS of the Merchant Version */
 * {
   margin: 0;
   padding: 0; }
