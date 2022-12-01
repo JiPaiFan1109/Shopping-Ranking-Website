@@ -233,7 +233,7 @@ def upload():
             os.makedirs(absolutePath)
         productForm.productPhoto.data.save(os.path.join(absolutePath, fileName))  # 保存文件
         newProduct = UploadProduct(productPhoto=relativePath+fileName,
-                                   merchantId=session.get('user_id'),
+                                   merchantId=session.get('user_id2'),
                                    productName=productForm.productName.data,
                                    price=productForm.price.data,
                                    description=productForm.description.data)
@@ -267,6 +267,13 @@ def product(id):
     comments = pagination.items
     return render_template('product.html', product=[chosenProduct], merchantName=merchantName,
                            commentForm=commentForm, comments=comments, pagination=pagination)
+
+
+@main.route('/mProduct/<int:id>')
+def mProduct(id):
+    chosenProduct = UploadProduct.query.get_or_404(id)
+    merchantName = getNameById(chosenProduct.merchantId)
+    return render_template('mProduct.html', product=[chosenProduct], merchantName=merchantName)
 
 @main.route('/merchant/<string:merchantName>')
 def merchant(merchantName):
