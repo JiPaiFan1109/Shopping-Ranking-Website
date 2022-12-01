@@ -195,7 +195,7 @@ def shop():
                            photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description,
                            products=product, orderedMerchantName=orderedMerchantName)
 
-@main.route('/mShop')
+@main.route('/merchantShop')
 def merchantShop():
     photoPosition = []
     merchantName = []
@@ -214,7 +214,7 @@ def merchantShop():
     for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).distinct().all():
         orderedMerchantName.append(getNameById(merchantId[0]))
 
-    return render_template("mShop.html",
+    return render_template("merchantShop.html",
                            photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description,
                            products=product, orderedMerchantName=orderedMerchantName)
 
@@ -250,15 +250,14 @@ def product(id):
     chosenProduct = UploadProduct.query.get_or_404(id)
     merchantName = getNameById(chosenProduct.merchantId)
     commentForm = CommentForm()
-    user_id = session.get('user.id')
     if commentForm.validate_on_submit():
         comment = Comment(body=commentForm.body.data,
-                          user_id=user_id,
+                          user_id=session.get('user_id'),
                           product_id=id)
         db.session.add(comment)
         db.session.commit()
         flash('Your comment has been published')
-        return redirect(url_for('.post', id=chosenProduct.id, page=-1))
+        return redirect(url_for('.product', id=chosenProduct.id, page=-1))
     page = request.args.get('page', 1, type=int)
     if page == -1:
         page = (chosenProduct.comments.count() - 1) // \
@@ -268,22 +267,13 @@ def product(id):
         error_out=False)
     comments = pagination.items
     return render_template('product.html', product=[chosenProduct], merchantName=merchantName,
-                           commentForm=commentForm, comments=comments, pagination=pagination,
-                           currentUserName=getNameById(user_id))
+                           commentForm=commentForm, comments=comments, pagination=pagination)
 
-
-@main.route('/uProduct/<int:id>', methods=['GET', 'POST'])
-def uProduct(id):
-    chosenProduct = UploadProduct.query.get_or_404(id)
-    merchantName = getNameById(chosenProduct.merchantId)
-    commentForm = CommentForm()
-    return render_template('uProduct.html', product=[chosenProduct], merchantName=merchantName)
-
-@main.route('/mProduct/<int:id>')
+@main.route('/merchantProduct/<int:id>')
 def merchantProduct(id):
     chosenProduct = UploadProduct.query.get_or_404(id)
     merchantName = getNameById(chosenProduct.merchantId)
-    return render_template('mProduct.html', product=[chosenProduct], merchantName=merchantName)
+    return render_template('merchantProduct.html', product=[chosenProduct], merchantName=merchantName)
 
 @main.route('/merchant/<string:merchantName>')
 def merchant(merchantName):
@@ -294,14 +284,14 @@ def merchant(merchantName):
         orderedMerchantName.append(getNameById(merchantId[0]))
     return render_template('merchant.html', products=products, merchantName=merchantName, orderedMerchantName=orderedMerchantName)
 
-@main.route('/merchantShop/<string:merchantName>')
+@main.route('/merchant2/<string:merchantName>')
 def merchant2(merchantName):
     chosenMerchantId = getIdByName(merchantName)
     products = UploadProduct.query.filter_by(merchantId=chosenMerchantId).all()
     orderedMerchantName = []
     for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).distinct().all():
         orderedMerchantName.append(getNameById(merchantId[0]))
-    return render_template('merchantShop.html', products=products, merchantName=merchantName, orderedMerchantName=orderedMerchantName)
+    return render_template('merchant2.html', products=products, merchantName=merchantName, orderedMerchantName=orderedMerchantName)
 
 
 @main.route('/getTheme', methods=['GET'])

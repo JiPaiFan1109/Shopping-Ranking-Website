@@ -62,7 +62,7 @@
         </div>
 
         <p class="line"></p>
-        <form action="" method="post" class="search-form clearfix comment" novalidate autocomplete="off">
+        <form action="" method="post" novalidate>
             {{ commentForm.csrf_token }}
             <div class="formGroup">
                 {{commentForm.body(class='body')}}
