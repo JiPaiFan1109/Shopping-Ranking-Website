@@ -869,7 +869,8 @@ img {
     -webkit-text-stroke-color: transparent; } }
 .pagination {
   position: relative;
-  z-index: 1; }
+  z-index: 1;
+  margin-left: calc(60%);}
   .pagination .page-item .page-link {
     width: 40px;
     height: 40px;

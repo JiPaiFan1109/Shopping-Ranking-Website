@@ -1,5 +1,6 @@
 /* The Comment CSS */
 
+/* comment box*/
 div.commentBox{
     position: relative;
     left: calc(48%);
@@ -11,7 +12,7 @@ div.commentBox{
     border: 2px solid #d0c4c2;
     box-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.19);
 }
-
+/* comment slogan*/
 div.com{
     font-size: 18px;
     font-weight: 800;
@@ -35,9 +36,9 @@ div.com{
   font-size: 12px;
   width: 200%;
 }
-
+/* The content of comment*/
 div.comment-body{
-  font-size: 24px;
+  font-size: 20px;
   line-height: 170%;
   display: -webkit-box;
   color: white;
