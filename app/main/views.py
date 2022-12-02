@@ -11,28 +11,32 @@ from ..models import User, UploadProduct, Merchant, Customer, Comment, Role
 from .forms import LoginForm, RegistrationForm, ProductForm, CommentForm
 from GoodBuyLogging.logger import get_logger
 
+# Init the logger object in order to use in routes logic
 logger = get_logger(__name__)
 
+# Decorator specifically for the customer account login required
 def login_required(view):
-    # 限制必须登录才能访问的页面装饰器
     @functools.wraps(view)
     def wrapped_view(**kwargs):
         if g.user is None:
             logger.error('Fail to Enter the Page Caused by No Customer Account Log In.')
+            # If there is no customer account login, the page will redirect to the customer login&register page
             return redirect(url_for('main.loginAndRegister'))
         return view(**kwargs)
     return wrapped_view
 
+# Decorator specifically for the merchant account login required
 def login_required2(view):
-    # 限制必须登录才能访问的页面装饰器
     @functools.wraps(view)
     def wrapped_view(**kwargs):
         if g.user2 is None:
             logger.error('Fail to Enter the Page Caused by No Merchant Account Log In.')
+            # If there is no merchant account login, the page will redirect to the merchant login&register page
             return redirect(url_for('main.loginAndRegister2'))
         return view(**kwargs)
     return wrapped_view
 
+# Decorator to get the user_id(customer) and user_id2(merchant) stored in session to make sure the statue of two client
 @main.before_app_request
 def load_logged_in_user():
     user_id  = session.get('user_id')
@@ -47,7 +51,7 @@ def load_logged_in_user():
     else:
         g.user2 = User.query.get(int(user_id2))
 
-
+# the index page for customer
 @main.route('/', methods=['GET', 'POST'])
 def index():
     photoPosition = []
@@ -55,6 +59,7 @@ def index():
     productName = []
     description = []
     product = UploadProduct.query.order_by(UploadProduct.id).all()
+    # Do the search in database to get relevant information about products aiming to show in index page
     for position in UploadProduct.query.with_entities(UploadProduct.productPhoto).order_by(UploadProduct.id).all():
         photoPosition.append(position[0])
     for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).order_by(UploadProduct.id).all():
@@ -68,6 +73,7 @@ def index():
                            photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description,
                            products=product)
 
+# the index page for merchant
 @main.route('/merchantIndex', methods=['GET', 'POST'])
 def merchantIndex():
     photoPosition = []
@@ -112,6 +118,7 @@ def merchantIndex():
 #         return redirect(url_for('main.login'))
 #     return render_template('register.html', registrationForm=registrationForm)
 
+# the login&register page for customer
 @main.route('/login&register', methods=['GET', 'POST'])
 def loginAndRegister():
     loginForm = LoginForm()
@@ -120,7 +127,7 @@ def loginAndRegister():
     if loginForm.loginSubmit.data and loginForm.validate():
         user = User.query.filter_by(username=loginForm.username.data).first()
         if user is not None and user.is_customer and user.verify_password(loginForm.password.data) :
-            session['user_id'] = user.id
+            session['user_id'] = user.id # Store the information to the variable in session to change the customer client statue
             flash("Successfully Enter")
             logger.info(f'Customer {loginForm.username.data} Log In.')
             return redirect(url_for('main.index'))
@@ -129,10 +136,11 @@ def loginAndRegister():
     if registrationForm.registrationSubmit.data and registrationForm.validate():
         user = User(username=registrationForm.username.data,
                     password=registrationForm.password.data,
-                    is_customer=True)
+                    is_customer=True) # the is_customer attribute of user is set to be True to distinguish
         db.session.add(user)
         db.session.commit()
 
+        # Store the customer information in customer table
         registeredCustomer = User.query.filter_by(username=registrationForm.username.data).first()
         customer = Customer(customerId=registeredCustomer.id)
         db.session.add(customer)
@@ -143,6 +151,7 @@ def loginAndRegister():
     logger.warning('New Customer Fail to Register in Caused by Invalid Input.')
     return render_template('login&register.html', loginForm=loginForm, registrationForm=registrationForm)
 
+# the login&register page for merchant
 @main.route('/login&register2', methods=['GET', 'POST'])
 def loginAndRegister2():
     loginForm = LoginForm()
@@ -151,7 +160,7 @@ def loginAndRegister2():
     if loginForm.loginSubmit.data and loginForm.validate():
         user = User.query.filter_by(username=loginForm.username.data).first()
         if user is not None and not user.is_customer and user.verify_password(loginForm.password.data):
-            session['user_id2'] = user.id
+            session['user_id2'] = user.id # Store the information to the variable in session to change the merchant client statue
             flash("Successfully Enter")
             logger.info(f'Merchant {loginForm.username.data} Log In.')
             return redirect(url_for('main.merchantIndex'))
@@ -160,10 +169,11 @@ def loginAndRegister2():
     if registrationForm.registrationSubmit.data and registrationForm.validate():
         user = User(username=registrationForm.username.data,
                     password=registrationForm.password.data,
-                    is_customer=False)
+                    is_customer=False) # the is_customer attribute of user is set to be False to distinguish
         db.session.add(user)
         db.session.commit()
 
+        # Store the merchant information in merchant table
         registeredMerchant = User.query.filter_by(username=registrationForm.username.data).first()
         merchant = Merchant(merchantId=registeredMerchant.id)
         db.session.add(merchant)
@@ -179,7 +189,7 @@ def loginAndRegister2():
 @login_required
 def logout():
     logger.info(f"Customer {getNameById(session.get('user_id'))} Log Out")
-    session["user_id"] = None
+    session["user_id"] = None # the user_id variable in session is set to be None to change the statue to visitor and no login for customer client
     flash('You Have Logged Out.')
     return redirect(url_for('main.index'))
 
@@ -187,10 +197,11 @@ def logout():
 @login_required2
 def logout2():
     logger.info(f"Merchant {getNameById(session.get('user_id2'))} Log Out")
-    session["user_id2"] = None
+    session["user_id2"] = None # the user_id2 variable in session is set to be None to change the statue to visitor and no login for merchant client
     flash('You Have Logged Out.')
     return redirect(url_for('main.merchantIndex'))
 
+# the page which shows all products uploaded by all registered merchant
 @main.route('/shop')
 def shop():
     photoPosition = []
@@ -237,22 +248,23 @@ def merchantShop():
                            photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description,
                            products=product, orderedMerchantName=orderedMerchantName)
 
+# the page specifically for merchants to upload relevant information about their products
 @main.route('/upload', methods=['GET', 'POST'])
 @login_required2
 def upload():
     productForm = ProductForm()
     if productForm.validate_on_submit():
-        fileName = productForm.productPhoto.data.filename  # 获取传入的文件名
-        # 生成随机数
+        fileName = productForm.productPhoto.data.filename  # get the name of input file
+        # product a random number using random module
         random_num = random.randint(0, 100)
-        # f.filename.rsplit('.', 1)[1] 获取文件的后缀
+        # f.filename.rsplit('.', 1)[1] the extension of the file
         fileName = datetime.now().strftime("%Y%m%d%H%M%S") + "_" + str(random_num) + "." + fileName.rsplit('.', 1)[1]
         absolutePath = current_app.config['PRODUCT_UPLOAD_FOLDER']  # 获取当前项目的文件路径
         relativePath = '../static/products/'
-        # 如果文件夹不存在，就创建文件夹
+        # if the path is not exist, set this path to store
         if not os.path.exists(absolutePath):
             os.makedirs(absolutePath)
-        productForm.productPhoto.data.save(os.path.join(absolutePath, fileName))  # 保存文件
+        productForm.productPhoto.data.save(os.path.join(absolutePath, fileName))  # Save the photo
         newProduct = UploadProduct(productPhoto=relativePath+fileName,
                                    merchantId=session.get('user_id2'),
                                    productName=productForm.productName.data,
@@ -266,6 +278,7 @@ def upload():
     logger.info(f"Merchant {getNameById(session.get('user_id2'))} Fail to Upload Caused by Invalid Submit.")
     return render_template("upload.html", productForm=productForm)
 
+# the dynamic routing for showing each product in one page
 @main.route('/product/<int:id>', methods=['GET', 'POST'])
 def product(id):
     chosenProduct = UploadProduct.query.get_or_404(id)
@@ -293,6 +306,7 @@ def product(id):
     return render_template('product.html', product=[chosenProduct], merchantName=merchantName,
                            commentForm=commentForm, comments=comments, pagination=pagination, userName=getNameById(session.get('user_id')))
 
+# the product page specifically for visitor which can not post comment on it
 @main.route('/visitorProduct/<int:id>', methods=['GET', 'POST'])
 def visitorProduct(id):
     chosenProduct = UploadProduct.query.get_or_404(id)
@@ -323,6 +337,7 @@ def merchantProduct(id):
     logger.info('User Enter the MerchantProduct Page.')
     return render_template('merchantProduct.html', product=[chosenProduct], merchantName=merchantName, comments=comments, pagination=pagination)
 
+# the page using dynamic routing which can show all products of specific merchant
 @main.route('/merchant/<string:merchantName>')
 def merchant(merchantName):
     chosenMerchantId = getIdByName(merchantName)
@@ -351,7 +366,7 @@ def getTheme():
         css_object.close()
     return css_string
 
-
+# function to delete all information in database
 @main.route('/deleteAll')
 def deleteAll():
     comments = Comment.query.all()
@@ -382,6 +397,7 @@ def deleteAll():
     return redirect(url_for('main.index'))
 
 
+# Two supporting function to simplify the expression which can be used through the whole file
 def getNameById(Id):
     return User.query.filter_by(id=Id).with_entities(User.username).first()[0]
 

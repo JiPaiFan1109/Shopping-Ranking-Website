@@ -2,7 +2,6 @@ import functools
 from flask import abort, url_for, g, redirect
 
 from .models import Permission
-from app.main.views import current_user
 
 
 def permission_required(permission):

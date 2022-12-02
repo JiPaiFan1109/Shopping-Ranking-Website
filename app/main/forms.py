@@ -6,15 +6,17 @@ from wtforms import ValidationError
 
 from ..models import User
 
+# LoginForm For Both Customer and Merchant
 class LoginForm(FlaskForm):
     username = StringField(label='UserName', render_kw={'placeholder': 'Username'}, validators=[DataRequired(message='Name please.')])
     password = PasswordField(label='Password', render_kw={'placeholder': 'Password'}, validators=[DataRequired(message='Password please.')])
     loginSubmit = SubmitField(label='Submit')
 
-    def validate_username(self, field):
+    def validate_username(self, field): # Method to query in the database to validate the username input
         if not User.query.filter_by(username=field.data).first():
             raise ValidationError('This Username Is Not Exist.')
 
+# RegistrationForm For Both Customer and Merchant
 class RegistrationForm(FlaskForm):
     username = StringField(label='Username', render_kw={'placeholder': 'Username'},
                            validators=[DataRequired(message='The Username Can Not be Empty.'),
@@ -29,10 +31,11 @@ class RegistrationForm(FlaskForm):
     registrationSubmit = SubmitField(label='Register')
 
 
-    def validate_username(self, field):
+    def validate_username(self, field): # Method to query in the database to validate the username input
         if User.query.filter_by(username=field.data).first():
             raise ValidationError('Username Already in Use.')
 
+# ProductForm For Merchant Uploading the Product and Relevant Information
 class ProductForm(FlaskForm):
     productPhoto = FileField(label='Product Photo', render_kw={'placeholder': 'Product Photo'},
                              validators=[FileRequired(message='Upload the Product Photo please.'),
@@ -42,48 +45,7 @@ class ProductForm(FlaskForm):
     description = TextAreaField(label='Description', render_kw={'placeholder': 'Product Description'}, validators=[DataRequired(message='Enter the Description to This Product please.')])
     submit = SubmitField('Submit')
 
+# CommentForm For Customer Posting the Comment
 class CommentForm(FlaskForm):
 	body = StringField('', render_kw={'placeholder': 'Enter your comment......'}, validators=[DataRequired()])
 	submit = SubmitField('Submit')
-
-
-# class CustomerLoginForm(FlaskForm):
-#     customerName = StringField('CustomerName', validators=[DataRequired(message='Enter Name please'), Length(1, 64)])
-#     password = PasswordField('Password', validators=[DataRequired(message='Password please')])
-#     submit = SubmitField('Customer Log in')
-#
-# class MerchantLoginForm(FlaskForm):
-#     merchantName = StringField('MerchantName', validators=[DataRequired(message='Enter Name please'), Length(1, 64)])
-#     password = PasswordField('Password', validators=[DataRequired(message='Password please')])
-#     submit = SubmitField('Merchant Log in')
-#
-# class CustomerRegisterForm(FlaskForm):
-#     customerName = StringField('CustomerName', validators=[
-#         DataRequired(), Length(1,64),
-#         Regexp('^[A-Za-z][A-Za-z0-9_.]*$', 0,
-#                'The CustomerName must have only letters, numbers, dots or underscores.')
-#     ])
-#     password = PasswordField('Password', validators=[DataRequired(), EqualTo('password2', message='Passwords must match.')])
-#     password2 = PasswordField('Confirm Password', validators=[DataRequired()])
-#     submit = SubmitField('Customer Register')
-#
-#     def validate_customerName(self, field):
-#         if Customer.query.filter_by(customerName=field.data).first():
-#             raise ValidationError('CustomerName already in use.')
-#
-# class MerchantRegisterForm(FlaskForm):
-#     merchantName = StringField('MerchantName', validators=[
-#         DataRequired(), Length(1, 64),
-#         Regexp('^[A-Za-z][A-Za-z0-9_.]*$', 0,
-#                'The MerchantName must have only letters, numbers, dots or underscores.')
-#     ])
-#     password = PasswordField('Password', validators=[DataRequired(), EqualTo('password2', message='Passwords must match.')])
-#     password2 = PasswordField('Confirm Password', validators=[DataRequired()])
-#     submit = SubmitField('Merchant Register')
-#
-#     def validate_merchantName(self, field):
-#         if Merchant.query.filter_by(merchantName=field.data).first():
-#             raise ValidationError('MerchantName already in use')
-
-
-

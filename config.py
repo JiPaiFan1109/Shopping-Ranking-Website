@@ -10,6 +10,8 @@ class Config:
     FLASKY_ADMIN_B = 'Li Biyao'
     FLASKY_COMMENTS_PER_PAGE = 5
     MAX_CONTENT_LENGTH = 16 * 1000 * 1000
+    LOG_PATH = 'GoodBuyLogging'
+    LOG_FILE = 'GoodBuy.log'
 
     @staticmethod
     def init_app(app):
