@@ -1,5 +1,7 @@
 {% extends "common/base.html" %}
 {% block content %}
+
+    <!-- This page is the shop page of the Customer Version -->
 <head>
     <meta charset="UTF-8">
     <meta name="description" content="">
@@ -88,14 +90,17 @@
                                     </a>
                                     </div>
 
-                                    <!-- Product Description -->
+                                    <!-- Product Information -->
                                     <div class="product-description">
+                                        <!-- Product Name -->
                                     <a href="{{ url_for('.product', id=UploadProduct.id) }}">
                                         <span>{{ UploadProduct.productName}}</span>
                                     </a>
+                                        <!-- Product Description -->
                                         <a href="{{ url_for('.product', id=UploadProduct.id) }}">
                                             <h6>{{UploadProduct.description}}</h6>
                                         </a>
+                                        <!-- Product Price -->
                                         <a href="{{ url_for('.product', id=UploadProduct.id) }}">
                                         <p class="product-price">{{UploadProduct.price}}￥</p>
                                         </a>

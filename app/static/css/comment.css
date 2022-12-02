@@ -1,3 +1,5 @@
+/* The Comment CSS */
+
 div.commentBox{
     position: relative;
     left: calc(48%);
@@ -52,6 +54,8 @@ p.lineBlock {
     width: 200%;
 }
 
+
+/* The Core CSS of Input Box */
 input[type=text] {
   margin: 11px 0 0;
   text-align: center;
@@ -72,6 +76,8 @@ input[type=text] {
   border-radius: 4px;
     box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 1px 20px 0 rgba(0, 0, 0, 0.19);
 }
+
+/* The Core CSS of the Submit Button */
 input.Submit {
   background-image: linear-gradient(to right, #1D2B64 0%, #F8CDDA  51%, #1D2B64  100%);
   margin: 10px;

@@ -1,22 +1,28 @@
 {% extends "common/merchantBase.html" %}
 {% block content %}
-
+        <!-- This page is the single product page in the Merchant Version -->
 <body>
     <!-- ##### Single Product Details Area Start ##### -->
     {% for UploadProduct in product %}
     <section class="single_product_details_area d-flex align-items-center">
 
-        <!-- Single Product Thumb -->
+        <!-- Single Product Photo -->
         <div class="single_product_thumb clearfix">
 
                 <img src={{UploadProduct.productPhoto }} alt="" style="width: 400px; height: 500px; position: relative;left: 200px">
         </div>
-        <!-- Single Product Description -->
+        <!-- Single Product Information -->
         <div class="single_product_desc clearfix">
+            <!-- Product Name -->
             <span class="productName">{{ UploadProduct.productName }}</span>
 
+            <!-- Product Description -->
             <p class="product-desc">{{ UploadProduct.description }}</p>
+
+            <!-- Product Price -->
             <p class="product-price">{{ UploadProduct.price }}￥</p>
+
+            <!-- Product Merchant -->
             <p class="product-desc">{{ merchantName[UploadProduct.id - 1] }}</p>
 
         </div>

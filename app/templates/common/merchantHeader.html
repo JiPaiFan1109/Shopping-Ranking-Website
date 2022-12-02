@@ -1,3 +1,5 @@
+<!-- This is base of the Merchant Version -->
+
 <header class="header_area">
         <div class="nav-container breakpoint-off d-flex align-items-center justify-content-between">
             <!-- Classy Menu -->
@@ -10,24 +12,32 @@
                 <div class="drop-menu">
                     <!-- Nav Start -->
                     <div class="classynav">
+                    <!-- Determine whether the merchant logs in -->
                     <div class="dropdown">
                         {% if g.user2 %}
+                            <!-- If the merchant logs in -->
+                            <!-- The username of merchant will be displayed to indicate the merchant logs in -->
                         <a href="{{url_for('main.merchantIndex')}}">
                             <button class="dropbtn">Hi, {{ g.user2['username'] }}</button>
                         </a>
+                            <!-- The dropdown menu provide logout button -->
                             <div class="dropdown-content">
                                 <a href="{{url_for('main.logout2')}}">Logout</a></div>
                             {% else %}
+                            <!-- If the merchant does not log in,  "Stranger" will alert the users that they are in the state of a visitor -->
                                    <a href="{{url_for('main.merchantIndex')}}"><button class="dropbtn">Hi, Stranger!</button></a>
 
                             {% endif %}
                         </div>
 
                     <div>
+                        <!-- Button to shop page -->
                         <a href="{{url_for('main.merchantShop')}}">
                             <span style="color: white; font-size: large">Shop&emsp; </span>
                         </a>
                     </div>
+
+                    <!-- Button concerning contact information -->
                     <div>
                         <a href="javascript:void(0)" onclick="displayWindow()">
                             <span style="color: white; font-size: large">Contact</span>
@@ -40,7 +50,7 @@
                         <br>
                         <p style="font-size: x-large; position: relative; left:calc(20%); color: #007fff">Feel free to contact us by email!</p>
 		            </div>
-		<!--出现悬浮窗口后,背景变暗-->
+		            <!--After the hover window appears, the background darkens-->
 		            <div id="shadow" class="shadow_css"></div>
                     </div>
                     <!-- Nav End -->
@@ -56,16 +66,16 @@
                         <button type="submit"><i class="fa fa-search" aria-hidden="true"></i></button>
                     </form>
                 </div>
-                <!-- Add product area-->
+                <!-- Button to add product page, which only provided to merchant accounts-->
                  <div class="add-product-area">
                     <a href="{{url_for('main.upload')}}"><img src="../static/img/core-img/clipboard-plus-fill.svg" alt=""></a>
                 </div>
-                <!-- User Login Info -->
+                <!-- Button to Merchant Login/Register Page -->
                 <div class="user-login-info">
                     <a href="{{url_for('main.loginAndRegister2')}}"><img src="../static/img/user.svg" alt=""></a>
                 </div>
 
-                <!-- Cart Area -->
+                <!-- Jump to Customer Version -->
                 <div class="cart-area">
                     <a href="{{url_for('main.index') }}" >→Customer</a>
                 </div>
