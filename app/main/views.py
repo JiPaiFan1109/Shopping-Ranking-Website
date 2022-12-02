@@ -271,6 +271,7 @@ def product(id):
     chosenProduct = UploadProduct.query.get_or_404(id)
     merchantName = getNameById(chosenProduct.merchantId)
     commentForm = CommentForm()
+    logger.info('User Enter the ')
     if commentForm.validate_on_submit():
         comment = Comment(body=commentForm.body.data,
                           user_id=session.get('user_id'),
