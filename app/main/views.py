@@ -3,19 +3,22 @@ import random
 import functools
 from datetime import datetime
 
-from flask import flash, render_template, session, redirect, url_for, request, make_response, g, current_app
+from flask import flash, render_template, session, redirect, url_for, request, g, current_app
 
 from . import main
 from .. import db
 from ..models import User, UploadProduct, Merchant, Customer, Comment, Role
 from .forms import LoginForm, RegistrationForm, ProductForm, CommentForm
+from GoodBuyLogging.logger import get_logger
 
+logger = get_logger(__name__)
 
 def login_required(view):
     # 限制必须登录才能访问的页面装饰器
     @functools.wraps(view)
     def wrapped_view(**kwargs):
         if g.user is None:
+            logger.error('Fail to Enter the Page Caused by No Customer Account Log In.')
             return redirect(url_for('main.loginAndRegister'))
         return view(**kwargs)
     return wrapped_view
@@ -25,6 +28,7 @@ def login_required2(view):
     @functools.wraps(view)
     def wrapped_view(**kwargs):
         if g.user2 is None:
+            logger.error('Fail to Enter the Page Caused by No Merchant Account Log In.')
             return redirect(url_for('main.loginAndRegister2'))
         return view(**kwargs)
     return wrapped_view
@@ -59,6 +63,7 @@ def index():
         productName.append(name[0])
     for text in UploadProduct.query.with_entities(UploadProduct.description).order_by(UploadProduct.id).all():
         description.append(text[0])
+    logger.info('User Enter the Index Page')
     return render_template("index.html",
                            photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description,
                            products=product)
@@ -78,6 +83,7 @@ def merchantIndex():
         productName.append(name[0])
     for text in UploadProduct.query.with_entities(UploadProduct.description).order_by(UploadProduct.id).all():
         description.append(text[0])
+    logger.info('User enter the MerchantIndex Page.')
     return render_template("merchantIndex.html", photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description,
                            products=product)
 
@@ -110,13 +116,16 @@ def merchantIndex():
 def loginAndRegister():
     loginForm = LoginForm()
     registrationForm = RegistrationForm()
+    logger.info('User Enter the Login&Register Page.')
     if loginForm.loginSubmit.data and loginForm.validate():
         user = User.query.filter_by(username=loginForm.username.data).first()
         if user is not None and user.is_customer and user.verify_password(loginForm.password.data) :
             session['user_id'] = user.id
             flash("Successfully Enter")
+            logger.info(f'Customer {loginForm.username.data} Log In.')
             return redirect(url_for('main.index'))
         flash('Invalid Username or Password.')
+        logger.warning('Customer Fail to Connect Caused by Invalid Username or Password.')
     if registrationForm.registrationSubmit.data and registrationForm.validate():
         user = User(username=registrationForm.username.data,
                     password=registrationForm.password.data,
@@ -128,20 +137,26 @@ def loginAndRegister():
         customer = Customer(customerId=registeredCustomer.id)
         db.session.add(customer)
         db.session.commit()
+
         flash("You Can Now Login.")
+        logger.info(f'New Customer {registrationForm.username.data} Register In.')
+    logger.warning('New Customer Fail to Register in Caused by Invalid Input.')
     return render_template('login&register.html', loginForm=loginForm, registrationForm=registrationForm)
 
 @main.route('/login&register2', methods=['GET', 'POST'])
 def loginAndRegister2():
     loginForm = LoginForm()
     registrationForm = RegistrationForm()
+    logger.info('User Enter the Login&Register2 Page.')
     if loginForm.loginSubmit.data and loginForm.validate():
         user = User.query.filter_by(username=loginForm.username.data).first()
         if user is not None and not user.is_customer and user.verify_password(loginForm.password.data):
             session['user_id2'] = user.id
             flash("Successfully Enter")
+            logger.info(f'Merchant {loginForm.username.data} Log In.')
             return redirect(url_for('main.merchantIndex'))
         flash('Invalid Username or Password.')
+        logger.warning('Merchant Fail to Connect Caused by Invalid Username or Password.')
     if registrationForm.registrationSubmit.data and registrationForm.validate():
         user = User(username=registrationForm.username.data,
                     password=registrationForm.password.data,
@@ -155,12 +170,15 @@ def loginAndRegister2():
         db.session.commit()
 
         flash("You Can Now Login.")
+        logger.info(f'New Merchant {registrationForm.username.data} Register In.')
+    logger.warning('New Merchant Fail to Register in Caused by Invalid Input.')
     return render_template('login&register2.html', loginForm=loginForm, registrationForm=registrationForm)
 
 
 @main.route('/logout')
 @login_required
 def logout():
+    logger.info(f"Customer {getNameById(session.get('user_id'))} Log Out")
     session["user_id"] = None
     flash('You Have Logged Out.')
     return redirect(url_for('main.index'))
@@ -168,6 +186,7 @@ def logout():
 @main.route('/logout2')
 @login_required2
 def logout2():
+    logger.info(f"Merchant {getNameById(session.get('user_id2'))} Log Out")
     session["user_id2"] = None
     flash('You Have Logged Out.')
     return redirect(url_for('main.merchantIndex'))
@@ -190,7 +209,7 @@ def shop():
         description.append(text[0])
     for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).distinct().all():
         orderedMerchantName.append(getNameById(merchantId[0]))
-
+    logger.info('User Enter the Shop Page.')
     return render_template("shop.html",
                            photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description,
                            products=product, orderedMerchantName=orderedMerchantName)
@@ -213,7 +232,7 @@ def merchantShop():
         description.append(text[0])
     for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).distinct().all():
         orderedMerchantName.append(getNameById(merchantId[0]))
-
+    logger.info('User Enter the MerchantShop Page.')
     return render_template("merchantShop.html",
                            photoPosition=photoPosition, merchantName=merchantName, productName=productName, description=description,
                            products=product, orderedMerchantName=orderedMerchantName)
@@ -242,7 +261,9 @@ def upload():
         db.session.add(newProduct)
         db.session.commit()
         flash('You Have Successfully Upload A New Product Information.')
+        logger.info(f"Merchant {getNameById(session.get('user_id2'))} Successfully Upload A New Product.")
         return redirect(url_for('main.index'))
+    logger.info(f"Merchant {getNameById(session.get('user_id2'))} Fail to Upload Caused by Invalid Submit.")
     return render_template("upload.html", productForm=productForm)
 
 @main.route('/product/<int:id>', methods=['GET', 'POST'])
@@ -257,7 +278,9 @@ def product(id):
         db.session.add(comment)
         db.session.commit()
         flash('Your comment has been published')
+        logger.info(f"Customer {getNameById(session.get('user_id'))} Successfully Post A Comment to Product {id} of Merchant {merchantName}")
         return redirect(url_for('.product', id=chosenProduct.id, page=-1))
+    logger.info(f"Customer {getNameById(session.get('user_id'))} Fail to Post the Comment Caused by Invalid Submit.")
     page = request.args.get('page', 1, type=int)
     if page == -1:
         page = (chosenProduct.comments.count() - 1) // \
@@ -280,6 +303,7 @@ def visitorProduct(id):
 def merchantProduct(id):
     chosenProduct = UploadProduct.query.get_or_404(id)
     merchantName = getNameById(chosenProduct.merchantId)
+    logger.info('User Enter the MerchantProduct Page.')
     return render_template('merchantProduct.html', product=[chosenProduct], merchantName=merchantName)
 
 @main.route('/merchant/<string:merchantName>')
@@ -289,6 +313,7 @@ def merchant(merchantName):
     orderedMerchantName = []
     for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).distinct().all():
         orderedMerchantName.append(getNameById(merchantId[0]))
+    logger.info('User Enter the Merchant Page.')
     return render_template('merchant.html', products=products, merchantName=merchantName, orderedMerchantName=orderedMerchantName)
 
 @main.route('/merchant2/<string:merchantName>')
@@ -298,6 +323,7 @@ def merchant2(merchantName):
     orderedMerchantName = []
     for merchantId in UploadProduct.query.with_entities(UploadProduct.merchantId).distinct().all():
         orderedMerchantName.append(getNameById(merchantId[0]))
+    logger.info('User Enter the Merchant2 Page.')
     return render_template('merchant2.html', products=products, merchantName=merchantName, orderedMerchantName=orderedMerchantName)
 
 
@@ -335,6 +361,8 @@ def deleteAll():
     for user in users:
         db.session.delete(user)
     db.session.commit()
+    logger.warning('User Empty the DataBase.')
+    return redirect(url_for('main.index'))
 
 
 def getNameById(Id):
