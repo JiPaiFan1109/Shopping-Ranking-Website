@@ -1,7 +1,7 @@
 
 /* Display the confirm Window*/
 function Test() {
-  document.getElementById("confirmwindow").style.display = "inline";
+  document.getElementById("confirmwindow").style.display = "block";
 }
 
 /*When invoked by clicking this method, the hover window and background are all hidden*/
