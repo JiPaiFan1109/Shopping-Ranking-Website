@@ -80,6 +80,7 @@
                             </div>
                             <!-- Single Product -->
                             <div class="col-12 col-sm-6 col-lg-12" style="display: flex; flex-wrap: wrap;">
+                            {% if g.user %}
                                 {% for UploadProduct in products %}
                                 <div class="single-product-wrapper" style="display: flex;width: 31.33%; margin: 0 1% 5% 1%; flex-direction: column;justify-content: space-around;background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
 
@@ -109,7 +110,37 @@
                                     </div>
                                 {% endfor %}
                                 </div>
+                            {% else %}
+                                {% for UploadProduct in products %}
+                                <div class="single-product-wrapper" style="display: flex;width: 31.33%; margin: 0 1% 5% 1%; flex-direction: column;justify-content: space-around;background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
 
+                                    <!-- Product Image -->
+                                    <div class="product-img">
+                                    <a href="{{ url_for('.visitorProduct', id=UploadProduct.id) }}">
+                                        <img src={{UploadProduct.productPhoto }} alt="">
+                                    </a>
+                                    </div>
+
+                                    <!-- Product Information -->
+                                    <div class="product-description">
+                                        <!-- Product Name -->
+                                    <a href="{{ url_for('.visitorProduct', id=UploadProduct.id) }}">
+                                        <span>{{ UploadProduct.productName}}</span>
+                                    </a>
+                                        <!-- Product Description -->
+                                        <a href="{{ url_for('.visitorProduct', id=UploadProduct.id) }}">
+                                            <h6>{{UploadProduct.description}}</h6>
+                                        </a>
+                                        <!-- Product Price -->
+                                        <a href="{{ url_for('.visitorProduct', id=UploadProduct.id) }}">
+                                        <p class="product-price">{{UploadProduct.price}}￥</p>
+                                        </a>
+                                        </div>
+
+                                    </div>
+                                {% endfor %}
+                                </div>
+                            {% endif %}
                             </div>
 
 
