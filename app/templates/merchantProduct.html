@@ -1,33 +1,65 @@
 {% extends "common/merchantBase.html" %}
+{% import "_macros.html" as macros %}
 {% block content %}
-        <!-- This page is the single product page in the Merchant Version -->
+<head>
+    <title>Upload New File</title>
+    <link rel="stylesheet" href="../static/css/comment.css" rel="external nofollow" >
+    <link rel="icon" href="../static/img/core-img/favicon.ico">
+</head>
 <body>
     <!-- ##### Single Product Details Area Start ##### -->
     {% for UploadProduct in product %}
     <section class="single_product_details_area d-flex align-items-center">
 
-        <!-- Single Product Photo -->
+        <!-- Single Product Thumb -->
         <div class="single_product_thumb clearfix">
 
                 <img src={{UploadProduct.productPhoto }} alt="" style="width: 400px; height: 500px; position: relative;left: 200px">
         </div>
-        <!-- Single Product Information -->
+        <!-- Single Product Description -->
         <div class="single_product_desc clearfix">
-            <!-- Product Name -->
             <span class="productName">{{ UploadProduct.productName }}</span>
 
-            <!-- Product Description -->
             <p class="product-desc">{{ UploadProduct.description }}</p>
-
-            <!-- Product Price -->
             <p class="product-price">{{ UploadProduct.price }}￥</p>
-
-            <!-- Product Merchant -->
             <p class="product-desc">{{ merchantName[UploadProduct.id - 1] }}</p>
 
         </div>
     </section>
-{% endfor %}
-    <script src="../static/js/jquery/jquery-2.2.4.min.js"></script>
+    {% endfor %}
+    <div class="commentBox">
+        <div class="com">Comments</div>
+        <p class="line"></p>
+
+        <!-- Retrieve the comments from the database and display them -->
+        <div class="comment-area">
+            {% for Comment in comments %}
+            <div class="col-md-12 main-listing">
+                <article class="format-standard type-post hentry clearfix">
+                    <header class="clearfix">
+                        <div class="post-meta clearfix">
+                            <!-- Display the username -->
+                            <h4 style="font-style: italic">{{ userName}}</h4>
+                            <!-- Display the time when the user comments -->
+                            <p style="color: white">Comment Time: {{ Comment.timestamp}}</p>
+                        </div><!-- end of post meta -->
+                    </header>
+                    <!-- Display the content of the comment -->
+                    <div class="comment-body">{{ Comment.body }}</div>
+                </article>
+            </div>
+                 <p class="lineBlock"></p>
+            {% endfor %}
+
+                {% if pagination %}
+                    <div class="pagination">
+                        {{ macros.pagination_widget(pagination, '.product',  id=product[0].id) }}
+                    </div>
+                {% endif %}
+
+
+        </div>
+
+        <script src="../static/js/jquery/jquery-2.2.4.min.js"></script></div>
 </body>
 {% endblock %}
