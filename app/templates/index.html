@@ -120,6 +120,8 @@
                 <div class="col-12">
                     <div class="popular-products-slides owl-carousel">
                          <!-- Retrieve the uploaded product data from the database -->
+                    <!-- Determine whether the customer logs in or not-->
+                    <!-- If customer logs in, the page can jump to the product page with the comment function-->
                     {% if g.user %}
                         {% for UploadProduct in products %}
                         <div class="single-product-wrapper" style="background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
@@ -152,6 +154,8 @@
                             </div>
                         </div>
                         {% endfor %}
+                        <!-- If customer does not log in, the page can jump to the product page in visitor version -->
+                        <!-- In the visitor version, the product page does not have the comment function -->
                     {% else %}
                         {% for UploadProduct in products %}
                         <div class="single-product-wrapper" style="background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
