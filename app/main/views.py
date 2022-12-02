@@ -296,7 +296,15 @@ def product(id):
 def visitorProduct(id):
     chosenProduct = UploadProduct.query.get_or_404(id)
     merchantName = getNameById(chosenProduct.merchantId)
-    return render_template('visitorProduct.html', product=[chosenProduct], merchantName=merchantName)
+    page = request.args.get('page', 1, type=int)
+    if page == -1:
+        page = (chosenProduct.comments.count() - 1) // \
+               current_app.config['FLASKY_COMMENTS_PER_PAGE'] + 1
+    pagination = chosenProduct.comments.order_by(Comment.timestamp.desc()).paginate(
+        page, per_page=current_app.config['FLASKY_COMMENTS_PER_PAGE'],
+        error_out=False)
+    comments = pagination.items
+    return render_template('visitorProduct.html', product=[chosenProduct], merchantName=merchantName, comments=comments, pagination=pagination)
 
 
 @main.route('/merchantProduct/<int:id>')
