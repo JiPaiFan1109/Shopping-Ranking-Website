@@ -31,12 +31,18 @@ All the functions have been achieved in this project will be demonstrated  in de
 4. When visitors access a page displaying a single product, only existing comments are displayed, but they do not have permission to comment on the product.
 
 #### Upload Product:
-
-#### Comment:
+1. Only merchants have permission to upload products.
+2. Merchants need to upload product name, product picture, product price and product description when uploading products.
 
 #### Product Exhibition:
 
+
+#### Comment:
+
+
 #### Product Overview:
+1. Everyone has access to the page where the product overview is displayed.
+2. 
 
 #### Light/Dark mode:
 
