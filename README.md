@@ -1,9 +1,8 @@
-#***<center>COMP3019J</center>***
+#***<center>GoodBuy</center>***
 
 ___
 **<center>Member:</center>**
-<center>20205776 Li Luyi <br>
-20205728 Li Biyao</center>
+
 
 ___
 ##Description:
@@ -55,7 +54,3 @@ All the functions have been achieved in this project will be demonstrated  in de
 4. Clicking on the `sun` icon will change all the pages of the customer version to "light" mode.
 
 #### Remove All Records in the Database:
-
-
-< GitLab Link >
-[ TEAM_11 ]*<u><https://csgitlab.ucd.ie/Quasimodo/3019jproject><u/>*
