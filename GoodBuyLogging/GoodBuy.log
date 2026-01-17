@@ -1,0 +1,60 @@
+2023-05-10 22:58:58,399 INFO    : User Enter the Index Page
+2023-05-10 22:59:01,732 INFO    : User enter the MerchantIndex Page.
+2023-05-10 22:59:02,858 INFO    : User Enter the Index Page
+2023-05-10 22:59:03,639 INFO    : User enter the MerchantIndex Page.
+2023-05-10 22:59:04,246 INFO    : User Enter the Index Page
+2023-05-10 22:59:04,988 INFO    : User enter the MerchantIndex Page.
+2023-05-10 22:59:11,633 INFO    : User Enter the Index Page
+2023-05-10 22:59:12,338 INFO    : User Enter the Login&Register Page.
+2023-05-10 22:59:12,338 WARNING : New Customer Fail to Register in Caused by Invalid Input.
+2023-05-10 22:59:25,787 INFO    : User Enter the Index Page
+2023-05-10 22:59:27,064 INFO    : User enter the MerchantIndex Page.
+2023-05-10 22:59:33,827 INFO    : User Enter the MerchantShop Page.
+2023-05-10 22:59:38,245 INFO    : User Enter the Login&Register2 Page.
+2023-05-10 22:59:38,245 WARNING : New Merchant Fail to Register in Caused by Invalid Input.
+2023-05-10 22:59:41,121 INFO    : User enter the MerchantIndex Page.
+2023-05-10 22:59:52,697 INFO    : User Enter the Index Page
+2023-05-10 23:00:04,732 INFO    : User Enter the Login&Register Page.
+2023-05-10 23:00:04,732 WARNING : New Customer Fail to Register in Caused by Invalid Input.
+2023-05-10 23:00:05,986 INFO    : User Enter the Index Page
+2023-05-10 23:01:13,959 INFO    : User Enter the Login&Register Page.
+2023-05-10 23:01:13,960 WARNING : New Customer Fail to Register in Caused by Invalid Input.
+2023-05-10 23:01:17,835 INFO    : User Enter the Index Page
+2023-05-10 23:01:19,253 INFO    : User enter the MerchantIndex Page.
+2023-05-10 23:01:20,974 INFO    : User Enter the Login&Register2 Page.
+2023-05-10 23:01:20,974 WARNING : New Merchant Fail to Register in Caused by Invalid Input.
+2023-05-10 23:02:43,353 INFO    : User Enter the Login&Register2 Page.
+2023-05-10 23:02:43,353 WARNING : New Merchant Fail to Register in Caused by Invalid Input.
+2023-05-10 23:09:00,996 INFO    : User Enter the Index Page
+2023-05-10 23:09:03,241 INFO    : User Enter the Login&Register Page.
+2023-05-10 23:09:03,241 WARNING : New Customer Fail to Register in Caused by Invalid Input.
+2023-05-10 23:09:05,471 INFO    : User Enter the Index Page
+2023-05-10 23:09:06,546 INFO    : User enter the MerchantIndex Page.
+2023-05-10 23:09:07,412 INFO    : User Enter the Login&Register2 Page.
+2023-05-10 23:09:07,412 WARNING : New Merchant Fail to Register in Caused by Invalid Input.
+2023-05-10 23:09:20,497 INFO    : User Enter the Login&Register2 Page.
+2023-05-10 23:09:20,760 INFO    : New Merchant lly Register In.
+2023-05-10 23:09:20,760 WARNING : New Merchant Fail to Register in Caused by Invalid Input.
+2023-05-10 23:09:27,852 INFO    : User Enter the Login&Register2 Page.
+2023-05-10 23:09:28,101 INFO    : Merchant lly Log In.
+2023-05-10 23:09:28,111 INFO    : User enter the MerchantIndex Page.
+2023-05-10 23:09:30,619 INFO    : Merchant lly Fail to Upload Caused by Invalid Submit.
+2023-05-10 23:09:41,304 INFO    : User Enter the Login&Register2 Page.
+2023-05-10 23:09:41,305 WARNING : New Merchant Fail to Register in Caused by Invalid Input.
+2023-05-10 23:09:43,832 INFO    : User enter the MerchantIndex Page.
+2025-01-02 00:31:31,986 INFO    : User Enter the Index Page
+2025-01-02 00:31:36,656 INFO    : User Enter the Login&Register Page.
+2025-01-02 00:31:36,656 WARNING : New Customer Fail to Register in Caused by Invalid Input.
+2025-01-02 00:31:44,878 INFO    : User Enter the Login&Register Page.
+2025-01-02 00:31:44,878 WARNING : New Customer Fail to Register in Caused by Invalid Input.
+2025-01-02 00:31:53,442 INFO    : User Enter the Index Page
+2025-01-02 00:32:04,944 INFO    : User Enter the Index Page
+2025-01-02 00:32:06,719 INFO    : User Enter the Login&Register Page.
+2025-01-02 00:32:06,719 WARNING : New Customer Fail to Register in Caused by Invalid Input.
+2025-01-02 00:32:10,705 INFO    : User Enter the Index Page
+2025-01-02 00:35:15,543 INFO    : User Enter the Index Page
+2025-05-07 12:23:15,442 INFO    : User Enter the Index Page
+2025-05-07 12:23:22,432 INFO    : User enter the MerchantIndex Page.
+2025-05-07 12:23:23,350 INFO    : User Enter the Index Page
+2025-05-07 12:23:23,820 INFO    : User enter the MerchantIndex Page.
+2025-05-07 12:23:24,220 INFO    : User Enter the Index Page
