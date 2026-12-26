@@ -1,15 +1,20 @@
-# Python cache
 __pycache__/
-*.pyc
-
-# Virtual environment
+*.py[cod]
+*.sqlite*
+*.db
+*.log*
 venv/
+.venv/
 .env
-
-# IDE
+.env.*
+!.env.example
+instance/
+app/static/products/
+.local/
+.pytest_cache/
+.ruff_cache/
+.coverage
 .idea/
 .vscode/
-
-# OS
 .DS_Store
 Thumbs.db

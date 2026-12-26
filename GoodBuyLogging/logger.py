@@ -1,25 +1,19 @@
-import os
+"""Rotate local logs and avoid stacking handlers when creating multiple apps."""
+
 import logging
-import sys
+from logging.handlers import RotatingFileHandler
+from pathlib import Path
 
 
-path = 'GoodBuyLogging'
-file= 'GoodBuy.log'
-
-
-def get_logger(name):
-    logger = logging.getLogger(name)
-    if os.path.exists(path):
-        pass
-    else:
-        os.mkdir(path)
-    formatter = logging.Formatter('%(asctime)s %(levelname)-8s: %(message)s')
-    file_handler = logging.FileHandler("%s/%s" % (path, file))
-    file_handler.setFormatter(formatter)
-    console_handler = logging.StreamHandler(sys.stdout)
-    console_handler.formatter = formatter
-    logger.addHandler(file_handler)
-    logger.addHandler(console_handler)
-    logger.setLevel(logging.DEBUG)
-    return logger
-
+def configure_logging(app):
+    if app.testing:
+        return
+    path = Path(app.instance_path) / "GoodBuy.log"
+    if any(getattr(h, "baseFilename", None) == str(path) for h in app.logger.handlers):
+        return
+    handler = RotatingFileHandler(
+        path, maxBytes=1_000_000, backupCount=3, encoding="utf-8", delay=True
+    )
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+    app.logger.addHandler(handler)
+    app.logger.setLevel(logging.INFO)

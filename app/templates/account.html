@@ -1,0 +1,30 @@
+{% extends "common/base.html" %}
+{% from "_macros.html" import errors %}
+{% set role = '商家' if merchant else '顾客' %}
+{% block title %}{{ role }}{{ '注册' if signup else '登录' }}{% endblock %}
+{% block content %}
+<section class="form-page">
+  <h1>{{ role }}{{ '注册' if signup else '登录' }}</h1>
+  <p>{{ '管理店铺，发布新商品。' if merchant else '为喜欢的商品打分，分享使用感受。' }}</p>
+  <form method="post" class="stack">
+    {{ form.hidden_tag() }}
+    <label>用户名{{ form.username(autocomplete="username", maxlength="32", required=true) }}</label>
+    {{ errors(form.username) }}
+    <label>密码{{ form.password(autocomplete="new-password" if signup else "current-password", required=true, maxlength="128", placeholder="至少 8 个字符" if signup else "") }}</label>
+    {{ errors(form.password) }}
+    {% if signup %}
+      <label>确认密码{{ form.password2(autocomplete="new-password", maxlength="128", required=true) }}</label>
+      {{ errors(form.password2) }}
+    {% endif %}
+    <button class="button" name="{{ 'registrationSubmit' if signup else 'loginSubmit' }}" value="1">{{ '创建账号' if signup else '登录' }}</button>
+  </form>
+  {% if config.DEMO and not signup %}
+    <form action="{{ url_for('main.demo_login', role='merchant' if merchant else 'customer', product=return_product) }}" method="post">
+      <input name="csrf_token" type="hidden" value="{{ csrf_token() }}">
+      <button class="secondary wide">使用演示{{ role }}体验</button>
+    </form>
+  {% endif %}
+  <div class="account-links"><a href="{{ url_for(endpoint, mode='login' if signup else 'register', product=return_product) }}">{{ '已有账号，去登录' if signup else '注册' ~ role ~ '账号' }}</a>
+    <a href="{{ url_for('main.loginAndRegister' if merchant else 'main.loginAndRegister2') }}">切换至{{ '顾客' if merchant else '商家' }}端</a></div>
+</section>
+{% endblock %}

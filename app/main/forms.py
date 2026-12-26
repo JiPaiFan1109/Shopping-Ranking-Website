@@ -1,51 +1,104 @@
+from decimal import Decimal, InvalidOperation
+
 from flask_wtf import FlaskForm
-from flask_wtf.file import FileRequired, FileAllowed
-from wtforms import StringField, PasswordField, FileField, BooleanField, SubmitField, TextAreaField, FloatField
-from wtforms.validators import DataRequired, Length, Regexp, EqualTo, NumberRange
-from wtforms import ValidationError
+from flask_wtf.file import FileAllowed, FileField, FileRequired
+from wtforms import (
+    DecimalField,
+    PasswordField,
+    RadioField,
+    StringField,
+    TextAreaField,
+    ValidationError,
+)
+from wtforms.validators import (
+    DataRequired,
+    EqualTo,
+    InputRequired,
+    Length,
+    Optional,
+    Regexp,
+)
 
-from ..models import User
 
-# LoginForm For Both Customer and Merchant
+def trim(value):
+    return value.strip() if value else value
+
+
 class LoginForm(FlaskForm):
-    username = StringField(label='UserName', render_kw={'placeholder': 'Username'}, validators=[DataRequired(message='Name please.')])
-    password = PasswordField(label='Password', render_kw={'placeholder': 'Password'}, validators=[DataRequired(message='Password please.')])
-    loginSubmit = SubmitField(label='Submit')
-
-    def validate_username(self, field): # Method to query in the database to validate the username input
-        if not User.query.filter_by(username=field.data).first():
-            raise ValidationError('This Username Is Not Exist.')
-
-# RegistrationForm For Both Customer and Merchant
-class RegistrationForm(FlaskForm):
-    username = StringField(label='Username', render_kw={'placeholder': 'Username'},
-                           validators=[DataRequired(message='The Username Can Not be Empty.'),
-                                       Length(min=3, max=15, message='The Username Length Should be From 3 To 15.'),
-                                       Regexp('^[A-Za-z][A-Za-z0-9_.]*$', 0, message='Username Must Have Only Letters, Dots or Underscores.')])
-    password = PasswordField(label='Password', render_kw={'placeholder': 'Password'},
-                             validators=[DataRequired(message='Please Enter Your Password please.'),
-                                         Length(min=6, max=15, message='The Password Length Should be From 6 To 15.'),
-                                         EqualTo('password2', message='Password Must Match.')])
-    password2 = PasswordField(label='Confirm Password', render_kw={'placeholder': 'Confirm password'},
-                              validators=[DataRequired(message='Please Enter the Password Again.')])
-    registrationSubmit = SubmitField(label='Register')
+    username = StringField(
+        "用户名", filters=[trim], validators=[DataRequired(), Length(max=64)]
+    )
+    password = PasswordField("密码", validators=[DataRequired(), Length(max=128)])
 
 
-    def validate_username(self, field): # Method to query in the database to validate the username input
-        if User.query.filter_by(username=field.data).first():
-            raise ValidationError('Username Already in Use.')
+class RegistrationForm(LoginForm):
+    username = StringField(
+        "用户名",
+        filters=[trim],
+        validators=[
+            DataRequired(),
+            Length(min=3, max=32, message="用户名应为 3 至 32 个字符。"),
+            Regexp(
+                r"^[\w.-]+$", message="用户名仅支持文字、数字、点、短横线和下划线。"
+            ),
+        ],
+    )
+    password = PasswordField(
+        "密码",
+        validators=[
+            DataRequired(),
+            Length(min=8, max=128, message="密码应为 8 至 128 个字符。"),
+        ],
+    )
+    password2 = PasswordField(
+        "确认密码",
+        validators=[DataRequired(), EqualTo("password", message="两次密码不一致。")],
+    )
 
-# ProductForm For Merchant Uploading the Product and Relevant Information
+
 class ProductForm(FlaskForm):
-    productPhoto = FileField(label='Product Photo', render_kw={'placeholder': 'Product Photo'},
-                             validators=[FileRequired(message='Upload the Product Photo please.'),
-                                         FileAllowed(['jpg', 'jpeg', 'png', 'gif'], message='The Photo Suffix Should be One of JPG, JPEG, PNG and GIF.')])
-    productName = StringField(label='ProductName', render_kw={'placeholder': 'Product Name'}, validators=[DataRequired(message='Enter the ProductName please.'), Length(min=1, max=64)])
-    price = FloatField(label='ProductPrice', render_kw={'placeholder': 'Product Price'}, validators=[DataRequired(message='Enter the ProductPrice please.'), NumberRange(min=0, max=None, message='Please Enter a Positive Number.')])
-    description = TextAreaField(label='Description', render_kw={'placeholder': 'Product Description'}, validators=[DataRequired(message='Enter the Description to This Product please.')])
-    submit = SubmitField('Submit')
+    productPhoto = FileField(
+        "商品照片",
+        validators=[
+            FileRequired(message="请选择一张商品照片。"),
+            FileAllowed(
+                ["png", "jpg", "jpeg", "webp"],
+                message="请上传 PNG、JPEG 或 WebP 图片。",
+            ),
+        ],
+    )
+    productName = StringField(
+        "商品名称",
+        filters=[trim],
+        validators=[DataRequired(), Length(max=64, message="商品名称最长 64 个字。")],
+    )
+    price = DecimalField("价格（元）", places=2, validators=[InputRequired()])
+    description = TextAreaField(
+        "商品介绍",
+        filters=[trim],
+        validators=[DataRequired(), Length(max=1200, message="介绍最长 1200 个字。")],
+    )
 
-# CommentForm For Customer Posting the Comment
+    def validate_price(self, field):
+        value = field.data
+        try:
+            if (
+                value is None
+                or not value.is_finite()
+                or not Decimal("0.01") <= value <= Decimal("99999999.99")
+                or value != value.quantize(Decimal("0.01"))
+            ):
+                raise ValidationError("请填写有效的正数价格，最多保留两位小数。")
+        except InvalidOperation:
+            raise ValidationError("请输入正确的金额。") from None
+
+
 class CommentForm(FlaskForm):
-	body = StringField('', render_kw={'placeholder': 'Enter your comment......'}, validators=[DataRequired()])
-	submit = SubmitField('Submit')
+    stars = RadioField(
+        "评分", choices=[str(n) for n in range(1, 6)], validators=[Optional()]
+    )
+    body = TextAreaField(
+        "评价",
+        filters=[trim],
+        validators=[Optional(), Length(max=1000, message="评价最长 1000 个字。")],
+    )

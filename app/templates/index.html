@@ -1,233 +1,82 @@
 {% extends "common/base.html" %}
+{% from "_macros.html" import photo, price with context %}
+{% set own = request.endpoint == 'main.merchantIndex' %}
+{% set heading = '我的店铺' if own else ('全部商品' if request.endpoint == 'main.shop' else ('市场榜单' if merchant else '商品口碑榜')) %}
+{% block title %}{{ heading }}{% endblock %}
 {% block content %}
-
-    <!-- This page is the index page of the Customer Version -->
-<head>
-   <meta charset="UTF-8">
-    <meta name="description" content="">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <!-- The above 4 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-
-    <!-- Title  -->
-    <title>Home</title>
-
-
-    <link rel="icon" href="../static/img/core-img/favicon.ico">
-
-
-    <link rel="stylesheet" href="../static/css/core-style.css">
-    <style>
-    .text:hover {
-      border-bottom: 1px solid white;
-    }
-    input::-webkit-input-placeholder {
-        color: #f3e7e9;
-        font-size: large;
-    }
-  </style>
-
-</head>
-
-<body>
-    <!-- ##### Right Side Cart End ##### -->
-
-
-    <section class="ad_area bg-img background-overlay" >
-        <div class="container h-100">
-            <div class="row h-100 align-items-center">
-                <div class="col-12">
-                    <div class="hero-content">
-
-                        <p class="welcomeSlogan">Dear</p>
-                        <h2 class="welcomeSlogan">Customer</h2>
-                        <a href="#" class="btn essence-btn" style="font-size: large">Welcome To GoodBuy Customer Version</a>
-                    </div>
-                </div>
-            </div>
+<section class="heading">
+  <div>
+    <h1>{{ heading }}</h1>
+    {% if own %}
+      <p>{{ g.user2.username }} · 已上架 {{ total }} 件商品</p>
+    {% elif sort=='rank' %}
+      <div class="explainer">
+        <p>结合评分和人数，每次评价后更新。</p>
+        <details>
+          <summary>排名怎么算？</summary>
+          <div class="tip">
+            <b>口碑分为什么和均分不同？</b>
+            <p>每件商品先计入 {{ prior }} 份全站平均分，再加上顾客给出的星级一起求平均。评分人数越多，商品自己的均分影响越大。</p>
+            <p>同一顾客只计一票。同分时人数多的排在前面，暂无评分的商品排在最后。</p>
+          </div>
+        </details>
+      </div>
+    {% else %}<p>共 {{ total }} 件商品{% if seller %} · {{ seller }}{% endif %}</p>{% endif %}
+  </div>
+  {% if own %}<a class="button" href="{{ url_for('main.upload') }}">{{ icon("plus") }}上架商品</a>{% endif %}
+  <form method="get" action="{{ url_for('main.merchantIndex' if own else ('main.merchantShop' if merchant else ('main.shop' if request.endpoint=='main.shop' else 'main.index'))) }}" class="filters" role="search">
+    <label class="search">
+      {{ icon('search') }}
+      <input type="search" name="q" aria-label="搜索商品" value="{{ query }}" maxlength="64" placeholder="搜索商品">
+    </label>
+    {% if not own %}
+      <select name="seller" aria-label="按店铺筛选" data-filter>
+        <option value="">所有店铺</option>
+        {% for name in shops %}<option {% if seller == name %}selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+    {% endif %}
+    <select name="sort" aria-label="商品排序" data-filter>
+      {% for value,label in [('rank','口碑优先'),('average','均分最高'),('new','最新上架'),('price','价格从低到高')] %}
+        <option value="{{ value }}" {% if sort==value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="secondary">筛选</button>
+  </form>
+</section>
+{% if query or (seller and not own) %}
+  <div class="results">找到 {{ total }} 件商品 <a href="{{ url_for('main.merchantIndex' if own else ('main.merchantShop' if merchant else 'main.index')) }}">清空筛选</a></div>
+{% endif %}
+{% if products %}
+  <div class="grid">
+    {% for product, avg, n, score in products %}
+      {% set rank = offset + loop.index %}
+      <article class="item">
+        <a class="item-link" href="{{ url_for('main.merchantProduct' if merchant else 'main.product', id=product.id) }}">
+          <div class="cover">
+            {{ photo(product) }}
+            {% if sort=='rank' and n %}<span class="rank">{{ '%02d'|format(rank) }}</span>{% endif %}
+          </div>
+          <div class="name-price"><h2>{{ product.productName }}</h2>{{ price(product.price) }}</div>
+        </a>
+        <div class="shop-line">
+          {% if product.merchant %}
+            <a href="{{ url_for('main.merchant2' if merchant else 'main.merchant', merchantName=product.merchant.username) }}">{{ product.merchant.username }}</a>
+          {% endif %}
+          {% if n %}<span class="review-count">{{ icon('star') }}{{ '%.1f'|format(avg) }} <span>（{{ n }} 人）</span></span>{% else %}<span>暂无评分</span>{% endif %}
         </div>
-    </section>
-    <!-- ##### advertise Area End ##### -->
-
-    <!-- ##### Top Catagory Introduction Area Start ##### -->
-    <div class="top_catagory_area section-padding-80 clearfix">
-        <div class="container">
-            <div class="row justify-content-center">
-                <!-- Single Catagory -->
-                <div class="col-12 col-sm-6 col-md-4">
-                    <div class="single_catagory_area d-flex align-items-center justify-content-center bg-img" style="background-image: url(../static/img/bg-img/bg-1.jpg);">
-                        <div class="catagory-content">
-                            <a href="#">Clothing</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Single Catagory -->
-                <div class="col-12 col-sm-6 col-md-4">
-                    <div class="single_catagory_area d-flex align-items-center justify-content-center bg-img" style="background-image: url(../static/img/bg-img/bg-3.jpg);">
-                        <div class="catagory-content">
-                            <a href="#">Shoes</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Single Catagory -->
-                <div class="col-12 col-sm-6 col-md-4">
-                    <div class="single_catagory_area d-flex align-items-center justify-content-center bg-img" style="background-image: url(../static/img/bg-img/bg-4.jpg);">
-                        <div class="catagory-content">
-                            <a href="#">Accessories</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- ##### Top Catagory Introduction Area End ##### -->
-
-    <!-- ##### Central Introduction Area Start ##### -->
-    <div class="center-area">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="center-content bg-img background-overlay" style="background-image: url(../static/img/bg-img/bg-2.jpg);">
-                        <div class="h-100 d-flex align-items-center justify-content-end">
-                            <div class="cta--text">
-                                <h6>-60%</h6>
-                                <h2>Global Sale</h2>
-                                <a href="#" class="btn essence-btn" style="font-size: large">Buy Now</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- ##### Central Introduction Area End ##### -->
-
-    <!-- ##### New Arrivals Area Start ##### -->
-    <section class="new_arrivals_area section-padding-80 clearfix">
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="section-heading text-center">
-                        <h1 class="welcomeSlogan">Guess you like</h1>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Display the product -->
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <div class="popular-products-slides owl-carousel">
-                         <!-- Retrieve the uploaded product data from the database -->
-                    <!-- Determine whether the customer logs in or not-->
-                    <!-- If customer logs in, the page can jump to the product page with the comment function-->
-                    {% if g.user %}
-                        {% for UploadProduct in products %}
-                        <div class="single-product-wrapper" style="background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
-                            <div class="product-img">
-                                <a href="{{ url_for('.product', id=UploadProduct.id) }}" class="favme fa fa-heart">
-                                <!-- Show the uploaded product photo from the database -->
-                                    <img src={{UploadProduct.productPhoto }} alt="">
-                                <div class="product-favourite">
-                                </div>
-                                </a>
-                            </div>
-                            <div class="product-description">
-                                <!-- Show the uploaded product name from the database -->
-                                <span>{{ UploadProduct.productName}}</span>
-                                <a href="{{ url_for('.product', id=UploadProduct.id) }}">
-
-                                    <!-- Show the uploaded product description from the database -->
-                                    <h6>{{UploadProduct.description}}</h6>
-                                </a>
-                                <a href="{{ url_for('.product', id=UploadProduct.id) }}">
-
-                                    <!-- Show the uploaded product price from the database -->
-                                    <h6>{{UploadProduct.price}}￥</h6>
-                                </a>
-                                <a href="{{ url_for('.product', id=UploadProduct.id) }}">
-
-                                    <!-- Show the merchant who uploaded the product -->
-                                    <h6>{{merchantName[UploadProduct.id - 1]}}</h6>
-                                </a>
-                            </div>
-                        </div>
-                        {% endfor %}
-                        <!-- If customer does not log in, the page can jump to the product page in visitor version -->
-                        <!-- In the visitor version, the product page does not have the comment function -->
-                    {% else %}
-                        {% for UploadProduct in products %}
-                        <div class="single-product-wrapper" style="background-image: linear-gradient(to right, #ffd89b 0%, #19547b 100%);">
-                            <div class="product-img">
-                                <a href="{{ url_for('.visitorProduct', id=UploadProduct.id) }}" class="favme fa fa-heart">
-                                <!-- Show the uploaded product photo from the database -->
-                                    <img src={{UploadProduct.productPhoto }} alt="">
-                                <div class="product-favourite">
-                                </div>
-                                </a>
-                            </div>
-                            <div class="product-description">
-                                <!-- Show the uploaded product name from the database -->
-                                <span>{{ UploadProduct.productName}}</span>
-                                <a href="{{ url_for('.visitorProduct', id=UploadProduct.id) }}">
-
-                                    <!-- Show the uploaded product description from the database -->
-                                    <h6>{{UploadProduct.description}}</h6>
-                                </a>
-                                <a href="{{ url_for('.visitorProduct', id=UploadProduct.id) }}">
-
-                                    <!-- Show the uploaded product price from the database -->
-                                    <h6>{{UploadProduct.price}}￥</h6>
-                                </a>
-                                <a href="{{ url_for('.visitorProduct', id=UploadProduct.id) }}">
-
-                                    <!-- Show the merchant who uploaded the product -->
-                                    <h6>{{merchantName[UploadProduct.id - 1]}}</h6>
-                                </a>
-                            </div>
-                        </div>
-                        {% endfor %}
-                        </div>
-                    {% endif %}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- ##### New Arrivals Area End ##### -->
-
-    <!-- ##### Brands Area Start ##### -->
-    <div class="brands-area d-flex align-items-center justify-content-between">
-        <!-- Brand Logo -->
-        <div class="single-brands-logo">
-            <img src="../static/img/core-img/brand1.png" alt="">
-        </div>
-        <!-- Brand Logo -->
-        <div class="single-brands-logo">
-            <img src="../static/img/core-img/brand2.png" alt="">
-        </div>
-        <!-- Brand Logo -->
-        <div class="single-brands-logo">
-            <img src="../static/img/core-img/brand3.png" alt="">
-        </div>
-        <!-- Brand Logo -->
-        <div class="single-brands-logo">
-            <img src="../static/img/core-img/brand4.png" alt="">
-        </div>
-        <!-- Brand Logo -->
-        <div class="single-brands-logo">
-            <img src="../static/img/core-img/brand5.png" alt="">
-        </div>
-        <!-- Brand Logo -->
-        <div class="single-brands-logo">
-            <img src="../static/img/core-img/brand6.png" alt="">
-        </div>
-    </div>
-
-    <script src="../static/js/jquery/jquery-2.2.4.min.js"></script>
-    <script src="../static/js/slidePlugins.js"></script>
-    <script src="../static/js/slideActive.js"></script>
-
-</body>
+        {% if n and sort=='rank' %}<div class="score-row"><span>口碑分 <strong>{{ '%.2f'|format(score) }}</strong></span><meter min="0" max="5" value="{{ score }}" aria-label="口碑分"></meter></div>{% endif %}
+      </article>
+    {% endfor %}
+  </div>
+  {% if pages>1 %}
+    <nav class="paging" aria-label="商品分页">
+      {% if page>1 %}<a href="?{{ dict(q=query, sort=sort, seller=seller, page=page-1)|urlencode }}">上一页</a>{% endif %}
+      {{ page }} / {{ pages }}
+      {% if page<pages %}<a href="?{{ dict(q=query, sort=sort, seller=seller, page=page+1)|urlencode }}">下一页</a>{% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <div class="empty"><h2>{{ '没有符合条件的商品' if query or (seller and not own) else '还没有上架商品' }}</h2>
+  {% if own %}<a href="{{ url_for('main.upload') }}">上传第一件商品</a>{% elif not (query or seller) %}<a href="{{ url_for('main.merchantIndex') }}">进入商家中心</a>{% endif %}</div>
+{% endif %}
 {% endblock %}

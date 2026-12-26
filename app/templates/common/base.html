@@ -1,57 +1,50 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-        <link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}"><!--引入项目的图标，将需要的 ico 文件放到 static/images 文件夹下．-->
-
-        <title>{% block title %}GoodBuy{% endblock %}</title>
-        <!--Set the title of the web page, through such settings, you can use some features of jinja2 to set the title of each web page incomprehensible．-->
-
-        {% block css %}　<!--CSS module area-->
-        <!-- Bootstrap core CSS -->
-
-        <!-- Custom styles for this template -->
-        <link href="{{ url_for('static', filename='css/core-style.css') }}" rel="stylesheet">
-        <link href="{{ url_for('static', filename='css/confirmWindow.css') }}" rel="stylesheet">
-        {% endblock %}
-    </head>
-
-    <body>
-        {% include "common/header.html" %}<!--Introduce header templates for web pages-->
-{% block flash_message %}
-    <div class="contain flash" style="position: absolute; left: calc(30%)" >
-	{% for message in get_flashed_messages() %}
-	    <div class="alert alert-info">
-            <button id="close-flash" type="button" class="btn-grad" data-dismiss="alert" aria-label="Close" style="float: right">
-		<span aria-hidden="true">Close</span>
-  </button><strong>{{ message }}</strong>
-</div>
-{% endfor %}
-	</div>
-{% endblock %}
-
-                {% block content %}<!--Customize the template area-->
-
-                {% endblock %}
-           <!--/row-->
-
-        </div>
-        {% include "common/footer.html" %}<!--Introduce the bottom template of the web page-->
-        {% block js %}
-
-        <script src="{{ url_for('static', filename='js/jquery-2.2.4.min.js') }}"></script>
-        <script src="{{ url_for('static', filename='js/slidePlugins.js') }}"></script>
-        <script src="{{ url_for('static', filename='js/slideActive.js') }}"></script>
-        <script src="{{ url_for('static', filename='js/popWindow.js') }}"></script>
-        <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
-        <script src="{{ url_for('static', filename='js/confirmWindow.js') }}"></script>
-        {% endblock %}
-    </body>
+{% from "_macros.html" import icon %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}口碑榜{% endblock %} · GoodBuy</title>
+  <link rel="icon" href="{{ url_for('static', filename='lucide/shopping-bag.svg') }}">
+  <script src="{{ url_for('static', filename='goodbuy.js') }}"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='goodbuy.css') }}">
+</head>
+<body>
+<a class="skip" href="#content">跳到正文</a>
+<header>
+  <div class="wrap head">
+    <a class="brand" href="{{ url_for('main.index') }}">{{ icon('shopping-bag') }}GoodBuy</a>
+    <nav aria-label="主导航">
+      {% if merchant %}
+        <a href="{{ url_for('main.merchantIndex') }}" {% if request.endpoint=='main.merchantIndex' %}aria-current="page"{% endif %}>我的店铺</a>
+        <a href="{{ url_for('main.merchantShop') }}" {% if request.endpoint=='main.merchantShop' %}aria-current="page"{% endif %}>市场榜单</a>
+        <a href="{{ url_for('main.index') }}">顾客端{{ icon('arrow-up-right') }}</a>
+      {% else %}
+        <a href="{{ url_for('main.index') }}" {% if request.endpoint=='main.index' %}aria-current="page"{% endif %}>口碑榜</a>
+        <a href="{{ url_for('main.shop') }}" {% if request.endpoint=='main.shop' %}aria-current="page"{% endif %}>全部商品</a>
+        <a href="{{ url_for('main.merchantIndex') }}">商家中心{{ icon('arrow-up-right') }}</a>
+      {% endif %}
+    </nav>
+    <div class="tools">
+      <button type="button" id="theme" class="icon-button" aria-label="切换深浅模式" title="切换深浅模式">{{ icon("moon") }}{{ icon("sun") }}</button>
+      {% set person = g.user2 if merchant else g.user %}
+      {% if person %}
+        <span class="profile" title="{{ person.username }}">{{ person.username }}</span>
+        <form action="{{ url_for('main.logout2' if merchant else 'main.logout') }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="icon-button" title="退出当前身份" aria-label="退出当前身份">{{ icon('log-out') }}</button>
+        </form>
+      {% else %}
+        <a class="button small" href="{{ url_for('main.loginAndRegister2' if merchant else 'main.loginAndRegister') }}">{{ '商家登录' if merchant else '登录' }}</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+<main class="wrap" id="content">
+  {% for message in get_flashed_messages() %}<div class="notice" role="status">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="wrap"><b>GoodBuy</b> <span>{% if config.DEMO %}演示环境 · 商品与评价均为示例{% else %}商品展示与评价{% endif %}</span></footer>
+</body>
 </html>
-
-
-
-

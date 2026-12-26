@@ -1,31 +1,21 @@
-{% macro pagination_widget(pagination, endpoint) %}
-<ul class="pagination">
-    <li class="page-item"><a class="page-link" href="{{ url_for(endpoint,page = 1, **kwargs) }}">First</a></li>
-    {% if pagination.has_prev %}
-        <li class="page-item"><a class="page-link" href="{{url_for(endpoint,page = pagination.page - 1, **kwargs)}}">Prev</a></li>
-    {% else %}
-        <li class="disabled page-item"><a class="page-link" href="#">Prev</a></li>
-    {% endif %}
-    {% for p in pagination.iter_pages() %}
-        {% if p %}
-            {% if p == pagination.page %}
-            <li class="active page-item">
-                <a class="page-link" href="{{ url_for(endpoint, page = p, **kwargs) }}">{{ p }}</a>
-            </li>
-            {% else %}
-            <li class="page-item">
-                <a class="page-link" href="{{ url_for(endpoint, page = p, **kwargs) }}">{{ p }}</a>
-            </li>
-            {% endif %}
-        {% else %}
-        <li class="disabled"><a href="#">&hellip;</a></li>
-        {% endif %}
-    {% endfor %}
-    {% if pagination.has_next %}
-        <li class="page-item"><a class="page-link" href="{{url_for(endpoint,page = pagination.page + 1, **kwargs)}}">Next</a></li>
-    {% else %}
-        <li class="disabled page-item"><a class="page-link" href="#">Next</a></li>
-    {% endif %}
-    <li class="page-item"><a class="page-link" href="{{ url_for(endpoint,page=pagination.pages, ** kwargs)}}">Last</a></li>
-</ul>
-{% endmacro %}
+{% macro icon(name) -%}
+<span aria-hidden="true" class="icon i-{{ name }}" style="--src:url('{{ url_for('static', filename='lucide/' ~ name ~ '.svg') }}')"></span>
+{%- endmacro %}
+
+{% macro photo(item) -%}
+{% if item.productPhoto and item.productPhoto.startswith('sample:') %}
+  <span class="photo sample sample-{{ item.productPhoto[7:]|int }}" role="img" aria-label="{{ item.productName }}"></span>
+{% elif item.productPhoto %}
+  <img class="photo" alt="{{ item.productName }}" src="{{ photo_url(item.productPhoto) }}" loading="lazy">
+{% else %}
+  <span class="photo blank">暂无图片</span>
+{% endif %}
+{%- endmacro %}
+
+{% macro errors(field) -%}
+  {% for message in field.errors %}<div class="error" role="alert">{{ message }}</div>{% endfor %}
+{%- endmacro %}
+
+{% macro price(value) -%}
+<span class="price">¥{{ ('%.2f'|format(value)).removesuffix('.00') }}</span>
+{%- endmacro %}

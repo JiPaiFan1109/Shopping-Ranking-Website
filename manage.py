@@ -1,14 +1,16 @@
+import argparse
 import os
 
-from app import create_app, db
-from app.models import User, Role, Permission, Customer, Merchant, UploadProduct
+from app import create_app
 
-app = create_app(os.getenv('FLASK_CONFIG') or 'default')
-
-# 将对象自动导入flask shell中
-@app.shell_context_processor
-def make_shell_context():
-    return dict(app=app, db=db, User=User, UploadProduct=UploadProduct, Role=Role, Permission=Permission, Customer=Customer, Merchant=Merchant)
-
-if __name__ == '__main__':
-    app.run(debug=True)
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="GoodBuy product rankings")
+    parser.add_argument(
+        "--demo", action="store_true", help="Use a separate demo database"
+    )
+    parser.add_argument("--port", type=int, default=5000)
+    args = parser.parse_args()
+    app = create_app("demo" if args.demo else os.getenv("FLASK_CONFIG", "default"))
+    app.run(host="127.0.0.1", port=args.port)
+else:
+    app = create_app(os.getenv("FLASK_CONFIG", "default"))

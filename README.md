@@ -1,56 +1,64 @@
-#***<center>GoodBuy</center>***
+# GoodBuy · 商品口碑榜
 
-___
-**<center>Member:</center>**
+[English](docs/README.en.md) · [排名算法](app/ranking.py) · [数据模型](app/models.py) · [测试用例](tests/test_goodbuy.py)
 
+一件衬衫只有 **1 人打了 5 星**，一个背包有 **8 人打分，均分 4.875**。哪件商品应该排在前面？
 
-___
-##Description:
-**Product Ranking Website:** <br>
-*Basic requirements*:
+GoodBuy 是一个用 **Flask、SQLAlchemy 和 SQLite** 实现的商品评价平台。商家上架商品，顾客评分和留言。切换「均分最高」和「口碑优先」，可以直接看到评分人数怎样改变排名。
 
-Registered merchants can upload a series of products and product information,
-including description, picture and price.
+![GoodBuy 演示榜单，8 人评价的双肩包排在只有 1 条五星评价的衬衫之前](docs/images/ranking.png)
 
-Registered users should be able to browse the product and leave positive/negative comments, including giving stars and comments.
+## 为什么背包排第一
 
-##Functions:
+直接按均分排序时，一条五星就能把新品送到榜首。GoodBuy 给每件已评分商品加入 **5 份全站平均分**。刚上架时，少量评价对排名的影响会小一些。随着真实评分增多，口碑分会逐渐接近商品自己的均分。
 
-All the functions have been achieved in this project will be demonstrated  in detail as followed. 
+```text
+口碑分 = (商品评分总和 + 5 × 全站均分) / (评分人数 + 5)
+```
 
-#### Login & Register:
-1. The users can log in and register.
-2. The roles of users are divided into `Merchant` and `Customer`.
-3. `Merchant` account and `Customer` account can be logged in simultaneously without conflict.
+图中的演示库共有 24 份评分，总计 109 星。全站均分约为 4.54。
 
-#### Visitor Browsing:
-1. Visitors who are not logged in have access to multiple pages.
-2. The content displayed on the visitor-accessible page is partially different from the content displayed on the page after user login.
-3. Visitors cannot access the upload product page.
-4. When visitors access a page displaying a single product, only existing comments are displayed, but they do not have permission to comment on the product.
+| 商品 | 顾客原始评分 | 直接按均分排序 | 口碑分 | 口碑排名 |
+| --- | --- | ---: | ---: | ---: |
+| 远行轻量双肩包 | 7 个五星、1 个四星 | 第 2 | 4.75 | 第 1 |
+| 苔绿工装衬衫 | 1 个五星 | 第 1 | 4.62 | 第 2 |
+| 复古麂皮慢跑鞋 | 4 个五星、2 个四星 | 第 3 | 4.61 | 第 3 |
 
-#### Upload Product:
-1. Only merchants have permission to upload products.
-2. Merchants need to upload product name, product picture, product price and product description when uploading products.
+权重 5 是演示用的可调参数，见 [`PRIOR_VOTES`](app/ranking.py)。排序使用未取整的分数。同分时先比较人数，再以商品 ID 稳定排序。零评分商品保留在末尾。按店铺或关键词筛选时，全站均分保持相同的计算范围。
 
-#### Product Exhibition:
-1. You can jump to a single product display page through the scrolling display of the homepage and the all products overview page.
-2. The product display page shows all information and reviews of the current product.
-3. This page implements the comment function for `customers` only.
+## 一件商品从上架到改分
 
-#### Comment:
-1. Individual product display pages will show all reviews for the current product.
-2. Everyone has permission to see reviews, but only `customers` can comment on current products.
+1. **商家上架。** 填写名称、价格和介绍，上传照片。服务端用 Pillow 解码、缩放并重新编码，拒绝无法识别的内容。商家页只列出自己的商品。
+2. **顾客评价。** 顾客可以只打分、只留言，或两者一起提交。`Ratings` 以顾客和商品的组合为主键，改分覆盖这一票。`Comments` 独立保存，所以追加三条留言也不会多出三票。
+3. **榜单更新。** [聚合查询](app/ranking.py) 先按商品统计，再关联商品和店铺。评分分布、评论分页与口碑榜使用同一份原始数据。
 
-#### All Products Overview:
-1. Everyone has access to the page where the all products overview is displayed.
-2. From this page you can jump to the display page of the individual products selected by clicking on them.
-3. This page displays all the `merchants` who have uploaded the products, so users can click the merchant to the single merchant page which display all the products the chosen merchant have uploaded. 
+![商品详情展示顾客均分、星级分布、评论和评分表单](docs/images/review.png)
 
-#### Light/Dark mode:
-1. Switch mode for all customer version pages via ajax.
-2. Click the `moon` and `sun` icons in the navigation bar to switch the light/dark mode.
-3. Clicking on the `moon` icon will change all the pages of the customer version to "dark" mode.
-4. Clicking on the `sun` icon will change all the pages of the customer version to "light" mode.
+**同一浏览器可以同时登录两个身份。** 商家端和顾客端各有一个会话字段。每次请求都会核对数据库里的身份，退出一端不影响另一端。游客可以浏览，提交评价需要顾客身份，上架需要商家身份。
 
-#### Remove All Records in the Database:
+## 本地体验
+
+使用 Python 3.11，在仓库根目录运行以下命令。演示数据由 [`app/seed.py`](app/seed.py) 创建，商品、店铺和评价均为虚构。
+
+```bash
+python -m venv .venv
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+# macOS / Linux 使用 source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python manage.py --demo
+```
+
+打开 [本地榜单](http://127.0.0.1:5000)，切换两种排序。点开商品，选择「顾客登录」里的演示入口，提交一次评分后再改分，观察人数是否增加。再从「商家中心」进入演示店铺，上架一件新商品。
+
+| 命令 | 用途 |
+| --- | --- |
+| `python manage.py --demo` | 使用独立的 `instance/demo.sqlite`，仅在空库中写入样例。 |
+| `python manage.py` | 使用 `instance/goodbuy.sqlite`，自行注册两种账号。没有演示登录入口。 |
+| `python -m pytest -q` | 使用内存数据库和临时上传目录运行测试。 |
+
+## 实现范围
+
+这个项目聚焦商品发现、评价和排序。它不处理订单、支付或真实购买核验。一个账号只有一票，无法靠这一条约束阻止多账号刷分。演示模式仅供本机体验。
+
+[会话与路由](app/main/views.py) · [照片处理](app/photos.py) · [轮转日志](GoodBuyLogging/logger.py) · [环境、依赖和素材来源](docs/engineering.md)

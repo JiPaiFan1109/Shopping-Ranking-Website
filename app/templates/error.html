@@ -1,0 +1,3 @@
+{% extends "common/base.html" %}
+{% block title %}暂时无法显示{% endblock %}
+{% block content %}<div class="empty"><h1>{{ message }}</h1><a href="{{ url_for('main.index') }}">回到口碑榜</a></div>{% endblock %}

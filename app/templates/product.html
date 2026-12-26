@@ -1,87 +1,74 @@
 {% extends "common/base.html" %}
-{% import "_macros.html" as macros %}
+{% from "_macros.html" import photo, price, errors with context %}
+{% block title %}{{ product.productName }}{% endblock %}
 {% block content %}
-
-    <!-- This page is the single product page in the Merchant Version -->
-<head>
-    <title>Upload New File</title>
-    <link rel="stylesheet" href="../static/css/comment.css" rel="external nofollow" >
-    <link rel="icon" href="../static/img/core-img/favicon.ico">
-</head>
-<body>
-    <!-- ##### Single Product Details Area Start ##### -->
-    {% for UploadProduct in product %}
-    <section class="single_product_details_area d-flex align-items-center">
-
-        <!-- Single Product Photo -->
-        <div class="single_product_thumb clearfix">
-
-                <img src={{UploadProduct.productPhoto }} alt="" style="width: 400px; height: 500px; position: relative;left: 200px">
+<a class="back" href="{{ url_for('main.merchantShop' if merchant else 'main.index') }}">{{ icon('arrow-left') }}返回榜单</a>
+<section class="detail">
+  <div class="cover">{{ photo(product) }}</div>
+  <div class="info">
+    {% if product.merchant %}
+      <a class="seller" href="{{ url_for('main.merchant2' if merchant else 'main.merchant',merchantName=product.merchant.username) }}">{{ icon('store') }}{{ product.merchant.username }}{{ icon('chevron-right') }}</a>
+    {% endif %}
+    <h1>{{ product.productName }}</h1>
+    {{ price(product.price) }}
+    <p class="description">{{ product.description }}</p>
+    {% if votes %}
+      <div class="rating-detail">
+        <div>
+          <p>顾客均分</p>
+          <strong>{{ '%.1f'|format(average) }}</strong><span> / 5</span>
+          <p>{{ votes }} 人评分 · 口碑分 {{ '%.2f'|format(score) }}</p>
         </div>
-        <!-- Single Product Information -->
-        <div class="single_product_desc clearfix">
-            <!-- Product Name -->
-            <span class="productName">{{ UploadProduct.productName }}</span>
-
-            <!-- Product Description -->
-            <p class="product-desc">{{ UploadProduct.description }}</p>
-
-            <!-- Product Price -->
-            <p class="product-price">{{ UploadProduct.price }}￥</p>
-
-            <!-- Product Merchant -->
-            <p class="product-desc">{{ merchantName[UploadProduct.id - 1] }}</p>
-
+        <div class="breakdown">
+          {% for n in range(5,0,-1) %}
+            <div>{{ n }} {{ icon("star") }} <meter value="{{ distribution.get(n,0) }}" max="{{ votes }}" aria-label="{{ n }} 星人数"></meter><span>{{ distribution.get(n,0) }}</span></div>
+          {% endfor %}
         </div>
-    </section>
-    {% endfor %}
-
-        <div class="commentBox">
-        <div class="com">Comments</div>
-        <p class="line"></p>
-
-        <!-- Retrieve the comments from the database and display them -->
-        <div class="comment-area">
-            {% for Comment in comments %}
-            <div class="col-md-12 main-listing">
-                <article class="format-standard type-post hentry clearfix">
-                    <header class="clearfix">
-                        <div class="post-meta clearfix">
-                            <!-- Display the username -->
-                            <h4 style="font-style: italic">{{ userName}}</h4>
-                            <!-- Display the time when the user comments -->
-                            <p style="color: white">Comment Time: {{ Comment.timestamp}}</p>
-                        </div><!-- end of post meta -->
-                    </header>
-                    <!-- Display the content of the comment -->
-                    <div class="comment-body">{{ Comment.body }}</div>
-                </article>
-            </div>
-                 <p class="lineBlock"></p>
-            {% endfor %}
-
-                {% if pagination %}
-                    <div class="pagination">
-                        {{ macros.pagination_widget(pagination, '.product',  id=product[0].id) }}
-                    </div>
-                {% endif %}
-
-
+      </div>
+    {% else %}<p class="notice">还没有人给这件商品打分。</p>{% endif %}
+  </div>
+</section>
+<section class="reviews" id="reviews">
+  <div class="conversation">
+    <h2>顾客评价 <span>{{ reviews.total }}</span></h2>
+    {% for review in reviews.items %}
+      <article>
+        <b>{{ review.author.username if review.author else '历史用户' }}</b>
+        {% if review.timestamp %}<time datetime="{{ review.timestamp.isoformat() }}Z">{{ review.timestamp.strftime('%Y-%m-%d') }}</time>{% endif %}
+        <p>{{ review.body }}</p>
+      </article>
+    {% else %}<p>暂无文字评价。</p>{% endfor %}
+    {% if reviews.pages > 1 %}
+      <nav aria-label="评价分页" class="paging">
+        {% if reviews.has_prev %}<a href="?page={{ reviews.prev_num }}#reviews">上一页</a>{% endif %}
+        {{ reviews.page }} / {{ reviews.pages }}
+        {% if reviews.has_next %}<a href="?page={{ reviews.next_num }}#reviews">下一页</a>{% endif %}
+      </nav>
+    {% endif %}
+  </div>
+  {% if customer %}
+    <form method="post" class="stack review-form" action="{{ url_for('main.product',id=product.id) }}#reviews">
+      {{ form.hidden_tag() }}
+      <fieldset>
+        <legend>{{ '更新评分' if own else '给商品打分' }}</legend>
+        <div class="stars">
+          {% for choice in form.stars %}
+            <label>{{ choice(aria_label=choice.data ~ ' 星') }}<span>{{ choice.data }} {{ icon('star') }}</span></label>
+          {% endfor %}
         </div>
-
-
-        <p class="line"></p>
-
-        <!-- Form to input the comment -->
-        <form action="" method="post" novalidate>
-            {{ commentForm.csrf_token }}
-            <div class="formGroup">
-                {{commentForm.body(class='body')}}
-            </div>
-            <div class="form-group">{{commentForm.submit(class="Submit a")}}</div>
-        </form>
-
-        </div>
-    <script src="../static/js/jquery/jquery-2.2.4.min.js"></script>
-</body>
+        {{ errors(form.stars) }}
+      </fieldset>
+      <label>使用感受{{ form.body(rows=3, maxlength=1000, placeholder="可以只打分，也可以写下你的体验。") }}</label>
+      {{ errors(form.body) }}
+      <button class="button">提交评价</button>
+    </form>
+  {% elif not merchant %}
+    <div class="review-form">
+      <h2>用过这件商品？</h2>
+      <p>以顾客身份登录后即可评分和留言。</p>
+      {% if g.user %}<a class="button" href="{{ url_for('main.product', id=product.id) }}">写评价</a>
+      {% else %}<a class="button" href="{{ url_for('main.loginAndRegister', product=product.id) }}">顾客登录</a>{% endif %}
+    </div>
+  {% endif %}
+</section>
 {% endblock %}
